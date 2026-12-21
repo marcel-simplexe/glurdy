@@ -2,19 +2,39 @@
 
 ## Avant chaque intervention
 
-Lire d’abord `VISION.md`. Consulter `docs/Glurdy-note-de-concept-v1.8.md` puis `docs/Glurdy-Cahier-developpement-v1.8.md`. Lire les décisions, le journal, la feuille de route et les exigences concernées. Inspecter le dépôt et les changements existants. Préserver le travail en cours.
+Lire d’abord `VISION.md`. Consulter `docs/Glurdy-note-de-concept-v1.8.md` puis `docs/Glurdy-Cahier-developpement-v1.8.md`. Lire les décisions, le journal, la feuille de route et les exigences concernées. Le dépôt et son suivi constituent la mémoire du développement. Ne présumer aucun contexte de conversation. Vérifier la branche, les changements en cours, les acquis, les décisions, les limites et les preuves manquantes. Préserver le travail existant.
 
-Le cahier fixe les exigences et la recette. La vision guide les choix ouverts d’architecture, d’interface et d’interaction. En cas de contradiction, documenter le conflit et demander un arbitrage avant de changer le périmètre. Continuer les travaux indépendants. Préserver les textes de référence sauf demande explicite.
+Respecter le découpage des sessions. La session 00 précède la passe 1. Ses consignes figurent dans `SESSION-00.md`. Ne pas la rejouer à chaque tâche. Se limiter à la session demandée et ne jamais démarrer automatiquement la suivante.
 
-Une tâche couvre la session demandée. La session 00 précède la passe 1. Les instructions propres à cette initialisation figurent dans `SESSION-00.md`. Ne pas la rejouer à chaque tâche.
+## Décisions de conception
 
-## Conception
+Le cahier fixe les exigences fonctionnelles et les critères de recette. Pour les choix ouverts d’architecture, d’interface et d’interaction, se guider en permanence sur la vision et la note de concept. Préserver les textes de référence sauf demande explicite. Toute conversion d’une orientation artistique en fonctionnalité ou critère de recette exige un arbitrage explicite.
+
+En cas de contradiction ou de difficulté technique menaçant une intention artistique, décrire les conséquences et les solutions possibles. Demander un arbitrage avant de changer le périmètre. Continuer les travaux indépendants. Ne jamais simplifier l’intention en silence. Examiner les effets de toute convention technique ou ergonomique avant de la substituer à un choix artistique.
+
+Se limiter aux fonctions demandées. Privilégier des solutions simples, explicites, maintenables et compatibles avec la distribution autonome. Éviter les abstractions prématurées et les dépendances superflues. Justifier toute refonte architecturale importante et obtenir un accord préalable.
+
+## Écriture et jeu
+
+- Dans l’interface, l’interprétation, la performance, les archives et l’édition, préserver l’autonomie et l’égale importance de l’œuvre visuelle et de l’œuvre littéraire. Toutes deux peuvent émerger au cours du même set. Un vers garde sa valeur littéraire même sans interprétation visuelle, code exécutable ou geste joué.
+- Distinguer écrire, interpréter et jouer. Faire coexister programmation directe, injonction et rumination écrite. Respecter le rythme, les silences, les hésitations, les répétitions, les ambiguïtés et les tensions poétiques intentionnelles. Ne pas normaliser les choix esthétiques ou linguistiques. La normalisation de recherche prévue par R01 laisse l’original intact.
+- Laisser l’artiste modifier, refuser ou ignorer une proposition Vibe. Sa réception ne déplace jamais le curseur. Seule l’action `[ Jouer ]` la déclenche.
+
+## Bibliothèques et correspondances sensibles
+
+Les bibliothèques de l’artiste sont au cœur de l’instrument. Préserver la possibilité de construire, organiser, enrichir et transformer ses correspondances au fil des préparations et des performances. Respecter les singularités, les contradictions et les associations de cette grammaire personnelle. Donner priorité au dictionnaire d’auteur et empêcher le modèle d’uniformiser ce répertoire.
+
+Le dictionnaire restitue les choix de l’artiste. La recherche retrouve les voisins. Le micro-LLM compose les relations. Le moteur valide puis exécute. L’artiste décide de jouer. Ne déléguer au modèle aucune autre responsabilité de cette chaîne.
+
+Préserver la provenance, les permissions et la confidentialité des textes et des bibliothèques. Distinguer conservation privée, utilisation par Vibe et diffusion publique.
+
+## Continuité de la performance
 
 - Distribuer un seul `dist/glurdy.html` autonome. Construire depuis les sources, sans modifier manuellement ni versionner la sortie. Maintenir une scène partagée entre Live, Studio et Archives. Garder la projection indépendante.
 - Viser la compatibilité hydra-synth 1.4.0 à entrées et dépendances équivalentes. Distinguer une cible de compatibilité d’un résultat mesuré. Aucune extension graphique en phase 1.
-- Préserver le jeu direct, les liaisons son → image, Prendre/Rendre et la continuité du rendu. Le poème doit rester éditable pendant l’inférence. Une proposition Vibe attend toujours l’action Jouer et ne déplace jamais le curseur.
-- Le dictionnaire restitue les choix de l’artiste. La recherche retrouve les voisins. Le micro-LLM compose les relations. Le moteur valide puis exécute. Un seul modèle local, fixé pendant le set. Respecter les permissions des textes et la séparation des données privées et publiques.
-- Aucun secret, poids volumineux, média privé ou archive personnelle dans Git. Documenter les droits de redistribution et la provenance des ressources. Le réseau nécessaire à la préparation du poste ne doit pas devenir une dépendance native en concert.
+- Maintenir le rendu audiovisuel, l’écriture et le jeu direct pendant la recherche et l’interprétation. Garder le poème éditable pendant l’inférence. Préserver les liaisons son → image et Prendre/Rendre.
+- Utiliser un seul modèle local, fixé pendant le set. Le réseau nécessaire à la préparation du poste ne doit pas devenir une dépendance native en concert. Respecter l’autonomie locale exigée par le cahier.
+- Séparer l’espace privé de l’artiste de la sortie choisie pour le public. Permettre la reprise, la relecture et la recomposition des traces sans altérer la performance originale.
 
 ## Modules et preuves
 
@@ -29,17 +49,28 @@ Sous `src/`, réserver `engine` au moteur et à l’état partagé, `audio` aux 
 ./scripts/verify
 ```
 
-Pour une anomalie, reproduire puis ajouter un test de régression. Pour un format modifié, tester la migration d’un document antérieur. Distinguer mesures, simulations, contrôles automatisés, essais sur matériel et validation artistique. Un test omis ou impossible n’est jamais réussi. Signaler les limites et fournir un protocole reproductible.
+Exécuter DEP02 depuis la racine avec la version de Node indiquée dans `.node-version`. Conserver les rapports hors de `dist/`. Vérifier les acquis des sessions précédentes en rejouant les scénarios concernés. Pour une anomalie, reproduire puis ajouter un test de régression. Pour un format modifié, fournir une migration et tester l’ouverture d’un document antérieur.
+
+- Ne jamais déclarer une exigence satisfaite sans preuve adaptée ni modifier les critères pour faire passer un test. Un test omis ou impossible n’est jamais réussi.
+- Identifier toute simulation, maquette, substitution déterministe ou réponse préenregistrée. Préciser sa portée, ses limites et les conditions de son remplacement. Ne jamais la présenter comme la fonction réelle.
+- Séparer mesures, estimations et objectifs. Distinguer compilation, fonctionnement, performances, compatibilité et qualité d’interprétation. La validation artistique appartient à l’artiste. Ne jamais l’anticiper ni la déclarer sans demande explicite.
+- Distinguer contrôles automatisés et essais sur matériel. Signaler les limites du cloud et celles du matériel en scène. Documenter les dépendances matérielles, logicielles et réseau. Pour le modèle local, relever dès que possible poids, consommation mémoire, temps de chargement et d’inférence. Fournir un protocole reproductible pour les vérifications restantes.
 
 ## Fin de session
 
-Actualiser `DEVELOPPEMENT.md`, `EXIGENCES.md`, `ROADMAP.md` et, en cas de décision, `DECISIONS.md`. Rendre compte en français des résultats, commandes, fichiers, limites et essais manuels. Fournir la prochaine consigne. Préparer une demande de fusion ciblée. Ne pas fusionner, publier une release ou déclarer une validation artistique sans demande explicite.
+Rattacher la contribution à sa passe et aux identifiants concernés. Actualiser `DEVELOPPEMENT.md`, `EXIGENCES.md`, `ROADMAP.md` et, en cas de décision, `DECISIONS.md`. Consigner décisions, résultats, difficultés, régressions éventuelles et travail restant.
 
-Rattacher la contribution à sa passe et aux identifiants concernés. Utiliser uniquement des exemples autorisés dans les tests et comptes rendus publics. Dans la demande de fusion, citer les fichiers, la procédure de reproduction et les preuves manquantes. Exécuter DEP02 depuis la racine avec la version de Node indiquée dans .node-version. Conserver les rapports hors de dist/.
+Rendre compte en français des résultats, commandes, fichiers, limites et essais manuels. Fournir une consigne de reprise autonome pour une nouvelle conversation Codex, avec la révision de départ, la prochaine tâche et les preuves attendues. Préparer une demande de fusion ciblée indiquant les fichiers, la procédure de reproduction et les preuves manquantes.
+
+## Protection du dépôt
+
+Travailler sur une branche dédiée à chaque intervention. Sans autorisation explicite, ne jamais pousser directement sur `main`, fusionner, réécrire l’historique, supprimer une branche distante ou publier une release.
+
+Exclure de Git les secrets, poids volumineux, médias privés et archives personnelles. Ne jamais publier de données personnelles, secrets, médias privés ou contenus artistiques non autorisés. Documenter la provenance et les droits de redistribution des ressources. Utiliser uniquement des exemples autorisés dans les tests et comptes rendus publics.
 
 ## Identité Git obligatoire
 
-Ce dépôt utilise exclusivement le compte GitHub `marcel-simplexe`. À l’initialisation de chaque copie, configurer localement l’identité suivante.
+Ce dépôt utilise exclusivement le compte GitHub `marcel-simplexe`. Dans chaque nouvel environnement Codex, à l’initialisation de chaque copie, configurer localement l’identité suivante.
 
 ```sh
 git config --local user.name 'Marcel Simplexe'
@@ -49,3 +80,5 @@ git config --local user.email '296315948+marcel-simplexe@users.noreply.github.co
 Avant chaque commit et chaque push, même automatisé, exécuter `git var GIT_AUTHOR_IDENT` et `git var GIT_COMMITTER_IDENT`. Les deux identités effectives doivent être exactement `Marcel Simplexe <296315948+marcel-simplexe@users.noreply.github.com>` hors date et fuseau. Contrôler aussi les auteurs conservés lors d’une reprise ou modification de commit et les éventuelles mentions de coauteur.
 
 Avant chaque push, contrôler la destination avec `git remote get-url --push origin` et vérifier que le compte authentifié pour l’envoi est `marcel-simplexe`. La cible attendue est `github.com/marcel-simplexe/glurdy`. Examiner avec `git log --format=fuller` chaque commit à envoyer, y compris tout l’historique lors du premier envoi. Vérifier auteur et validateur de chacun. Si un contrôle échoue, si une autre identité apparaît ou si la vérification est impossible, suspendre l’opération et signaler le problème. Ne jamais publier de jeton ou d’adresse personnelle.
+
+Avant toute publication, revérifier les identités effectives de l’auteur et du committer, le compte authentifié (`marcel-simplexe`, identifiant `296315948`) et la destination. Au moindre doute, suspendre la publication et le signaler.

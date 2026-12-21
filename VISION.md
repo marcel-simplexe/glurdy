@@ -2,6 +2,8 @@
 
 **Écrire un poème en jouant l’image.**
 
+Glurdy est un instrument de création poétique et audiovisuelle en temps réel. Il permet d’écrire, d’interpréter et de jouer l’image depuis le langage, de construire ses propres correspondances sensibles et de faire émerger, au cours d’une même performance, une œuvre visuelle et une œuvre littéraire.
+
 Glurdy est un instrument de livecoding visuel et poétique qui s’inscrit dans la continuité d’Hydra.
 
 Sur scène, l’artiste improvise un texte et des images. Chaque vers peut devenir un geste visuel, interprété par un petit modèle de langage embarqué localement, à partir d’un répertoire de fonctions et d’associations poétiques que l’artiste enrichit au fil de sa pratique.
