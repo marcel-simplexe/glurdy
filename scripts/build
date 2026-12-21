@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+import { mkdirSync, writeFileSync, renameSync } from 'node:fs'
+import { render, inspect } from './compile.js'
+
+const html = render()
+mkdirSync('dist', { recursive: true })
+writeFileSync('dist/glurdy.tmp', html, { flag: 'wx' })
+renameSync('dist/glurdy.tmp', 'dist/glurdy.html')
+inspect('dist')

@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+import { createHash } from 'node:crypto'
+import { mkdtempSync, writeFileSync, rmSync, mkdirSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { pathToFileURL } from 'node:url'
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+import binary from '@sparticuz/chromium'
+import { inspect } from './compile.js'
+
+const bytes = inspect('dist')
+console.log(bytes.length, 'octets, SHA-256', createHash('sha256').update(bytes).digest('hex'))
+const root = mkdtempSync(tmpdir() + '/glurdy-')
+process.env.TMPDIR = root
+try {
+  mkdirSync(root + '/isolated')
+  const file = root + '/isolated/glurdy.html'
+  writeFileSync(file, bytes)
+  const browser = await chromium.launch({ executablePath: await binary.executablePath() })
+  try {
+    const page = await browser.newPage({ offline: true })
+    const errors = []
+    const url = pathToFileURL(file).href
+    page.on('pageerror', e => errors.push(e.message))
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
+    page.on('request', r => { if (r.url() !== url) errors.push(r.url()) })
+    await page.goto(url)
+    assert.equal(await page.locator('h1').innerText(), 'Glurdy · vérification de compilation')
+    const status = page.locator('output')
+    assert.equal(await status.innerText(), 'En attente')
+    await page.getByRole('button', { name: '[ Vérifier ]' }).click()
+    assert.equal(await status.innerText(), 'Interaction confirmée')
+    assert.deepEqual(errors, [])
+    console.log('Chromium', browser.version(), '· fichier isolé hors ligne et clic réussis')
+  } finally {
+    await browser.close()
+  }
+} finally {
+  rmSync(root, { recursive: true, force: true })
+}

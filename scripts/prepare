@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+node --input-type=module -e "import {render} from './scripts/compile.js'; render()"
+test "$(node -v)" = "v$(cat .node-version)" || { echo "Node requis : $(cat .node-version)" >&2; exit 1; }
+npm ci --cache .cache/npm --ignore-scripts --no-audit --no-fund

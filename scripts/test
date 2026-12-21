@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+echo "Hors périmètre : matériel de scène et validation artistique"
+node --test tests/*.test.js

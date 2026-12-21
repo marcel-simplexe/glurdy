@@ -1,0 +1,10 @@
+/dist/
+/reports/
+/node_modules/
+/.cache/
+.env*
+/private/
+*.gguf
+*.safetensors
+*.onnx
+*.bin
