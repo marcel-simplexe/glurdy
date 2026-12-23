@@ -1,6 +1,6 @@
 # Glurdy · Feuille de route
 
-**Sept passes, 57 sessions après 00.** Le créateur a validé ce cadre révisable dans [VAL-003](DECISIONS.md). La session 00 a livré la vérification de compilation. MAND-01 soumis à examen. Geste 01.1, référence 01.2 et [comparaison 01.3](lab/README.md) disponibles. Arrêt sur ARB-006. Le [journal](DEVELOPPEMENT.md) et le [suivi des exigences](EXIGENCES.md) indiquent les résultats acquis.
+**Sept passes, 57 sessions après 00.** Le créateur a validé ce cadre révisable dans [VAL-003](DECISIONS.md). La session 00 a livré la vérification de compilation. MAND-01 soumis à examen. Geste 01.1, référence 01.2 et [comparaison 01.3](lab/README.md) disponibles. ARB-006 A retient l’instrumentation d’Hydra. Le [journal](DEVELOPPEMENT.md) et le [suivi des exigences](EXIGENCES.md) indiquent les résultats acquis.
 
 [57 fiches détaillées](docs/SESSIONS.md) · [139 engagements et preuves prévues](docs/MATRICE.md) · [Correspondance des plans de 21, 54 et 57 sessions](docs/CORRESPONDANCE.md)
 
@@ -14,7 +14,7 @@
 | 06 · Archives | 06.1–06.8 | Monter le poème le lendemain et préparer un autre set sans altérer l’original. |
 | 07 · Qualification | 07.1–07.7 | Répéter, corriger, qualifier une version figée et préparer sa diffusion sous autorisation. |
 
-La conception visuelle accompagne chaque passe manipulable. Après 01.3, présenter les trois voies au créateur selon [DIALOGUE.md](DIALOGUE.md). Tout engagement durable du moteur graphique attend son positionnement explicite. Les études indépendantes restent possibles dans le mandat reçu.
+La conception visuelle accompagne chaque passe manipulable. Après 01.3, les trois voies ont été présentées selon [DIALOGUE.md](DIALOGUE.md). Respecter [ARB-006](DECISIONS.md). Les études indépendantes restent possibles dans le mandat reçu.
 
 Une session identifie un objectif. Les 57 sessions n’imposent ni 57 conversations, ni 57 demandes de fusion, ni 57 validations. Proposer des regroupements cohérents et respecter le périmètre explicitement confié. Conserver pour chaque identifiant ses dépendances, résultats attendus et preuves. Le nombre de commits reste libre. Une conversation peut couvrir plusieurs sessions et un mandat traverser plusieurs conversations.
 

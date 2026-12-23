@@ -68,6 +68,6 @@ P01 P05 REF01 H01 H02 en exploration. Chromium 143, SwiftShader demandé, WebGL 
 
 DEP02 réussi, application inchangée. Les lectures synchrones ralentissent le rendu. Comparaison limitée à une chaîne et une sortie. Corpus complet, modulation et routage restent ouverts.
 
-### 01.3 · MAND-01 en attente d’arbitrage
+### 01.3 · MAND-01 · arbitrage rendu
 
-Après 588dc69, comparaison ARB-005 B effectuée. [Rapport, sources, contrôles et limites](lab/README.md). Trois voies exécutées. Le refus de script diffère en C, le carnet fictif reste inaccessible et les repères sont reconstruits depuis zéro. Aucun moteur adopté. Prochaine action du créateur, arbitrer ARB-006. Suivre [REPRISE.md](REPRISE.md). Les essais sur poste et l’examen des licences restent ouverts. Aucune qualification de scène.
+Après 588dc69, comparaison ARB-005 B effectuée. [Rapport, sources, contrôles et limites](lab/README.md). Trois voies exécutées. Le refus de script diffère en C, le carnet fictif reste inaccessible et les repères sont reconstruits depuis zéro. Après examen de 0e28723, le créateur retient le 23 décembre 2026 la voie A, instrumentation d’Hydra ([ARB-006](DECISIONS.md)). Aucun nouveau mandat engagé. Suivre [REPRISE.md](REPRISE.md). Les essais sur poste et l’examen des licences restent ouverts. Aucune qualification de scène.

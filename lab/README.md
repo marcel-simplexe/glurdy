@@ -48,4 +48,6 @@ A et B embarquent hydra-synth 1.4.0 sous GNU AGPL v3. Examiner obligations de fo
 
 Dans les trois cas, une bibliothèque préparée peut rester locale au prix de ses octets. L’accès réseau ne peut être présumé. L’exécution directe ne garantit ni observation complète, ni pilotage, ni admission dans Vibe. Conserver à terme le script original, ses droits, les actions observables et les limites de relecture. Ne donner à Vibe que des paramètres validés, sans interdire le reste du jeu.
 
-**Avis.** Préférer A comme étape réversible pour DOCT-01/02/03. Reconsidérer B si une reprise exige un état inaccessible de l’extérieur. Garder C comme témoin tant que sa couverture reste étroite. Vérifier DOCT-08/09 avec scripts personnels autorisés, document isolé, refus, tampons, transition et bibliothèques sur deuxième pile. Aucun choix durable avant réponse à [ARB-006](../DECISIONS.md).
+**Avis.** Préférer A comme étape réversible pour DOCT-01/02/03. Reconsidérer B si une reprise exige un état inaccessible de l’extérieur. Garder C comme témoin tant que sa couverture reste étroite. Vérifier DOCT-08/09 avec scripts personnels autorisés, document isolé, refus, tampons, transition et bibliothèques sur deuxième pile.
+
+**Décision ultérieure.** Le créateur a retenu A seule dans [ARB-006](../DECISIONS.md).
