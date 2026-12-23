@@ -17,14 +17,14 @@ export function validate(plan) {
   return structuredClone(plan)
 }
 export function normalize(s){return s.trim().toLocaleLowerCase('fr').replace(/\s+/gu,' ')}
-export function request({line,context,allowContext,note,allowNote},pair) {
+export function request({line,context,allowContext,note,allowNote},pair,subject=pair[0]?.id) {
   const [a,b]=validate(pair)
   if(!b||normalize(a.word)===normalize(b.word)) throw Error('Deux expressions distinctes nécessaires')
   const supplied=[allowContext&&context,allowNote&&note,line].filter(Boolean).join('\n')
   if(!line.trim()||supplied.includes('<|')) throw Error('Passage vide ou marqueur réservé')
-  return '<|im_start|>user\nA = '+a.word+'. B = '+b.word+'.\nA avant B → A\nA après B → B\nB avant A → B\nB après A → A\n'+supplied+' →<|im_end|>\n<|im_start|>assistant\n'
+  return '<|im_start|>user\nReformule avec '+a.word+' et '+b.word+' : '+supplied+'<|im_end|>\n<|im_start|>assistant\nLa '+(subject===b.id?b.word:a.word)+' arrive'
 }
 export function resolve(raw,pair){
-  if(!['A','B'].includes(raw)) throw Error('Réponse non reconnue')
-  return validate(raw==='A'?pair:[...pair].reverse())
+  if(![' avant',' après'].includes(raw)) throw Error('Réponse non reconnue')
+  return validate(raw===' avant'?pair:[...pair].reverse())
 }

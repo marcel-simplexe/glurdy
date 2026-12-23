@@ -8,6 +8,10 @@ Glurdy est un projet d’instrument de livecoding visuel et poétique dans la co
 
 [Vision artistique](VISION.md) · [Note de concept](docs/Glurdy-note-de-concept-v1.8.md) · [Cahier de développement](docs/Glurdy-Cahier-developpement-v1.8.md)
 
+## MAND-02 · écrire, interpréter, jouer
+
+[Essayer les deux fiches, construire le HTML autonome et consulter les limites](lecture/README.md). Le prototype expérimental est construit séparément. La CI ne télécharge aucun poids et conserve le témoin léger de 01.1.
+
 ## MAND-01 · prototype
 
 [Comparer les trois voies du moteur et reproduire les essais](lab/README.md)

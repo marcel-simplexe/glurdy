@@ -1,6 +1,6 @@
 import {Wllama} from '@wllama/wllama/esm/index.js'
 
-function blob(key,type) {
+export function blob(key,type) {
   const parts=[]
   for(const node of document.querySelectorAll('script[data-key="'+key+'"]')) {
     parts.push(Uint8Array.fromBase64(node.textContent))

@@ -17,7 +17,7 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | A02 | Studio, préparation et bibliothèque | 2 | À examiner | — |
 | A03 | Archives, relecture et édition | 2 | À examiner | — |
 | A04 | Passer d’un espace à l’autre | 2 | À examiner | — |
-| A05 | Vérifier le premier lancement | 2 | Étude partielle | [01.1](DEVELOPPEMENT.md) |
+| A05 | Vérifier le premier lancement | 2 | Étude partielle | [01.1](DEVELOPPEMENT.md) · [01.5](lecture/README.md) |
 | A06 | Distinguer répétition, session et navigation | 2 | À examiner | — |
 | A07 | Préserver un état commun sans confondre les versions | 2 | À examiner | — |
 | A08 | Faire durer la scène au-delà de la vue | 2 | À examiner | — |
@@ -50,11 +50,11 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | V02 | Régler la liberté d’interprétation | 4 | À examiner | — |
 | V03 | Garder la décision visible | 4 | À examiner | — |
 | V04 | Préserver la voix de l’artiste | 4 | À examiner | — |
-| V05 | Répartir le budget de contexte | 4 | À examiner | — |
+| V05 | Répartir le budget de contexte | 4 | Étude partielle | [01.5](lecture/README.md) |
 | V06 | Rappeler un motif ancien | 4 | À examiner | — |
 | V07 | Séparer les mémoires | 4 | À examiner | — |
-| V08 | Qualifier le modèle embarqué | 4 | À examiner | — |
-| V09 | Prévoir l’indisponibilité | 4 | À examiner | — |
+| V08 | Qualifier le modèle embarqué | 4 | Étude partielle | [01.4](lecture/README.md) |
+| V09 | Prévoir l’indisponibilité | 4 | Étude partielle | [01.5](lecture/README.md) |
 | ST01 | Rassembler A1 | 5 | À examiner | — |
 | ST02 | Contrôler la portabilité | 5 | À examiner | — |
 | ST03 | Appliquer une préparation avant le set | 5 | À examiner | — |
@@ -63,8 +63,8 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | M02 | Avertir avant tout changement | 5 | À examiner | — |
 | M03 | Produire un seul fichier .glurdy | 5 | À examiner | — |
 | M04 | Verrouiller la session et tracer | 5 | À examiner | — |
-| BIB01 | Garder une seule zone de notes | 5 | À examiner | — |
-| N03 | Indexer uniquement ce qui est autorisé | 5 | À examiner | — |
+| BIB01 | Garder une seule zone de notes | 5 | Étude partielle | [01.6](lecture/README.md) |
+| N03 | Indexer uniquement ce qui est autorisé | 5 | Étude partielle | [01.6](lecture/README.md) |
 | BIB04 | Répondre et expliquer | 5 | À examiner | — |
 | BIB06 | Distinguer conservation, usage et diffusion | 5 | À examiner | — |
 | C08.1 | Valider le manifeste | 5 | À examiner | — |
@@ -74,17 +74,17 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | C08.5 | Activer une fiche à la fois | 5 | À examiner | — |
 | C08.6 | Transporter le consentement | 5 | À examiner | — |
 | C08.7 | Vérifier sur deux fiches | 5 | À examiner | — |
-| R01 | Consulter le dictionnaire d’auteur | 5 | À examiner | — |
+| R01 | Consulter le dictionnaire d’auteur | 5 | Étude partielle | [01.6](lecture/README.md) |
 | R02 | Chercher dans les modules activés | 5 | À examiner | — |
-| R03 | Traiter les définitions ouvertes | 5 | À examiner | — |
-| R04 | Quand rien ne correspond | 5 | À examiner | — |
+| R03 | Traiter les définitions ouvertes | 5 | Étude partielle | [01.6](lecture/README.md) |
+| R04 | Quand rien ne correspond | 5 | Étude partielle | [01.6](lecture/README.md) |
 | R05 | Résoudre pour une fois ou pour la suite | 5 | À examiner | — |
-| R06 | Isoler la contribution de chaque composant | 5 | À examiner | — |
+| R06 | Isoler la contribution de chaque composant | 5 | Étude partielle | [01.6](lecture/README.md) |
 | D01 | Séparer les accès | 5 | À examiner | — |
-| D02 | Limiter le contexte du modèle | 5 | À examiner | — |
-| D03 | Contrôler l’exécution | 5 | Étude partielle | [01.3](lab/README.md) |
-| D04 | Tracer l’origine exacte | 5 | À examiner | — |
-| D05 | Tester le cloisonnement | 5 | À examiner | — |
+| D02 | Limiter le contexte du modèle | 5 | Étude partielle | [01.5](lecture/README.md) |
+| D03 | Contrôler l’exécution | 5 | Étude partielle | [01.3](lab/README.md) · [01.5](lecture/README.md) |
+| D04 | Tracer l’origine exacte | 5 | Étude partielle | [01.6](lecture/README.md) |
+| D05 | Tester le cloisonnement | 5 | Étude partielle | [01.5](lecture/README.md) |
 | X01 | Retrait d’un module actif | 5 | À examiner | — |
 | X02 | Cible disparue ou signature modifiée | 5 | À examiner | — |
 | X03 | Deux modules incompatibles dans un vers | 5 | À examiner | — |
@@ -102,7 +102,7 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | F05 | Structurer heure par heure | 6 | À examiner | — |
 | F06 | Ne perdre ni la demande ni la réponse | 6 | À examiner | — |
 | F07 | Annexer la bibliothèque de l’utilisateur | 6 | À examiner | — |
-| F08 | Composer le PDF d’archive en LaTeX | 6 | À examiner | — |
+| F08 | Composer le PDF d’archive en LaTeX | 6 | Étude partielle | [01.4](lecture/README.md) |
 | AR01 | Trace documentaire | 6 | À examiner | — |
 | AR02 | Relecture visuelle par défaut | 6 | À examiner | — |
 | AR03 | Relecture sonore ou captation en option | 6 | À examiner | — |
@@ -133,12 +133,12 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | H05 | Comparer le parcours à Hydra | 7 | À examiner | — |
 | REF01 | Hydra et son éditeur | 1 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
 | REF02 | Origine des fichiers et autorisations | 1 | Étude partielle | [01.1](DEVELOPPEMENT.md) |
-| REF03 | Inférence locale | 1 | À examiner | — |
-| REF04 | Décisions encore soumises aux mesures | 1 | Étude partielle | [01.1](DEVELOPPEMENT.md) |
+| REF03 | Inférence locale | 1 | Étude partielle | [01.4](lecture/README.md) |
+| REF04 | Décisions encore soumises aux mesures | 1 | Étude partielle | [01.1](DEVELOPPEMENT.md) · [01.4](lecture/README.md) |
 | DEP01 | Organiser les sources | 00 | Socle minimal | [Journal 00](DEVELOPPEMENT.md#session-00) |
-| DEP02 | Reconstruire à partir d’une révision précise | 00 | Prototype vérifié | [Journal 00](DEVELOPPEMENT.md#session-00) |
+| DEP02 | Reconstruire à partir d’une révision précise | 00 | Prototype vérifié | [Journal 00](DEVELOPPEMENT.md#session-00) · [01.4](lecture/README.md) |
 | DEP03 | Encadrer les contributions de Codex | 00 | Consignes en place | [Journal 00](DEVELOPPEMENT.md#session-00) |
-| DEP04 | Qualifier et publier une version | 00 | [CI de consolidation réussie](https://github.com/marcel-simplexe/glurdy/actions/runs/50901193769), téléchargement manuel à vérifier | [Journal 00](DEVELOPPEMENT.md#session-00) |
+| DEP04 | Qualifier et publier une version | 00 | [CI de consolidation réussie](https://github.com/marcel-simplexe/glurdy/actions/runs/50901193769), téléchargement manuel à vérifier | [Journal 00](DEVELOPPEMENT.md#session-00) · [01.4](lecture/README.md) |
 
 ## Interaction de référence
 

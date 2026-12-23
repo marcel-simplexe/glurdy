@@ -103,3 +103,7 @@ Le créateur valide VAL-003 et institue AUT-1 à AUT-3. Les [14 regroupements](R
 Quelle voie retenir après ARB-005 B ? A instrumenter Hydra, B adapter ses sources, C développer un moteur compatible, ou différer. P01/P05, I03/I04, S03, J03, H01–03, D03, DOCT-01/02/03/08/09. Voir [preuves, coûts et réserves](lab/README.md). Conserver le témoin et contrôler scripts, refus et reprises sur un second profil après arbitrage.
 
 **ARB-006 : A** · Le créateur retient l’instrumentation d’hydra-synth 1.4.0, sans réserve exprimée. Garder la référence intacte. Une adaptation des sources ou un moteur propre nécessiterait un nouvel arbitrage. La couverture Hydra, la fidélité des reprises et les conditions de licence restent à vérifier.
+
+### MAND-02 · 23 décembre 2026 · portée
+
+Le créateur valide MAND-01 dans ses limites expérimentales, confirme ARB-006 A et autorise la fusion de la nº 5, puis 01.4 à 01.6 en AUT-2. Qwen, E5, WASM et le conditionnement du [prototype](lecture/README.md) sont des choix d’essai réversibles. Aucune adoption durable de modèle, modification des exigences ou autorisation de diffusion. La validation ne couvre ni les essais personnels ni la fusion de MAND-02.
