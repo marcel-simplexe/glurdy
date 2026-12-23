@@ -14,24 +14,54 @@ const root = mkdtempSync(tmpdir() + '/glurdy-')
 process.env.TMPDIR = root
 try {
   mkdirSync(root + '/isolated')
-  const file = root + '/isolated/glurdy.html'
+  const file = root + '/isolated/mouvement seul.html'
   writeFileSync(file, bytes)
   const browser = await chromium.launch({ executablePath: await binary.executablePath() })
   try {
+    for (let trial = 1; trial <= 3; trial++) {
     const page = await browser.newPage({ offline: true })
     const errors = []
     const url = pathToFileURL(file).href
     page.on('pageerror', e => errors.push(e.message))
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
     page.on('request', r => { if (r.url() !== url) errors.push(r.url()) })
+    await page.addInitScript(() => {
+      const stroke = CanvasRenderingContext2D.prototype.stroke
+      let strokes = 0
+      window.samples = []
+      CanvasRenderingContext2D.prototype.stroke = function () {
+        stroke.call(this)
+        if (++strokes % 109 === 0 && (samples.length < 3 || window.clicked)) {
+          const data = this.getImageData(0, 0, 1120, 580).data
+          let ink = 0, edge = 0
+          for (let i = 3; i < data.length; i += 4) {
+            ink += data[i]
+            if (i < 1120 * 170 * 4 || i >= 1120 * 410 * 4) edge += data[i]
+          }
+          samples.push({ ms: performance.now(), ink, edge })
+          window.clicked = false
+        }
+      }
+      addEventListener('click', () => { window.clicked = true; window.when = performance.now() }, true)
+    })
     await page.goto(url)
-    assert.equal(await page.locator('h1').innerText(), 'Glurdy · vérification de compilation')
-    const status = page.locator('output')
-    assert.equal(await status.innerText(), 'En attente')
-    await page.getByRole('button', { name: '[ Vérifier ]' }).click()
-    assert.equal(await status.innerText(), 'Interaction confirmée')
+    await page.waitForFunction(() => samples.length === 3)
+    const button = page.getByRole('button')
+    await button.click()
+    assert.equal(await button.innerText(), 'Déployer')
+    const report = await page.evaluate(() => ({
+      ready: performance.getEntriesByName('ready')[0].startTime,
+      samples, response: samples[3].ms - window.when
+    }))
+    const [a,b,c,d] = report.samples
+    assert(a.ink > 0 && a.ink !== b.ink && b.ink !== c.ink)
+    assert(d.ink > 0 && d.edge === 0 && a.edge > 0)
+    await button.click()
+    assert.equal(await button.innerText(), 'Resserrer')
     assert.deepEqual(errors, [])
-    console.log('Chromium', browser.version(), '· fichier isolé hors ligne et clic réussis')
+    console.log(browser.version(), trial, JSON.stringify(report))
+    await page.close()
+    }
   } finally {
     await browser.close()
   }

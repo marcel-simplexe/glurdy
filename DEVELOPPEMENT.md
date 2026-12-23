@@ -37,3 +37,37 @@ HTML inchangé de 1 147 octets, SHA-256 `8e6d28c642df74eddc381e837efccf694f9104e
 Cloud Linux x86-64, Node 24.22.3, npm 11.19.1. Exécution de `./scripts/prepare`, `./scripts/build`, `./scripts/test`, `./scripts/verify`. Neuf tests réussis, aucun ignoré. tests/roadmap.test.js vérifie les sept passes, les 57 fiches, les correspondances des 21 et 54 sessions, les cinq étapes ordonnées pour 139 engagements et les liens locaux du suivi. HTML témoin de 1 147 octets, même empreinte qu’en 00. Chromium 143.0.7499.0, clic en contexte hors ligne. Aucune mesure de scène ni validation artistique.
 
 Contrôler la CI et le fichier téléchargé selon le README avant fusion. Revoir les bases des demandes dépendantes après chaque fusion autorisée. Attendre une demande distincte pour 01.1. Les fiches décrivent des travaux futurs.
+
+## VAL-004 et MAND-01 · AUT-2 · passe 1 · 23 décembre 2026
+
+Fusions GitHub nº 1 à 4 par marcel-simplexe, commits préservés, validateur automatique GitHub. Les nº 2 et 3 reciblées sur main conservent les arbres testés par Actions sans nouvelle exécution. DEP02 local et HTML des quatre artefacts vérifiés hors ligne avec Chromium (connecteur GitHub, 1 147 octets, même empreinte que 00). Les actions checkout, setup-node et upload-artifact v4 déclarent Node 20. GitHub signale la bascule sur 24. Tester séparément leurs versions natives Node 24 et comparer l’artefact avant adoption. Aucun changement de workflow.
+
+### 01.1 · Premier mouvement
+
+Base 1f44964. DEP01–04, A01/A05/U01, REF02/04 partiels. Animation originale sans média tiers. Le clic modifie l’amplitude sans interrompre le temps. DEP02, dix tests dont source absente, altération et import CSS, aucune requête supplémentaire. Linux x86-64, limite 8 Gio, Node 24.22.3, Chromium 143.0.7499.0 automatisé, profils neufs hors ligne dans un processus partagé, fenêtre 1280 × 720, Canvas 2D 1120 × 580, accélération non établie.
+
+Millisecondes depuis navigation file, puis latence depuis clic. Instrumentation de verify sur les trois premiers dessins, somme alpha différente et disparition de l’encre périphérique au clic. Lecture des pixels incluse.
+
+| Profil | Gestionnaire prêt | Dessin initial | Mouvement | Troisième | Réponse |
+|---|---:|---:|---:|---:|---:|
+| 1 | 16,7 | 53,8 | 72,8 | 136,1 | 26 |
+| 2 | 13,8 | 43,4 | 62,7 | 100 | 20,4 |
+| 3 | 13,7 | 44,6 | 61,6 | 98 | 21,1 |
+
+2 288 octets, SHA-256 926016bbb0132a668993f69df73d8019c581ff5dadb593bac74d2b0aa11dd645. Canal HTML joint et Actions à vérifier sur cette sortie. Le filtre lexical manque les URL construites et peut refuser des littéraux bénins. CSP restrictive avec code inline, aucune garantie contre un fichier modifié. Vérifier l’empreinte avant ouverture. Sur poste, suivre README par double-clic avec coupure physique, chronométrer depuis le geste d’ouverture, noter l’instant où l’artiste perçoit le contrôle. L’affichage écran, le démarrage du processus, les restrictions file du navigateur et U01 complet restent ouverts.
+
+### 01.2 · Référence et témoins
+
+Deux archives propres de bdad5bb, DEP02 et comparaison binaire réussis avec la même empreinte. Préparation indépendante du banc depuis la racine après DEP02, avec npm ci --prefix lab --ignore-scripts puis node lab/run.js. Les HTML de reports s’ouvrent seuls sans fragment pour jouer. Les sources de référence proviennent du paquet npm hydra-synth 1.4.0 verrouillé (AGPL v3), sans modification pour R et A. L’éditeur Hydra n’intervient pas. A observe l’heure et l’alternance des tampons par enveloppe de tick. Entrées dans lab/scene.js, aucun média privé, réseau coupé, son et capture désactivés.
+
+P01 P05 REF01 H01 H02 en exploration. Chromium 143, SwiftShader demandé, WebGL highp, 64 × 36, graine JS 41, 30 bpm, pas de 1000/60 ms. Fonction de fréquence, synchro par tableau, phase omise, feedback 65 %. À 12, TypeError sur méthode absente puis oscillateur par défaut. Retour à 14, rampe de 20 à 40, saut à 90. Première tentative invalidée par une horloge libre avant le test. Horloge manuelle dès l’ouverture désormais. 600 appels observés sur A, temps final 10 s à l’arrondi près. Zéro pixel RGBA divergent aux images 1, 10, 12, 30, 60, 120 et 600. Empreintes 1, 60, 600 dans l’ordre.
+
+    8af13f0bd4d82f021355d906e13cd665c5d25e6f44a518f280d53dabb698cbde
+    0645f9f9587c8d17bae5aab0aebac73a0adb20f203e397e6377727748ec53276
+    8cc6b1ea0c0454bd256e658e2bdac6d4b913d9ca73c5f84153b90e0f9d4b19ac
+
+DEP02 réussi, application inchangée. Les lectures synchrones ralentissent le rendu. Comparaison limitée à une chaîne et une sortie. Corpus complet, modulation et routage restent ouverts.
+
+### 01.3 · MAND-01 · arbitrage rendu
+
+Après 588dc69, comparaison ARB-005 B effectuée. [Rapport, sources, contrôles et limites](lab/README.md). Trois voies exécutées. Le refus de script diffère en C, le carnet fictif reste inaccessible et les repères sont reconstruits depuis zéro. Après examen de 0e28723, le créateur retient le 23 décembre 2026 la voie A, instrumentation d’Hydra ([ARB-006](DECISIONS.md)). Aucun nouveau mandat engagé. Suivre [REPRISE.md](REPRISE.md). Les essais sur poste et l’examen des licences restent ouverts. Aucune qualification de scène.

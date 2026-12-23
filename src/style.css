@@ -1,21 +1,8 @@
-body {
-  margin: 0;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  background: #10191c;
-  color: #faf4df;
-  font: 1rem monospace;
-}
-main { width: min(86%, 38rem); border-top: 2px solid; }
-p, output { color: #ace6cc; }
-h1 { margin: 2rem 0; font-size: clamp(1.6rem, 6vw, 3rem); }
-button {
-  background: #ace6cc;
-  color: #10191c;
-  font: inherit;
-  padding: .8rem;
-  margin: 0 1rem 1rem 0;
-  border: none;
-  cursor: pointer;
-}
+body { margin:0; background:#11111b; color:#f8ecd5; font:14px monospace }
+main { min-height:100svh; display:grid; grid-template-rows:auto 1fr auto; place-items:center }
+header { width:88%; display:flex; align-items:center; justify-content:space-between; padding-top:5vh }
+h1 { margin:0; font:italic clamp(32px,5vw,64px) Georgia,serif; letter-spacing:-.06em }
+span { color:#cebfd5; font-size:clamp(10px,1.3vw,14px) }
+canvas { width:min(100%,125vh); display:block }
+button { margin-bottom:7vh; border:1px solid #ff926e; border-radius:3em; background:none; color:inherit; font:inherit; padding:1em 2em; cursor:pointer }
+button:hover, button:focus-visible { background:#ff926e; color:#11111b }

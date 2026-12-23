@@ -37,7 +37,9 @@ Appliquer [DIALOGUE.md](DIALOGUE.md) et le [cahier fonctionnel v1.9](docs/Glurdy
 
 ### Consultations ouvertes
 
-Aucune à la clôture des arbitrages de phase A. Les questions techniques du début du journal restent à instruire. Leurs numéros de session renvoient au découpage initial.
+Aucun arbitrage ouvert.
+
+Les questions techniques du début du journal restent à instruire. Leurs numéros de session renvoient au découpage initial.
 
 ### Décisions du 23 décembre 2026
 
@@ -95,3 +97,9 @@ Les numéros du journal de 00 et des questions initiales restent ceux de l’anc
 ## VAL-004 · Organisation des mandats · 23 décembre 2026
 
 Le créateur valide VAL-003 et institue AUT-1 à AUT-3. Les [14 regroupements](ROADMAP.md) couvrent une fois les 57 fiches. Vérifier la suite ordonnée des identifiants à chaque révision. Les règles de [décision](AGENTS.md) et de reprise restent indépendantes du nombre de conversations. Seul MAND-01 est confié en AUT-2, avec arrêt pour arbitrage après 01.3 et sans fusion fonctionnelle.
+
+### ARB-006 · Moteur graphique · 23 décembre 2026 · clos
+
+Quelle voie retenir après ARB-005 B ? A instrumenter Hydra, B adapter ses sources, C développer un moteur compatible, ou différer. P01/P05, I03/I04, S03, J03, H01–03, D03, DOCT-01/02/03/08/09. Voir [preuves, coûts et réserves](lab/README.md). Conserver le témoin et contrôler scripts, refus et reprises sur un second profil après arbitrage.
+
+**ARB-006 : A** · Le créateur retient l’instrumentation d’hydra-synth 1.4.0, sans réserve exprimée. Garder la référence intacte. Une adaptation des sources ou un moteur propre nécessiterait un nouvel arbitrage. La couverture Hydra, la fidélité des reprises et les conditions de licence restent à vérifier.

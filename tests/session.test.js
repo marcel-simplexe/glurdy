@@ -91,3 +91,10 @@ test('traçabilité des cinq arbitrages du 23 décembre 2026', () => {
   }
   assert.ok(spec.split('#### D05')[1].split(/^#/m)[0].includes('ARB-003'))
 })
+
+test('refus d’une référence externe dans les sources', t => {
+  const cwd = fixture(t)
+  for (const name of ['src', 'scripts', 'package.json']) cpSync(name, cwd + '/' + name, {recursive:true})
+  writeFileSync(cwd + '/src/style.css', '@import "outside.css"')
+  assert.match(spawnSync('./scripts/build', {cwd, encoding:'utf8'}).stderr, /Référence externe/)
+})
