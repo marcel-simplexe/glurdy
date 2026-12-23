@@ -37,3 +37,21 @@ HTML inchangé de 1 147 octets, SHA-256 `8e6d28c642df74eddc381e837efccf694f9104e
 Cloud Linux x86-64, Node 24.22.3, npm 11.19.1. Exécution de `./scripts/prepare`, `./scripts/build`, `./scripts/test`, `./scripts/verify`. Neuf tests réussis, aucun ignoré. tests/roadmap.test.js vérifie les sept passes, les 57 fiches, les correspondances des 21 et 54 sessions, les cinq étapes ordonnées pour 139 engagements et les liens locaux du suivi. HTML témoin de 1 147 octets, même empreinte qu’en 00. Chromium 143.0.7499.0, clic en contexte hors ligne. Aucune mesure de scène ni validation artistique.
 
 Contrôler la CI et le fichier téléchargé selon le README avant fusion. Revoir les bases des demandes dépendantes après chaque fusion autorisée. Attendre une demande distincte pour 01.1. Les fiches décrivent des travaux futurs.
+
+## VAL-004 et MAND-01 · AUT-2 · passe 1 · 23 décembre 2026
+
+Fusions GitHub nº 1 à 4 par marcel-simplexe, commits préservés, validateur automatique GitHub. Les nº 2 et 3 reciblées sur main conservent les arbres testés par Actions sans nouvelle exécution. DEP02 local et HTML des quatre artefacts vérifiés hors ligne avec Chromium (connecteur GitHub, 1 147 octets, même empreinte que 00). Les actions checkout, setup-node et upload-artifact v4 déclarent Node 20. GitHub signale la bascule sur 24. Tester séparément leurs versions natives Node 24 et comparer l’artefact avant adoption. Aucun changement de workflow.
+
+### 01.1 · Premier mouvement
+
+Base 1f44964. DEP01–04, A01/A05/U01, REF02/04 partiels. Animation originale sans média tiers. Le clic modifie l’amplitude sans interrompre le temps. DEP02, dix tests dont source absente, altération et import CSS, aucune requête supplémentaire. Linux x86-64, limite 8 Gio, Node 24.22.3, Chromium 143.0.7499.0 automatisé, profils neufs hors ligne dans un processus partagé, fenêtre 1280 × 720, Canvas 2D 1120 × 580, accélération non établie.
+
+Millisecondes depuis navigation file, puis latence depuis clic. Instrumentation de verify sur les trois premiers dessins, somme alpha différente et disparition de l’encre périphérique au clic. Lecture des pixels incluse.
+
+| Profil | Gestionnaire prêt | Dessin initial | Mouvement | Troisième | Réponse |
+|---|---:|---:|---:|---:|---:|
+| 1 | 16,7 | 53,8 | 72,8 | 136,1 | 26 |
+| 2 | 13,8 | 43,4 | 62,7 | 100 | 20,4 |
+| 3 | 13,7 | 44,6 | 61,6 | 98 | 21,1 |
+
+2 288 octets, SHA-256 926016bbb0132a668993f69df73d8019c581ff5dadb593bac74d2b0aa11dd645. Canal HTML joint et Actions à vérifier sur cette sortie. Le filtre lexical manque les URL construites et peut refuser des littéraux bénins. CSP restrictive avec code inline, aucune garantie contre un fichier modifié. Vérifier l’empreinte avant ouverture. Sur poste, suivre README par double-clic avec coupure physique, chronométrer depuis le geste d’ouverture, noter l’instant où l’artiste perçoit le contrôle. L’affichage écran, le démarrage du processus, les restrictions file du navigateur et U01 complet restent ouverts.

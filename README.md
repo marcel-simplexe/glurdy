@@ -8,9 +8,9 @@ Glurdy est un projet d’instrument de livecoding visuel et poétique dans la co
 
 [Vision artistique](VISION.md) · [Note de concept](docs/Glurdy-note-de-concept-v1.8.md) · [Cahier de développement](docs/Glurdy-Cahier-developpement-v1.8.md)
 
-## État après la session 00
+## MAND-01 · prototype
 
-**Artistes.** Seule la page de vérification existe. Aucun instrument jouable, moteur Hydra, modèle ou téléchargement de version qualifiée. Les consignes initiales plus bas restent disponibles pour le dépôt de départ. Sur cette branche, utiliser [la reprise](REPRISE.md).
+**Artistes.** Le HTML propose un premier geste sur des lignes animées. Aucun modèle ni version qualifiée. Voir [la reprise](REPRISE.md).
 
 **Contributeurs.** Depuis la racine d’une copie propre de la révision choisie, sous Linux x86-64 avec Node 24.22.3 et npm 11.19.1, exécuter dans cet ordre sur une machine de développement isolée.
 
@@ -28,8 +28,8 @@ Pour reproduire la comparaison, extraire deux fois la même révision avec `git 
 ### Récupération et essai manuel
 
 1. Dans GitHub Actions, ouvrir « Vérification Glurdy » pour la demande de fusion. Après succès, télécharger sous Artifacts l’archive `glurdy-dev-<SHA>` de la révision testée par GitHub et en extraire uniquement glurdy.html. Comparer son SHA-256 au journal de verify.
-2. Placer ce seul fichier dans un dossier vide, couper le réseau, ouvrir un profil vierge et ouvrir le fichier directement. Vérifier « Glurdy · vérification de compilation » et « En attente ».
-3. Activer [ Vérifier ] au clavier ou à la souris. Attendre « Interaction confirmée ». Recharger pour retrouver « En attente ». Consigner système, navigateur, révision et écarts éventuels.
+2. Placer ce seul fichier dans un dossier vide, couper le réseau, ouvrir un profil vierge et ouvrir le fichier directement. Observer le faisceau en mouvement.
+3. Activer « Resserrer » puis « Déployer » au clavier et à la souris. Répéter à froid et noter les délais perçus, erreurs, navigateur, système et révision.
 
 ## Démarrage initial avec Codex Web · archive de la session 00
 
@@ -56,4 +56,4 @@ demande de fusion sans fusionner ni publier. Arrête-toi avant 01.1.
 
 [Session 00](SESSION-00.md) · [Feuille de route active · 57 sessions](ROADMAP.md) · [Matrice des exigences](EXIGENCES.md) · [Journal](DEVELOPPEMENT.md) · [Décisions](DECISIONS.md) · [Consignes Codex](AGENTS.md)
 
-Le HTML minimal de la session 00 servira à vérifier la fabrication. L’instrument destiné aux artistes sera distribué en un seul fichier autonome, `glurdy.html`, après qualification.
+Le HTML minimal de la session 00 a servi à vérifier la fabrication. L’instrument destiné aux artistes sera distribué en un seul fichier autonome, `glurdy.html`, après qualification.
