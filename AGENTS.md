@@ -4,7 +4,7 @@
 
 Lire d’abord [VISION.md](VISION.md). Lire et appliquer [DIALOGUE.md](DIALOGUE.md) dès le premier échange. Consulter la [note de concept](docs/Glurdy-note-de-concept-v1.8.md), le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md), notamment ses § 1 et 2, puis le [cahier de développement v1.8](docs/Glurdy-Cahier-developpement-v1.8.md) pour les prescriptions techniques. Lire les décisions, le journal, la feuille de route et les exigences concernées. Le dépôt et son suivi constituent la mémoire du développement. Ne présumer aucun contexte de conversation. Vérifier la branche, les changements en cours, les acquis, les décisions, les limites et les preuves manquantes. Préserver le travail existant.
 
-Respecter le découpage des sessions. La session 00 précède la passe 1. Ses consignes figurent dans `SESSION-00.md`. Ne pas la rejouer à chaque tâche. Suivre [ROADMAP.md](ROADMAP.md). Proposer au besoin un regroupement cohérent en conservant chaque identifiant, dépendance, résultat attendu et preuve. Respecter le périmètre explicitement confié, sans jamais démarrer automatiquement une session supplémentaire. Appliquer la démarche de conception continue des [fiches](docs/SESSIONS.md) et respecter l’arbitrage obligatoire après 01.3 avant tout choix durable du moteur graphique.
+Respecter le découpage des sessions. La session 00 précède la passe 1. Ses consignes figurent dans `SESSION-00.md`. Ne pas la rejouer à chaque tâche. Suivre [ROADMAP.md](ROADMAP.md). Proposer au besoin un regroupement cohérent en conservant chaque identifiant, dépendance, résultat attendu et preuve. Respecter le périmètre explicitement confié, sans jamais démarrer de session hors mandat. Appliquer la démarche de conception continue des [fiches](docs/SESSIONS.md) et respecter l’arbitrage obligatoire après 01.3 avant tout choix durable du moteur graphique.
 
 ## Décisions de conception
 
@@ -93,3 +93,17 @@ Avant chaque commit et chaque push, même automatisé, exécuter `git var GIT_AU
 Avant chaque push, contrôler la destination avec `git remote get-url --push origin` et vérifier que le compte authentifié pour l’envoi est `marcel-simplexe`. La cible attendue est `github.com/marcel-simplexe/glurdy`. Examiner avec `git log --format=fuller` chaque commit à envoyer, y compris tout l’historique lors du premier envoi. Vérifier auteur et validateur de chacun. Si un contrôle échoue, si une autre identité apparaît ou si la vérification est impossible, suspendre l’opération et signaler le problème. Ne jamais publier de jeton ou d’adresse personnelle.
 
 Avant toute publication, revérifier les identités effectives de l’auteur et du committer, le compte authentifié (`marcel-simplexe`, identifiant `296315948`) et la destination. Au moindre doute, suspendre la publication et le signaler.
+
+## Mandats de réalisation
+
+La session réunit conception, réalisation et vérification. La passe rassemble les sessions d’un jalon. Le créateur confie explicitement un mandat pour une ou plusieurs sessions cohérentes. Les niveaux AUT règlent l’enchaînement. Les quatre niveaux de décision ci-dessus restent applicables, ainsi que le cahier v1.9, les neuf invariants, les décisions, la confidentialité, l’identité et les autorisations distinctes de publication.
+
+- **AUT-1** · Itérer, tester et corriger une session désignée puis s’arrêter.
+- **AUT-2** · Régime habituel des regroupements. Enchaîner les sessions désignées dès que leurs prérequis sont réunis, sans validation administrative intermédiaire. Poursuivre les corrections et validations réalisables jusqu’au résultat attendu.
+- **AUT-3** · Organiser une passe complète autorisée selon ses dépendances et engagements. Présenter les jalons exigeant l’intervention du créateur et le résultat final.
+
+Dans le mandat, organiser fichiers et prototypes, installer les dépendances nécessaires compatibles avec les licences, tester les hypothèses, diagnostiquer et corriger les échecs, chercher des alternatives, optimiser, refactoriser localement et affiner les interactions ouvertes. Livrer versions manipulables et preuves. Continuer après un premier échec. Réserver le fil aux avancées significatives, incidents, écarts, essais disponibles et décisions.
+
+Dès qu’un choix engage l’architecture, Hydra ou JavaScript, un geste de référence, le périmètre, l’autonomie locale, les permissions, la confidentialité, une licence, un coût ou une dépendance commerciale, appliquer le § 2 et [DIALOGUE.md](DIALOGUE.md). Même règle si une appréciation humaine conditionne la suite. Inscrire la consultation dans [DECISIONS.md](DECISIONS.md) et poursuivre les tâches indépendantes autorisées.
+
+À chaque sortie de session, contrôler critères et régressions, conserver une révision récupérable et actualiser le suivi par identifiant. Distinguer preuves bloquantes et essais ouverts avant de vérifier les prérequis suivants. En cas de limite de contexte, temps, calcul ou matériel, laisser une [reprise autonome](REPRISE.md). Aucun niveau ne permet de dépasser le mandat explicite.

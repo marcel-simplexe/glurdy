@@ -14,8 +14,12 @@ Depuis une nouvelle conversation, partir des fichiers et de l’état Git réel.
 
 ## Point de reprise après VAL-003
 
-Lire les [fiches actives](docs/SESSIONS.md) et la [matrice prévisionnelle](docs/MATRICE.md). Résoudre les anciens numéros avec la [correspondance](docs/CORRESPONDANCE.md). La session 00 reste acquise. La première étude fonctionnelle prévue est 01.1, sous réserve d’une demande explicite. Aucun enchaînement automatique. Pour un regroupement confié, conserver par identifiant les dépendances, résultats et preuves. Après 01.3, retrouver la décision explicite du créateur avant tout engagement architectural durable. ARB-005 seul ne suffit pas.
+Lire les [fiches actives](docs/SESSIONS.md) et la [matrice prévisionnelle](docs/MATRICE.md). Résoudre les anciens numéros avec la [correspondance](docs/CORRESPONDANCE.md). La session 00 reste acquise. La première étude fonctionnelle prévue est 01.1, sous réserve d’une demande explicite. Enchaîner seulement dans les limites du mandat reçu. Pour un regroupement confié, conserver par identifiant les dépendances, résultats et preuves. Après 01.3, retrouver la décision explicite du créateur avant tout engagement architectural durable. ARB-005 seul ne suffit pas.
 
 ## Avant de fusionner
 
 Vérifier la différence de code et les contrôles de la demande de fusion. Quand un HTML est produit, télécharger l’artefact, l’extraire et ouvrir le fichier seul dans un dossier vide, réseau coupé. Noter la machine, le navigateur, les étapes et les écarts. Réserver les essais de son, de projection et de fluidité au matériel concerné dès que ces fonctions sont disponibles.
+
+## Reprendre une session, un mandat ou une passe
+
+> Retrouve dans le journal et Git le mandat, son niveau AUT, la base et la dernière révision sauvegardée. Compare-les aux décisions intervenues depuis et aux autorisations encore applicables. Liste sessions terminées et en cours, résultats, preuves, incidents, consultations ouvertes et limites. Vérifie les prérequis de la prochaine action précise. Reprends au premier travail restant autorisé, sans refaire les acquis vérifiés. À chaque arrêt, actualise ces éléments et donne la consigne de reprise. Hors mandat, attends une demande explicite.
