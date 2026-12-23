@@ -91,3 +91,7 @@ Le 23 décembre 2026, le créateur valide les sept passes, les 57 sessions comme
 - DEP03, DOCT-09 · Regroupements possibles dans le mandat explicite, en préservant identifiants, dépendances, résultats et preuves. Aucun démarrage automatique.
 
 Les numéros du journal de 00 et des questions initiales restent ceux de l’ancien plan. Le présent cadre s’applique jusqu’à révision explicite. L’intégration n’autorise ni fusion, ni lancement de 01.1, ni release.
+
+## VAL-004 · Organisation des mandats · 23 décembre 2026
+
+Le créateur valide VAL-003 et institue AUT-1 à AUT-3. Les [14 regroupements](ROADMAP.md) couvrent une fois les 57 fiches. Vérifier la suite ordonnée des identifiants à chaque révision. Les règles de [décision](AGENTS.md) et de reprise restent indépendantes du nombre de conversations. Seul MAND-01 est confié en AUT-2, avec arrêt pour arbitrage après 01.3 et sans fusion fonctionnelle.
