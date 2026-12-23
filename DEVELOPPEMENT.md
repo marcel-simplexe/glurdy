@@ -55,3 +55,15 @@ Millisecondes depuis navigation file, puis latence depuis clic. Instrumentation 
 | 3 | 13,7 | 44,6 | 61,6 | 98 | 21,1 |
 
 2 288 octets, SHA-256 926016bbb0132a668993f69df73d8019c581ff5dadb593bac74d2b0aa11dd645. Canal HTML joint et Actions à vérifier sur cette sortie. Le filtre lexical manque les URL construites et peut refuser des littéraux bénins. CSP restrictive avec code inline, aucune garantie contre un fichier modifié. Vérifier l’empreinte avant ouverture. Sur poste, suivre README par double-clic avec coupure physique, chronométrer depuis le geste d’ouverture, noter l’instant où l’artiste perçoit le contrôle. L’affichage écran, le démarrage du processus, les restrictions file du navigateur et U01 complet restent ouverts.
+
+### 01.2 · Référence et témoins
+
+Deux archives propres de bdad5bb, DEP02 et comparaison binaire réussis avec la même empreinte. Préparation indépendante du banc depuis la racine après DEP02, avec npm ci --prefix lab --ignore-scripts puis node lab/run.js. Les HTML de reports s’ouvrent seuls sans fragment pour jouer. Les sources de référence proviennent du paquet npm hydra-synth 1.4.0 verrouillé (AGPL v3), sans modification pour R et A. L’éditeur Hydra n’intervient pas. A observe l’heure et l’alternance des tampons par enveloppe de tick. Entrées dans lab/scene.js, aucun média privé, réseau coupé, son et capture désactivés.
+
+P01 P05 REF01 H01 H02 en exploration. Chromium 143, SwiftShader demandé, WebGL highp, 64 × 36, graine JS 41, 30 bpm, pas de 1000/60 ms. Fonction de fréquence, synchro par tableau, phase omise, feedback 65 %. À 12, TypeError sur méthode absente puis oscillateur par défaut. Retour à 14, rampe de 20 à 40, saut à 90. Première tentative invalidée par une horloge libre avant le test. Horloge manuelle dès l’ouverture désormais. 600 appels observés sur A, temps final 10 s à l’arrondi près. Zéro pixel RGBA divergent aux images 1, 10, 12, 30, 60, 120 et 600. Empreintes 1, 60, 600 dans l’ordre.
+
+    8af13f0bd4d82f021355d906e13cd665c5d25e6f44a518f280d53dabb698cbde
+    0645f9f9587c8d17bae5aab0aebac73a0adb20f203e397e6377727748ec53276
+    8cc6b1ea0c0454bd256e658e2bdac6d4b913d9ca73c5f84153b90e0f9d4b19ac
+
+DEP02 réussi, application inchangée. Les lectures synchrones ralentissent le rendu. Comparaison limitée à une chaîne et une sortie. Corpus complet, modulation et routage restent ouverts.

@@ -8,11 +8,11 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 
 | ID | Libellé | Passe | État | Test ou preuve |
 |---|---|---|---|---|
-| P01 | Conserver le langage et le rendu | 1 | À examiner | — |
+| P01 | Conserver le langage et le rendu | 1 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
 | P02 | Manipuler les relations entre le son et l’image | 1 | À examiner | — |
 | P03 | Garder la mémoire du jeu | 1 | À examiner | — |
 | P04 | Écrire un poème pendant le set | 1 | À examiner | — |
-| P05 | Limiter strictement le vocabulaire graphique | 1 | À examiner | — |
+| P05 | Limiter strictement le vocabulaire graphique | 1 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
 | A01 | Live, point d’entrée | 2 | Étude partielle | [01.1](DEVELOPPEMENT.md) |
 | A02 | Studio, préparation et bibliothèque | 2 | À examiner | — |
 | A03 | Archives, relecture et édition | 2 | À examiner | — |
@@ -126,12 +126,12 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | REC01 | Parcourir les trois modes | 2 | À examiner | — |
 | REC02 | Continuer à écrire pendant la génération | 4 | À examiner | — |
 | REC03 | Distinguer proposition, correction et exécution | 4 | À examiner | — |
-| H01 | Comparer au moteur de référence | 7 | À examiner | — |
-| H02 | Comparer des images et le comportement | 7 | À examiner | — |
+| H01 | Comparer au moteur de référence | 7 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
+| H02 | Comparer des images et le comportement | 7 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
 | H03 | Éprouver les ouvertures | 7 | À examiner | — |
 | H04 | Mesurer le jeu | 7 | À examiner | — |
 | H05 | Comparer le parcours à Hydra | 7 | À examiner | — |
-| REF01 | Hydra et son éditeur | 1 | À examiner | — |
+| REF01 | Hydra et son éditeur | 1 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
 | REF02 | Origine des fichiers et autorisations | 1 | Étude partielle | [01.1](DEVELOPPEMENT.md) |
 | REF03 | Inférence locale | 1 | À examiner | — |
 | REF04 | Décisions encore soumises aux mesures | 1 | Étude partielle | [01.1](DEVELOPPEMENT.md) |
