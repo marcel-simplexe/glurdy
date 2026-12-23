@@ -79,3 +79,7 @@ MAND-01 validé dans ses limites, ARB-006 A confirmé. Nº 5 fusionnée sur main
 ### 01.4 · Transport
 
 Deux générateurs et un encodeur lus sur profils vierges. [Mesures, incidents et reproduction](lecture/README.md). Qwen retenu à titre expérimental pour 01.5. V08, REF03/04, DEP02/04 et F08 restent partiels.
+
+### 01.5 · Première lecture
+
+Après 0c09013, Qwen sur passage inédit, profil Chromium hors ligne, fichier isolé. Chargement 3,57 s dont décodage 0,70 s, inférence 30,36 s pour 64 jetons d’entrée et une décision binaire, sous charge concurrente. [Protocole](lecture/README.md). Plan valide mais chronologie erronée. Réponse et prompt conservés hors Git. Aucun témoin privé transmis. Panne par ressource retirée, refus sans réseau. Aucun profil A05 qualifié. Retester V05, V08/09, D02/03/05 en intégration et reprendre la formulation en 01.6.
