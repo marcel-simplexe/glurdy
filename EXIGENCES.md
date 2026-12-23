@@ -1,6 +1,6 @@
 # Matrice de suivi
 
-Source unique des libellés, le [cahier v1.8](docs/Glurdy-Cahier-developpement-v1.8.md). Les 131 rubriques de niveau 4 et les huit scénarios de niveau 3 sont suivis séparément. La passe indique le premier rattachement proposé, conservé après contrôle des rattachements en session 00. Une référence documentaire peut être examinée sans être un test fonctionnel. Pour chaque preuve, fournir un lien vers un test, une mesure ou une entrée du journal.
+Source des libellés et des comportements, le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md). Pour DEP01 à DEP04, conserver les procédures du [§ 5.26 technique](docs/Glurdy-Cahier-developpement-v1.8.md). Les neuf principes DOCT guident la lecture sans ajouter neuf exigences. Consulter [les décisions](DECISIONS.md) pour les précisions et contrôles futurs. Les 131 rubriques de niveau 4 et les huit scénarios de niveau 3 sont suivis séparément. La passe indique le premier rattachement proposé, conservé après contrôle des rattachements en session 00. Une référence documentaire peut être examinée sans être un test fonctionnel. Pour chaque preuve, fournir un lien vers un test, une mesure ou une entrée du journal.
 
 ## Rubriques du cahier
 
@@ -136,7 +136,7 @@ Source unique des libellés, le [cahier v1.8](docs/Glurdy-Cahier-developpement-v
 | DEP01 | Organiser les sources | 00 | Socle minimal | [Journal 00](DEVELOPPEMENT.md#session-00) |
 | DEP02 | Reconstruire à partir d’une révision précise | 00 | Prototype vérifié | [Journal 00](DEVELOPPEMENT.md#session-00) |
 | DEP03 | Encadrer les contributions de Codex | 00 | Consignes en place | [Journal 00](DEVELOPPEMENT.md#session-00) |
-| DEP04 | Qualifier et publier une version | 00 | CI à exécuter | [Journal 00](DEVELOPPEMENT.md#session-00) |
+| DEP04 | Qualifier et publier une version | 00 | [CI de consolidation réussie](https://github.com/marcel-simplexe/glurdy/actions/runs/50901193769), téléchargement manuel à vérifier | [Journal 00](DEVELOPPEMENT.md#session-00) |
 
 ## Interaction de référence
 

@@ -2,15 +2,24 @@
 
 ## Avant chaque intervention
 
-Lire d’abord `VISION.md`. Consulter `docs/Glurdy-note-de-concept-v1.8.md` puis `docs/Glurdy-Cahier-developpement-v1.8.md`. Lire les décisions, le journal, la feuille de route et les exigences concernées. Le dépôt et son suivi constituent la mémoire du développement. Ne présumer aucun contexte de conversation. Vérifier la branche, les changements en cours, les acquis, les décisions, les limites et les preuves manquantes. Préserver le travail existant.
+Lire d’abord [VISION.md](VISION.md). Lire et appliquer [DIALOGUE.md](DIALOGUE.md) dès le premier échange. Consulter la [note de concept](docs/Glurdy-note-de-concept-v1.8.md), le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md), notamment ses § 1 et 2, puis le [cahier de développement v1.8](docs/Glurdy-Cahier-developpement-v1.8.md) pour les prescriptions techniques. Lire les décisions, le journal, la feuille de route et les exigences concernées. Le dépôt et son suivi constituent la mémoire du développement. Ne présumer aucun contexte de conversation. Vérifier la branche, les changements en cours, les acquis, les décisions, les limites et les preuves manquantes. Préserver le travail existant.
 
 Respecter le découpage des sessions. La session 00 précède la passe 1. Ses consignes figurent dans `SESSION-00.md`. Ne pas la rejouer à chaque tâche. Se limiter à la session demandée et ne jamais démarrer automatiquement la suivante.
 
 ## Décisions de conception
 
-Le cahier fixe les exigences fonctionnelles et les critères de recette. Pour les choix ouverts d’architecture, d’interface et d’interaction, se guider en permanence sur la vision et la note de concept. Préserver les textes de référence sauf demande explicite. Toute conversion d’une orientation artistique en fonctionnalité ou critère de recette exige un arbitrage explicite.
+Le cahier fonctionnel fait foi pour les capacités, les comportements observables et la recette fonctionnelle. Les arbitrages de [DECISIONS.md](DECISIONS.md) précisent la portée des références. Les moyens prescrits restent obligatoires. Aucun plan, test ou prototype ne réduit un engagement. Pour les choix ouverts d’architecture, d’interface et d’interaction, se guider en permanence sur la vision et la note de concept. Préserver les textes de référence sauf demande explicite. Toute conversion d’une orientation artistique en fonctionnalité ou critère de recette exige un arbitrage explicite.
 
-En cas de contradiction ou de difficulté technique menaçant une intention artistique, décrire les conséquences et les solutions possibles. Demander un arbitrage avant de changer le périmètre. Continuer les travaux indépendants. Ne jamais simplifier l’intention en silence. Examiner les effets de toute convention technique ou ergonomique avant de la substituer à un choix artistique.
+Appliquer les quatre niveaux d’autonomie.
+
+1. Préserver les invariants du § 1, DOCT-01 à DOCT-09. Toute modification exige un arbitrage explicite.
+2. Analyser et critiquer les engagements. Pour tout écart constaté, envisagé ou probable, même une régression, un report ou une nouvelle dépendance structurante, consulter le créateur dès sa découverte selon le § 2. Suspendre seulement la partie dépendante. Continuer les vérifications indépendantes.
+3. Concevoir et expérimenter librement les interactions laissées ouvertes dans les limites validées.
+4. Organiser et optimiser le code, les tests et les structures internes conformes sans solliciter d’accord de routine.
+
+Présenter le geste touché, les exigences et points DOCT, les preuves et incertitudes, les options dont la voie conforme si elle existe, leurs conséquences, coûts et réversibilité. Donner un avis motivé, préciser travaux suspendus et contrôle attendu puis demander un choix explicite. Appliquer le registre de DECISIONS.md. Le silence ne vaut jamais accord.
+
+Ne jamais simplifier l’intention en silence. Examiner les effets de toute convention technique ou ergonomique avant de la substituer à un choix artistique.
 
 Se limiter aux fonctions demandées. Privilégier des solutions simples, explicites, maintenables et compatibles avec la distribution autonome. Éviter les abstractions prématurées et les dépendances superflues. Justifier toute refonte architecturale importante et obtenir un accord préalable.
 
@@ -31,7 +40,7 @@ Préserver la provenance, les permissions et la confidentialité des textes et d
 ## Continuité de la performance
 
 - Distribuer un seul `dist/glurdy.html` autonome. Construire depuis les sources, sans modifier manuellement ni versionner la sortie. Maintenir une scène partagée entre Live, Studio et Archives. Garder la projection indépendante.
-- Viser la compatibilité hydra-synth 1.4.0 à entrées et dépendances équivalentes. Distinguer une cible de compatibilité d’un résultat mesuré. Aucune extension graphique en phase 1.
+- Viser la compatibilité hydra-synth 1.4.0 à entrées et dépendances équivalentes. Distinguer une cible de compatibilité d’un résultat mesuré. Aucune extension graphique native livrée en phase 1. Préserver JavaScript, setFunction(), shaders personnels et dépendances autorisées sous isolation. Aucune admission automatique dans Vibe. Appliquer ARB-002 et ARB-005.
 - Maintenir le rendu audiovisuel, l’écriture et le jeu direct pendant la recherche et l’interprétation. Garder le poème éditable pendant l’inférence. Préserver les liaisons son → image et Prendre/Rendre.
 - Utiliser un seul modèle local, fixé pendant le set. Le réseau nécessaire à la préparation du poste ne doit pas devenir une dépendance native en concert. Respecter l’autonomie locale exigée par le cahier.
 - Séparer l’espace privé de l’artiste de la sortie choisie pour le public. Permettre la reprise, la relecture et la recomposition des traces sans altérer la performance originale.
@@ -57,6 +66,8 @@ Exécuter DEP02 depuis la racine avec la version de Node indiquée dans `.node-v
 - Distinguer contrôles automatisés et essais sur matériel. Signaler les limites du cloud et celles du matériel en scène. Documenter les dépendances matérielles, logicielles et réseau. Pour le modèle local, relever dès que possible poids, consommation mémoire, temps de chargement et d’inférence. Fournir un protocole reproductible pour les vérifications restantes.
 
 ## Fin de session
+
+Contrôler les versions et les liens depuis les points d’entrée, les identifiants, les textes modifiés et leur correspondance avec les décisions explicites. Exécuter les contrôles documentaires de DEP02. Un titre inchangé ne garantit pas un comportement inchangé. Conserver les réponses, réserves et preuves attendues selon DIALOGUE.md et le § 2.4.
 
 Rattacher la contribution à sa passe et aux identifiants concernés. Actualiser `DEVELOPPEMENT.md`, `EXIGENCES.md`, `ROADMAP.md` et, en cas de décision, `DECISIONS.md`. Consigner décisions, résultats, difficultés, régressions éventuelles et travail restant.
 
