@@ -35,12 +35,12 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | L07 | Rendre les commandes lisibles | 2 | À examiner | — |
 | I01 | Alimenter la session | 2 | À examiner | — |
 | I02 | Passer du dépôt à l’image | 2 | À examiner | — |
-| I03 | Accepter une dépendance imprévue | 2 | À examiner | — |
-| I04 | Isoler le mode Libre | 2 | À examiner | — |
+| I03 | Accepter une dépendance imprévue | 2 | Étude partielle | [01.3](lab/README.md) |
+| I04 | Isoler le mode Libre | 2 | Étude partielle | [01.3](lab/README.md) |
 | I05 | Distinguer analyse et diffusion | 2 | À examiner | — |
 | S01 | Décrire la liaison | 3 | À examiner | — |
 | S02 | Calculer dans un ordre défini | 3 | À examiner | — |
-| S03 | Préserver le script collé | 3 | À examiner | — |
+| S03 | Préserver le script collé | 3 | Étude partielle | [01.3](lab/README.md) |
 | S04 | Exposer quatre commandes | 3 | À examiner | — |
 | S05 | Prendre à la valeur jouée | 3 | À examiner | — |
 | S06 | Rendre à une règle qui bouge | 3 | À examiner | — |
@@ -82,7 +82,7 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | R06 | Isoler la contribution de chaque composant | 5 | À examiner | — |
 | D01 | Séparer les accès | 5 | À examiner | — |
 | D02 | Limiter le contexte du modèle | 5 | À examiner | — |
-| D03 | Contrôler l’exécution | 5 | À examiner | — |
+| D03 | Contrôler l’exécution | 5 | Étude partielle | [01.3](lab/README.md) |
 | D04 | Tracer l’origine exacte | 5 | À examiner | — |
 | D05 | Tester le cloisonnement | 5 | À examiner | — |
 | X01 | Retrait d’un module actif | 5 | À examiner | — |
@@ -92,7 +92,7 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | X05 | Archiver et récupérer | 5 | À examiner | — |
 | J01 | Sceller le départ | 3 | À examiner | — |
 | J02 | Ordonner sans ambiguïté | 3 | À examiner | — |
-| J03 | Restaurer un repère | 3 | À examiner | — |
+| J03 | Restaurer un repère | 3 | Étude partielle | [01.3](lab/README.md) |
 | J04 | Lire la frise | 3 | À examiner | — |
 | J05 | Prévenir la perte de données | 3 | À examiner | — |
 | F01 | Préparer le dossier complet | 6 | À examiner | — |
@@ -128,7 +128,7 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | REC03 | Distinguer proposition, correction et exécution | 4 | À examiner | — |
 | H01 | Comparer au moteur de référence | 7 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
 | H02 | Comparer des images et le comportement | 7 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
-| H03 | Éprouver les ouvertures | 7 | À examiner | — |
+| H03 | Éprouver les ouvertures | 7 | Étude partielle | [01.3](lab/README.md) |
 | H04 | Mesurer le jeu | 7 | À examiner | — |
 | H05 | Comparer le parcours à Hydra | 7 | À examiner | — |
 | REF01 | Hydra et son éditeur | 1 | Étude partielle | [01.2](DEVELOPPEMENT.md) |

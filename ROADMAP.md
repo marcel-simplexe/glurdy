@@ -1,6 +1,6 @@
 # Glurdy · Feuille de route
 
-**Sept passes, 57 sessions après 00.** Le créateur a validé ce cadre révisable dans [VAL-003](DECISIONS.md). La session 00 a livré la vérification de compilation. MAND-01 en cours. Premier geste disponible en 01.1 et banc de référence en 01.2. Le [journal](DEVELOPPEMENT.md) et le [suivi des exigences](EXIGENCES.md) indiquent les résultats acquis.
+**Sept passes, 57 sessions après 00.** Le créateur a validé ce cadre révisable dans [VAL-003](DECISIONS.md). La session 00 a livré la vérification de compilation. MAND-01 soumis à examen. Geste 01.1, référence 01.2 et [comparaison 01.3](lab/README.md) disponibles. Arrêt sur ARB-006. Le [journal](DEVELOPPEMENT.md) et le [suivi des exigences](EXIGENCES.md) indiquent les résultats acquis.
 
 [57 fiches détaillées](docs/SESSIONS.md) · [139 engagements et preuves prévues](docs/MATRICE.md) · [Correspondance des plans de 21, 54 et 57 sessions](docs/CORRESPONDANCE.md)
 

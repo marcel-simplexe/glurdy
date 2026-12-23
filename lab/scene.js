@@ -42,3 +42,38 @@ window.live = function live() {
   requestAnimationFrame(live)
 }
 if (!window.manualClock) window.live()
+
+window.probe = async url => {
+  let privateRead, blocked=false, denial='resolved'
+  try { privateRead=parent.carnet } catch(e) { privateRead=e.name }
+  document.addEventListener('securitypolicyviolation',()=>{blocked=true})
+  try { await engine.loadScript('https://example.invalid/refused.js') }
+  catch { denial='rejected' }
+  await engine.loadScript(url)
+  const {s0,setFunction}=engine.api
+  setFunction({name:'diagonal',type:'src',inputs:[],
+    glsl:'return vec4(_st.x, _st.y, 0.25, 1.0);'})
+  engine.api.diagonal().out(o0)
+  engine.step(16)
+  const shader=pixels()
+  const renderer=new THREE.WebGLRenderer({preserveDrawingBuffer:true})
+  renderer.setSize(64,36)
+  const scene=new THREE.Scene()
+  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10)
+  camera.position.z=2
+  const plane=new THREE.Mesh(new THREE.PlaneGeometry(1,1),
+    new THREE.MeshBasicMaterial({color:0xff5500}))
+  plane.position.y=.25
+  scene.add(plane)
+  renderer.render(scene,camera)
+  s0.init({src:renderer.domElement})
+  src(s0).out(o0)
+  engine.step(16)
+  const three=pixels()
+  renderer.dispose()
+  const gl=canvas.getContext('webgl')
+  const ext=gl.getExtension('WEBGL_debug_renderer_info')
+  return {privateRead,blocked,denial,revision:THREE.REVISION,shader,three,
+    gpu:ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)}
+}
+window.currentFrequency = () => frequency

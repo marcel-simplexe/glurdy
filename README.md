@@ -10,6 +10,8 @@ Glurdy est un projet d’instrument de livecoding visuel et poétique dans la co
 
 ## MAND-01 · prototype
 
+[Comparer les trois voies du moteur et reproduire les essais](lab/README.md)
+
 **Artistes.** Le HTML propose un premier geste sur des lignes animées. Aucun modèle ni version qualifiée. Voir [la reprise](REPRISE.md).
 
 **Contributeurs.** Depuis la racine d’une copie propre de la révision choisie, sous Linux x86-64 avec Node 24.22.3 et npm 11.19.1, exécuter dans cet ordre sur une machine de développement isolée.

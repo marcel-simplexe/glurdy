@@ -37,7 +37,9 @@ Appliquer [DIALOGUE.md](DIALOGUE.md) et le [cahier fonctionnel v1.9](docs/Glurdy
 
 ### Consultations ouvertes
 
-Aucune à la clôture des arbitrages de phase A. Les questions techniques du début du journal restent à instruire. Leurs numéros de session renvoient au découpage initial.
+**ARB-006 · 23 décembre 2026 · ouverte, bloquante pour le moteur durable.** Quelle voie retenir après ARB-005 B ? A instrumenter Hydra, B adapter ses sources, C développer un moteur compatible, ou différer. P01/P05, I03/I04, S03, J03, H01–03, D03, DOCT-01/02/03/08/09. Voir [preuves, coûts et réserves](lab/README.md). Conserver le témoin et contrôler scripts, refus et reprises sur un second profil après arbitrage.
+
+Les questions techniques du début du journal restent à instruire. Leurs numéros de session renvoient au découpage initial.
 
 ### Décisions du 23 décembre 2026
 

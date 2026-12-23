@@ -67,3 +67,7 @@ P01 P05 REF01 H01 H02 en exploration. Chromium 143, SwiftShader demandé, WebGL 
     8cc6b1ea0c0454bd256e658e2bdac6d4b913d9ca73c5f84153b90e0f9d4b19ac
 
 DEP02 réussi, application inchangée. Les lectures synchrones ralentissent le rendu. Comparaison limitée à une chaîne et une sortie. Corpus complet, modulation et routage restent ouverts.
+
+### 01.3 · MAND-01 en attente d’arbitrage
+
+Après 588dc69, comparaison ARB-005 B effectuée. [Rapport, sources, contrôles et limites](lab/README.md). Trois voies exécutées. Le refus de script diffère en C, le carnet fictif reste inaccessible et les repères sont reconstruits depuis zéro. Aucun moteur adopté. Prochaine action du créateur, arbitrer ARB-006. Suivre [REPRISE.md](REPRISE.md). Les essais sur poste et l’examen des licences restent ouverts. Aucune qualification de scène.
