@@ -2,6 +2,8 @@
 
 **Écrire un poème en jouant l’image.**
 
+Le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md) définit les usages et les critères fonctionnels. Le cahier de développement v1.8 reste la référence technique avec les précisions de [DECISIONS.md](DECISIONS.md). Pour contribuer, lire [AGENTS.md](AGENTS.md), appliquer [DIALOGUE.md](DIALOGUE.md) et suivre [REPRISE.md](REPRISE.md).
+
 Glurdy est un projet d’instrument de livecoding visuel et poétique dans la continuité d’Hydra. L’artiste peut écrire un vers, modifier le geste proposé et décider quand le jouer. Le son anime l’image. La performance laisse des traces à partir desquelles l’artiste compose un poème.
 
 [Vision artistique](VISION.md) · [Note de concept](docs/Glurdy-note-de-concept-v1.8.md) · [Cahier de développement](docs/Glurdy-Cahier-developpement-v1.8.md)
@@ -19,7 +21,7 @@ Glurdy est un projet d’instrument de livecoding visuel et poétique dans la co
 ./scripts/verify
 ```
 
-La préparation lit les trois sources et installe via npm ci les outils de test verrouillés (accès au registre npm à froid). Playwright Core 1.58.2 pilote Chromium fourni par @sparticuz/chromium 143.0.4. Utiliser uniquement le fichier de test de confiance dans ce navigateur sans interface. La compilation hors ligne insère CSS et JavaScript dans le gabarit. Ne rien déposer dans dist/ ni modifier la sortie. Les tests comparent la matrice au cahier et provoquent des erreurs dans des copies temporaires. La vérification compare les octets aux sources, affiche taille et SHA-256, puis ouvre une copie isolée dans un profil neuf hors ligne et actionne le bouton. Les résultats restent dans la console.
+La préparation lit les trois sources et installe via npm ci les outils de test verrouillés (accès au registre npm à froid). Playwright Core 1.58.2 pilote Chromium fourni par @sparticuz/chromium 143.0.4. Utiliser uniquement le fichier de test de confiance dans ce navigateur sans interface. La compilation hors ligne insère CSS et JavaScript dans le gabarit. Ne rien déposer dans dist/ ni modifier la sortie. Les tests comparent la matrice à la référence fonctionnelle, contrôlent les renvois et la doctrine et provoquent des erreurs dans des copies temporaires. La vérification compare les octets aux sources, affiche taille et SHA-256, puis ouvre une copie isolée dans un profil neuf hors ligne et actionne le bouton. Les résultats restent dans la console.
 
 Pour reproduire la comparaison, extraire deux fois la même révision avec `git archive HEAD | tar -x -C DOSSIER` dans deux dossiers vides distincts. Dans chacun, lancer prepare puis build comme ci-dessus et comparer les sorties de `sha256sum dist/glurdy.html`.
 
@@ -29,7 +31,9 @@ Pour reproduire la comparaison, extraire deux fois la même révision avec `git 
 2. Placer ce seul fichier dans un dossier vide, couper le réseau, ouvrir un profil vierge et ouvrir le fichier directement. Vérifier « Glurdy · vérification de compilation » et « En attente ».
 3. Activer [ Vérifier ] au clavier ou à la souris. Attendre « Interaction confirmée ». Recharger pour retrouver « En attente ». Consigner système, navigateur, révision et écarts éventuels.
 
-## Démarrer avec Codex Web
+## Démarrage initial avec Codex Web · archive de la session 00
+
+Instructions historiques conservées pour retracer l’initialisation. Ne pas les rejouer.
 
 Ce dépôt contient le cadrage initial v1.8. Aucune application jouable n’est encore livrée.
 

@@ -6,9 +6,11 @@ import { tmpdir } from 'node:os'
 import { inspect } from '../scripts/compile.js'
 
 const read = path => readFileSync(path, 'utf8')
+const functional = 'docs/Glurdy-Cahier-fonctionnel-v1.9.md'
+const technical = 'docs/Glurdy-Cahier-developpement-v1.8.md'
 
 test('131 rubriques et 8 scénarios, libellés et passes', () => {
-  const spec = read('docs/Glurdy-Cahier-developpement-v1.8.md')
+  const spec = read(functional)
   const rows = read('EXIGENCES.md').split('\n').filter(line => /^\| [A-Z]+\d/.test(line))
     .map(line => line.split('|').slice(1, 4).map(s => s.trim()))
   const headings = [...spec.matchAll(/^(#### |### (?=G\d))(\S+) — (.+)$/gm)]
@@ -51,4 +53,41 @@ test('distribution exacte, refus des altérations et des fichiers en trop', t =>
   writeFileSync(dir + '/glurdy.html', html)
   writeFileSync(dir + '/extra', '')
   assert.throws(() => inspect(dir), /extra/)
+})
+
+
+test('doctrine, parcours et renvois aux contrôles techniques', () => {
+  const spec = read(functional)
+  assert.match(spec, /^\*\*Version 1\.9 ·/m)
+  assert.deepEqual([...spec.matchAll(/^\*\*(DOCT-\d+) · /gm)].map(m => m[1]),
+    Array.from({ length: 9 }, (_, i) => 'DOCT-0' + (i + 1)))
+  const routes = spec.split('### 6.2. ')[1].split('### 6.3. ')[0]
+  assert.equal(routes.match(/^\| (Un |Une |Deux )/gm)?.length, 5)
+  for (const doc of [spec, read(technical)]) {
+    assert.deepEqual([...doc.matchAll(/^#### (DEP\d+) — /gm)].map(m => m[1]),
+      ['DEP01', 'DEP02', 'DEP03', 'DEP04'])
+  }
+  for (const file of ['AGENTS.md', 'REPRISE.md', 'README.md', 'EXIGENCES.md', 'DIALOGUE.md']) {
+    assert.ok(read(file).includes('](' + functional + ')'), file)
+  }
+  for (const file of ['AGENTS.md', 'REPRISE.md']) {
+    for (const target of [technical, 'DIALOGUE.md', 'DECISIONS.md']) {
+      assert.ok(read(file).includes('](' + target + ')'), file + ' → ' + target)
+    }
+  }
+})
+
+test('traçabilité des cinq arbitrages du 23 décembre 2026', () => {
+  const spec = read(functional)
+  const decisions = read('DECISIONS.md')
+  for (const [heading, id, answer] of [
+    ['### 2.1.', 'ARB-001', 'A'], ['#### P01', 'ARB-002', 'A'],
+    ['#### V05', 'ARB-003', 'A'], ['#### PJ03', 'ARB-004', 'A'],
+    ['#### P05', 'ARB-005', 'B']
+  ]) {
+    const section = spec.split(heading)[1].split(/^#/m)[0]
+    assert.ok(section.includes(id), heading)
+    assert.ok(decisions.includes('**' + id + ' : ' + answer + '**'), id)
+  }
+  assert.ok(spec.split('#### D05')[1].split(/^#/m)[0].includes('ARB-003'))
 })

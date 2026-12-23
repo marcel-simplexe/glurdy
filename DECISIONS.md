@@ -28,3 +28,51 @@ Le § 2 inclut le socle DEP en passe 1, SESSION-00 en avance la préparation. Le
 | Blocage du rendu et droits des poids (REF03–04) | En 01.3 vérifier redistribution et première réponse sans cache. En 01.4 comparer mémoire, délais et images perdues avec et sans inférence avant de fixer les profils. |
 | Relecture incomplète et vie privée (D01, J01) | En 01.5 comparer événements et sorties avec et sans médias. Identifier les segments non reproductibles. En passe 5 vérifier les refus d’accès avant export. |
 | Perte de maîtrise du geste (G01–08, R06) | En 01.6 observer curseur, délai et déclenchement explicite, puis comparer à fiches constantes en passe 4 avec l’artiste. |
+
+## Registre des consultations
+
+Appliquer [DIALOGUE.md](DIALOGUE.md) et le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md), § 2. Avant attribution, consulter les entrées ouvertes, closes et provisoires. Incrémenter le plus grand numéro connu par catégorie ARB, QST, ALT, ALR ou VAL. Les exemples ne comptent pas. Conserver les lettres et les réserves. Relier toute nouvelle consultation qui change substantiellement les options.
+
+À l’ouverture, noter identifiant, date, question, options, exigences, doctrine, statut, travail suspendu, travaux indépendants et lien vers la preuve. À la clôture, ajouter réponse exacte du créateur, justification exprimée, portée, durée, conséquences documentaires et techniques, preuve attendue et conditions de réexamen. Une recommandation ne vaut pas décision. Conserver l’historique.
+
+### Consultations ouvertes
+
+Aucune à la clôture des arbitrages de phase A. Les questions techniques du début du journal restent à instruire. Leurs numéros de session renvoient au découpage initial.
+
+### Décisions du 23 décembre 2026
+
+Réponses explicites du créateur sans réserve ni justification supplémentaire communiquée. Les motifs de vigilance ci-dessous décrivent les enjeux techniques. Les choix ARB-001 à ARB-004 sont des règles générales jusqu’à décision explicite contraire. Tout écart, y compris une régression ou une restriction probable, rouvre la consultation. Les preuves produit restent à obtenir.
+
+#### ARB-001 · Autorité documentaire
+
+- Question · Quels éléments du cahier engagent le comportement ? § 2.1, DEP03, F08, P05, DOCT-01/06/09.
+- A sépare garanties et moyens prescrits. B rend toute prescription reprise fonctionnellement normative.
+- **ARB-001 : A** · Le cahier fonctionnel définit l’usage et la recette. Conserver les moyens prescrits dans la référence technique v1.8, sans abandon implicite. Vérifier le classement avec F08 (LaTeX et composition 10/12), P05 et DEP02, et réexaminer avant toute substitution.
+
+#### ARB-002 · Compatibilité Hydra
+
+- Question · Faut-il exclure les scripts qui dépendent du document hôte ? P01, I03–I04, D03, H03, DOCT-01/02/08.
+- A conserve l’objectif intégral sous isolation. B exclut cette famille.
+- **ARB-002 : A** · Maintenir P01 et l’isolation, sans accès privé implicite. Comparer à conditions égales fonction personnelle, shader et canevas externe, avec témoins de confidentialité. Soumettre toute incompatibilité résiduelle au créateur.
+
+#### ARB-003 · Contexte d’un vers jamais soumis
+
+- Question · Une autorisation distincte suffit-elle ? V05–V06, D02, D05, BIB06, DOCT-04/05/08.
+- A autorise le contexte sur consentement spécifique. B exige aussi une soumission antérieure.
+- **ARB-003 : A** · Distinguer contexte, interprétation et diffusion. Vérifier l’absence du témoin avant accord, sa présence autorisée puis son exclusion dès la demande suivant le retrait. Contrôler aussi les extraits réutilisés, le module et l’export.
+
+#### ARB-004 · Projection du code
+
+- Question · Le choix du mode complet suffit-il ? PJ01–PJ03, L01, I03, REC01/03, F03, DOCT-03/08/09.
+- A conserve la projection immédiate du dernier succès. B ajoute une autorisation par fragment.
+- **ARB-004 : A** · Conserver PJ03 et REC03 sans confirmation supplémentaire. Signaler le risque des commentaires et URL. Avec un témoin fictif, comparer le code exact, le passage sans code, le noir, les erreurs et la réapparition du dernier succès au retour en mode complet.
+
+#### ARB-005 · Étude du moteur
+
+- Question · Faut-il garder une cible unique ? P01, P05, J03, H01–H03, § 5.18, DOCT-01/02/09.
+- A garde le moteur propre comme cible unique. B compare trois voies avant choix.
+- **ARB-005 : B** · Mandat limité à une étude ultérieure. Comparer instrumentation de la référence, adaptation et moteur propre compatible. Sur un témoin intact, comparer temps, pixels, erreurs, ouverture, isolation, mémoire et trois restaurations. Examiner licences et maintenance. Revenir au créateur avec les résultats avant choix. Aucune architecture définitivement retenue.
+
+#### VAL-001 · Passage à la phase B
+
+Le créateur a répondu « Oui » à la validation de la phase A et à l’autorisation d’exécuter B selon le périmètre initial. Mandat ponctuel pour l’harmonisation, les contrôles et la demande de fusion documentaire (DEP03–04, DOCT-09). Vérifier la CI. Aucun mandat de fusion, de phase C, de développement fonctionnel ou de release.
