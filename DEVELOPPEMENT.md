@@ -29,3 +29,11 @@ Contrôle DEP02 du prototype dans le cloud Linux x86-64, Node 24.22.3, npm 11.19
 Cloud Linux x86-64, Node 24.22.3, npm 11.19.1. Exécution de `./scripts/prepare`, `./scripts/build`, `./scripts/test`, `./scripts/verify`. Cinq tests réussis, aucun ignoré. Les contrôles portent sur 131 rubriques dont sept C08, huit scénarios G, neuf DOCT, cinq parcours, quatre DEP et les renvois aux cinq décisions. Les contrôles documentaires isolés acceptent le témoin et refusent cinq copies altérées (cahier absent, doublons DOCT ou C08, titre changé, renvoi ARB-004 retiré). Liens Markdown locaux vérifiés. Deux espaces de saut de ligne dans l’exemple de DIALOGUE.md conservés conformément à l’original.
 
 HTML inchangé de 1 147 octets, SHA-256 `8e6d28c642df74eddc381e837efccf694f9104ea5c41ccc193a678669aa85023`. Clic réussi dans Chromium 143.0.7499.0 en contexte hors ligne. Aucune preuve de conformité fonctionnelle ou artistique déduite des titres. Vérifier la CI de la demande et le téléchargement manuel selon le README. Attendre la validation explicite avant la phase C. Ne pas lancer 01.1.
+
+## VAL-003 · adoption documentaire hors session
+
+23 décembre 2026 · Branche docs/roadmap-57 sur fd23c84, après VAL-002. DEP03, avant la passe 01. ROADMAP.md renvoie aux fiches, à la matrice et aux correspondances dans docs/. AGENTS.md, REPRISE.md, DECISIONS.md, EXIGENCES.md et README.md distinguent plan actif et acquis. Le titre de 02.1, la conception continue, l’arbitrage après 01.3 et les regroupements autorisés suivent les précisions de VAL-003.
+
+Cloud Linux x86-64, Node 24.22.3, npm 11.19.1. Exécution de `./scripts/prepare`, `./scripts/build`, `./scripts/test`, `./scripts/verify`. Neuf tests réussis, aucun ignoré. tests/roadmap.test.js vérifie les sept passes, les 57 fiches, les correspondances des 21 et 54 sessions, les cinq étapes ordonnées pour 139 engagements et les liens locaux du suivi. HTML témoin de 1 147 octets, même empreinte qu’en 00. Chromium 143.0.7499.0, clic en contexte hors ligne. Aucune mesure de scène ni validation artistique.
+
+Contrôler la CI et le fichier téléchargé selon le README avant fusion. Revoir les bases des demandes dépendantes après chaque fusion autorisée. Attendre une demande distincte pour 01.1. Les fiches décrivent des travaux futurs.

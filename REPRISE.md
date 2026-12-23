@@ -12,9 +12,9 @@ Depuis une nouvelle conversation, partir des fichiers et de l’état Git réel.
 >
 > Exécute uniquement l’intervention explicitement demandée. Ne rejoue pas 00. Pour une session de développement autorisée, reconstruis, exécute DEP02, vérifie les régressions et actualise le suivi. Si le matériel manque, livre un protocole et poursuis les vérifications indépendantes. Rends compte en français et prépare la suite sans la lancer. Respecte les contrôles Git et les autorisations distinctes de publication et de fusion.
 
-## Point de reprise après la phase B
+## Point de reprise après VAL-003
 
-Attendre la validation explicite du créateur avant la phase C. Retrouver la proposition provisoire des 54 sessions et la comparer au plan historique de 21 sessions. Si elle manque dans une nouvelle copie, la demander au créateur. Son adoption et le démarrage de 01.1 sont des décisions distinctes.
+Lire les [fiches actives](docs/SESSIONS.md) et la [matrice prévisionnelle](docs/MATRICE.md). Résoudre les anciens numéros avec la [correspondance](docs/CORRESPONDANCE.md). La session 00 reste acquise. La première étude fonctionnelle prévue est 01.1, sous réserve d’une demande explicite. Aucun enchaînement automatique. Pour un regroupement confié, conserver par identifiant les dépendances, résultats et preuves. Après 01.3, retrouver la décision explicite du créateur avant tout engagement architectural durable. ARB-005 seul ne suffit pas.
 
 ## Avant de fusionner
 
