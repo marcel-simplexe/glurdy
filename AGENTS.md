@@ -4,7 +4,7 @@
 
 Lire d’abord [VISION.md](VISION.md). Lire et appliquer [DIALOGUE.md](DIALOGUE.md) dès le premier échange. Consulter la [note de concept](docs/Glurdy-note-de-concept-v1.8.md), le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md), notamment ses § 1 et 2, puis le [cahier de développement v1.8](docs/Glurdy-Cahier-developpement-v1.8.md) pour les prescriptions techniques. Lire les décisions, le journal, la feuille de route et les exigences concernées. Le dépôt et son suivi constituent la mémoire du développement. Ne présumer aucun contexte de conversation. Vérifier la branche, les changements en cours, les acquis, les décisions, les limites et les preuves manquantes. Préserver le travail existant.
 
-Respecter le découpage des sessions. La session 00 précède la passe 1. Ses consignes figurent dans `SESSION-00.md`. Ne pas la rejouer à chaque tâche. Se limiter à la session demandée et ne jamais démarrer automatiquement la suivante.
+Respecter le découpage des sessions. La session 00 précède la passe 1. Ses consignes figurent dans `SESSION-00.md`. Ne pas la rejouer à chaque tâche. Suivre [ROADMAP.md](ROADMAP.md). Proposer au besoin un regroupement cohérent en conservant chaque identifiant, dépendance, résultat attendu et preuve. Respecter le périmètre explicitement confié, sans jamais démarrer automatiquement une session supplémentaire. Appliquer la démarche de conception continue des [fiches](docs/SESSIONS.md) et respecter l’arbitrage obligatoire après 01.3 avant tout choix durable du moteur graphique.
 
 ## Décisions de conception
 

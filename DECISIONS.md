@@ -76,3 +76,18 @@ Réponses explicites du créateur sans réserve ni justification supplémentaire
 #### VAL-001 · Passage à la phase B
 
 Le créateur a répondu « Oui » à la validation de la phase A et à l’autorisation d’exécuter B selon le périmètre initial. Mandat ponctuel pour l’harmonisation, les contrôles et la demande de fusion documentaire (DEP03–04, DOCT-09). Vérifier la CI. Aucun mandat de fusion, de phase C, de développement fonctionnel ou de release.
+
+#### VAL-002 · Passage à la phase C
+
+Le 23 décembre 2026, réponse « oui » du créateur à la validation de B et à l’étude C avant adoption. La proposition de 57 sessions a été produite hors dépôt. Cette étape est close.
+
+#### VAL-003 · Adoption avec ajustements
+
+Le 23 décembre 2026, le créateur valide les sept passes, les 57 sessions comme cadre révisable et les cinq étapes de la matrice. Il autorise leur intégration documentaire sur branche dédiée et une demande de fusion. Vérifier [les fiches](docs/SESSIONS.md), [les engagements](docs/MATRICE.md) et [les correspondances historiques](docs/CORRESPONDANCE.md).
+
+- P01/P05, DOCT-01/02 · 02.1 devient « Couvrir le langage Hydra ». Préserver les comportements existants sans extension graphique native en phase 1.
+- G07, L07, PJ01–03, DOCT-03/04/06/08 · Approfondir l’ergonomie et la singularité visuelle dans chaque passe manipulable, sans ajouter de seuil ni de fonction.
+- ARB-005, J03, H01–03, DOCT-01/02/03/08/09 · Après 01.3, présenter les trois voies et obtenir une décision explicite avant toute architecture graphique durable. La consultation sera ouverte avec les preuves disponibles. Les études indépendantes peuvent continuer dans leur périmètre autorisé.
+- DEP03, DOCT-09 · Regroupements possibles dans le mandat explicite, en préservant identifiants, dépendances, résultats et preuves. Aucun démarrage automatique.
+
+Les numéros du journal de 00 et des questions initiales restent ceux de l’ancien plan. Le présent cadre s’applique jusqu’à révision explicite. L’intégration n’autorise ni fusion, ni lancement de 01.1, ni release.

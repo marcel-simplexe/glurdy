@@ -54,6 +54,6 @@ demande de fusion sans fusionner ni publier. Arrête-toi avant 01.1.
 
 ## Suivi
 
-[Session 00](SESSION-00.md) · [Feuille de route](ROADMAP.md) · [Matrice des exigences](EXIGENCES.md) · [Journal](DEVELOPPEMENT.md) · [Décisions](DECISIONS.md) · [Consignes Codex](AGENTS.md)
+[Session 00](SESSION-00.md) · [Feuille de route active · 57 sessions](ROADMAP.md) · [Matrice des exigences](EXIGENCES.md) · [Journal](DEVELOPPEMENT.md) · [Décisions](DECISIONS.md) · [Consignes Codex](AGENTS.md)
 
 Le HTML minimal de la session 00 servira à vérifier la fabrication. L’instrument destiné aux artistes sera distribué en un seul fichier autonome, `glurdy.html`, après qualification.

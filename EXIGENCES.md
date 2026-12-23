@@ -2,6 +2,8 @@
 
 Source des libellés et des comportements, le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md). Pour DEP01 à DEP04, conserver les procédures du [§ 5.26 technique](docs/Glurdy-Cahier-developpement-v1.8.md). Les neuf principes DOCT guident la lecture sans ajouter neuf exigences. Consulter [les décisions](DECISIONS.md) pour les précisions et contrôles futurs. Les 131 rubriques de niveau 4 et les huit scénarios de niveau 3 sont suivis séparément. La passe indique le premier rattachement proposé, conservé après contrôle des rattachements en session 00. Une référence documentaire peut être examinée sans être un test fonctionnel. Pour chaque preuve, fournir un lien vers un test, une mesure ou une entrée du journal.
 
+La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par engagement. Les états et liens ci-dessous restent le suivi des résultats acquis. Le premier rattachement historique peut différer de la première exploration du plan actif.
+
 ## Rubriques du cahier
 
 | ID | Libellé | Passe | État | Test ou preuve |
