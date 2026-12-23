@@ -9,3 +9,4 @@
 *.onnx
 *.bin
 /lab/node_modules/
+/lecture/node_modules/

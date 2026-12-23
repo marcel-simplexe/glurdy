@@ -71,3 +71,11 @@ DEP02 réussi, application inchangée. Les lectures synchrones ralentissent le r
 ### 01.3 · MAND-01 · arbitrage rendu
 
 Après 588dc69, comparaison ARB-005 B effectuée. [Rapport, sources, contrôles et limites](lab/README.md). Trois voies exécutées. Le refus de script diffère en C, le carnet fictif reste inaccessible et les repères sont reconstruits depuis zéro. Après examen de 0e28723, le créateur retient le 23 décembre 2026 la voie A, instrumentation d’Hydra ([ARB-006](DECISIONS.md)). Aucun nouveau mandat engagé. Suivre [REPRISE.md](REPRISE.md). Les essais sur poste et l’examen des licences restent ouverts. Aucune qualification de scène.
+
+## MAND-02 · AUT-2 · 23 décembre 2026
+
+MAND-01 validé dans ses limites, ARB-006 A confirmé. Nº 5 fusionnée sur main en a3b2a29 avec ses quatre commits. Artefact de 36026b2 identique à 01.1 et vérifié hors ligne. DEP02 réussi avant et après. Restent les essais personnels, la couverture Hydra, la reprise générale et la revue des licences.
+
+### 01.4 · Transport
+
+Deux générateurs et un encodeur lus sur profils vierges. [Mesures, incidents et reproduction](lecture/README.md). Qwen retenu à titre expérimental pour 01.5. V08, REF03/04, DEP02/04 et F08 restent partiels.
