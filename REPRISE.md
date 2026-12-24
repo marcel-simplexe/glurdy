@@ -12,9 +12,9 @@ Depuis une nouvelle conversation, partir des fichiers et de l’état Git réel.
 >
 > Exécute uniquement l’intervention explicitement demandée. Ne rejoue pas 00. Pour une session de développement autorisée, reconstruis, exécute DEP02, vérifie les régressions et actualise le suivi. Si le matériel manque, livre un protocole et poursuis les vérifications indépendantes. Rends compte en français et prépare la suite sans la lancer. Respecte les contrôles Git et les autorisations distinctes de publication et de fusion.
 
-## Point de reprise après VAL-004
+## Point de reprise après MAND-02
 
-Lire les [fiches actives](docs/SESSIONS.md) et la [matrice prévisionnelle](docs/MATRICE.md). Résoudre les anciens numéros avec la [correspondance](docs/CORRESPONDANCE.md). La session 00 reste acquise. MAND-01 AUT-2 depuis 1f44964 sur dev/mand-01. Retrouver la révision livrée avec git log -1 -- lab/README.md et vérifier la tête de la demande. 01.1 bdad5bb, 01.2 588dc69 et étude 01.3 effectuées. Aucun développement en cours. Lire les mesures et incidents du journal et du rapport. Appliquer ARB-006 A, instrumentation d’hydra-synth 1.4.0. Attendre les instructions du créateur pour la suite. Ni fusion fonctionnelle, ni 01.4, ni diffusion autorisées. Enchaîner seulement dans les limites du mandat reçu. Pour un regroupement confié, conserver par identifiant les dépendances, résultats et preuves. Après 01.3, retrouver la décision explicite du créateur avant tout engagement architectural durable. ARB-005 seul ne suffit pas.
+Lire les [fiches actives](docs/SESSIONS.md) et la [matrice prévisionnelle](docs/MATRICE.md). Résoudre les anciens numéros avec la [correspondance](docs/CORRESPONDANCE.md). La session 00 reste acquise. MAND-01 intégré sur main, ARB-006 A confirmé. MAND-02 AUT-2 depuis a3b2a29 sur dev/mand-02. Études 01.4 (0c09013), 01.5 (1b45f1a) et 01.6 livrées pour examen. Retrouver la révision sauvegardée avec git log -1 -- lecture et comparer à la tête de la demande. Consulter le [banc et ses incidents](lecture/README.md) et le [journal](DEVELOPPEMENT.md). Reproduire sur poste le classement et la chronologie, vérifier les limites et toute décision nouvelle avant correction. Aucun travail en cours. Attendre les instructions du créateur. Pas de fusion de MAND-02, de MAND-03 ou de diffusion autorisée.
 
 ## Avant de fusionner
 

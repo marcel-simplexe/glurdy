@@ -71,3 +71,23 @@ DEP02 réussi, application inchangée. Les lectures synchrones ralentissent le r
 ### 01.3 · MAND-01 · arbitrage rendu
 
 Après 588dc69, comparaison ARB-005 B effectuée. [Rapport, sources, contrôles et limites](lab/README.md). Trois voies exécutées. Le refus de script diffère en C, le carnet fictif reste inaccessible et les repères sont reconstruits depuis zéro. Après examen de 0e28723, le créateur retient le 23 décembre 2026 la voie A, instrumentation d’Hydra ([ARB-006](DECISIONS.md)). Aucun nouveau mandat engagé. Suivre [REPRISE.md](REPRISE.md). Les essais sur poste et l’examen des licences restent ouverts. Aucune qualification de scène.
+
+## MAND-02 · AUT-2 · 23 décembre 2026
+
+MAND-01 validé dans ses limites, ARB-006 A confirmé. Nº 5 fusionnée sur main en a3b2a29 avec ses quatre commits. Artefact de 36026b2 identique à 01.1 et vérifié hors ligne. DEP02 réussi avant et après. Restent les essais personnels, la couverture Hydra, la reprise générale et la revue des licences.
+
+### 01.4 · Transport
+
+Deux générateurs et un encodeur lus sur profils vierges. [Mesures, incidents et reproduction](lecture/README.md). Qwen retenu à titre expérimental pour 01.5. V08, REF03/04, DEP02/04 et F08 restent partiels.
+
+### 01.5 · Première lecture
+
+Après 0c09013, Qwen sur passage inédit, profil Chromium hors ligne, fichier isolé. Chargement 3,57 s dont décodage 0,70 s, inférence 30,36 s pour 64 jetons d’entrée et une décision binaire, sous charge concurrente. [Protocole](lecture/README.md). Plan valide mais chronologie erronée. Réponse et prompt conservés hors Git. Aucun témoin privé transmis. Panne par ressource retirée, refus sans réseau. Aucun profil A05 qualifié. Retester V05, V08/09, D02/03/05 en intégration et reprendre la formulation en 01.6.
+
+### 01.6 · Deux correspondances et une relation
+
+Depuis 1b45f1a, [prototype, commandes, essais, mesures et incidents](lecture/README.md). Branche dev/mand-02, sources de référence Hydra inchangées. Le choix des associations appartient à l’artiste. Le dictionnaire seul permet de jouer sans modèle. La recherche lexicale retrouve « marées » mais ne rapproche pas « la mer monte » de « marée ». Le tokenizer initial donnait deux vecteurs identiques. Après remplacement du tokenizer de recherche par celui d’origine, E5 place « marée » au premier rang pour cette expression.
+
+BIB01, N03, R01, R03, R04, R06 et D04 explorés sur deux fiches, sans module ni archivage. Les essais ponctuels, la sortie à un jeton et le seuil ajusté sur ce corpus ne permettent aucune qualification globale. Le poids, le profil WebGL, le temps de première lecture et les ambiguïtés doivent être éprouvés sur poste. Aucune licence du projet décidée. Suite uniquement sur instruction du créateur.
+
+Les vers R06 inversent les gestes à fiches constantes puis dans la chaîne complète. La première version échouait en inversant les propositions du vers. Après correction du sujet, les deux contre-épreuves donnent également l’ordre attendu sur ce corpus. DEP02 réussi, 14 tests. La CI reste indépendante du banc lourd. Deux constructions du prototype sont identiques, SHA-256 b3c1f5c19368c097dadbb41643a8bdad1a7c466ed789fbd624c32b9b64c93a7a.

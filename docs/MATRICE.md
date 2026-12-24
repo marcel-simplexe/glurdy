@@ -4,6 +4,8 @@
 
 [Plan détaillé](SESSIONS.md) · [Correspondance](CORRESPONDANCE.md)
 
+**Suivi MAND-02.** [Transport, première lecture et gestes](../lecture/README.md) · [Résultats et limites](../DEVELOPPEMENT.md). Les essais partiels de 01.4–01.6 laissent ouverts les jalons ultérieurs, notamment V08, R06 et D05.
+
 Les cinq colonnes de progression sont des **affectations prévisionnelles**. Exploration désigne le premier essai, réalisation le travail principal ou la constitution du banc pour les scénarios. Intégration relie le résultat aux autres espaces. Non-régression indique où le retester explicitement, en complément des contrôles courants. Qualification indique la vérification finale. Une même session peut couvrir plusieurs étapes dans cet ordre. Chaque ligne complète les fiches du plan, même lorsque celles-ci ne répètent pas tous les codes. Les mentions préliminaires de 01.1 sont des repères de conception. Pour DEP, 00 désigne seulement le socle réalisé. Consigner à terme révision, profil, méthode, résultat, incertitude et lien vers la preuve. Aucune case ne vaut validation artistique.
 
 DOCT · 1 Hydra, 2 ouverture, 3 continuité, 4 liberté d’écriture, 5 correspondances, 6 deux œuvres, 7 autonomie, 8 consentement, 9 fidélité des traces et des preuves. La recette intégrale reste celle du cahier. Les sept C08 sont inclus dans les 131 rubriques, auxquelles s’ajoutent les huit G.

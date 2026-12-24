@@ -1,0 +1,34 @@
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#13121b;color:#f7ecdd;max-width:1160px;padding:3vh 5vw 6vh;font:15px/1.5 system-ui}
+header,nav,.row{display:flex;gap:.7em;flex-wrap:wrap;align-items:center}header{justify-content:space-between;margin-bottom:1em}
+h1{font:italic 44px Georgia;margin:0;letter-spacing:-.06em}small,summary,label{color:#d4c8db}summary,button{cursor:pointer}
+canvas{width:100%;height:34vh;display:block;background:#252336;border-radius:4px}textarea,input,button,select{font:inherit;color:inherit;background:#211e2c;border:1px solid #554b60;padding:.55em .85em;border-radius:6px}
+textarea{width:100%;display:block;resize:vertical;font:clamp(20px,2.1vw,30px) Georgia;line-height:1.3;margin:.35em 0 .65em}
+input[type=text]{width:min(18em,95%)}input[type=number]{width:6em}
+button{border-radius:3em}button:hover{border-color:#ffb987}button:disabled{opacity:.42;cursor:default}
+#play{background:#ffb987;color:#23171c}output{display:block;color:#ffcaab;margin:1em 0;white-space:pre-wrap}
+details{border-top:1px solid #403a48;padding:.8em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}#score{font:14px monospace}
+fieldset{border:0;padding:0;margin:1em 0}fieldset label{display:grid;gap:.35em}
+:focus-visible{outline:2px solid #f6bb91}
+</style>
+<header><h1>Glurdy</h1><small>01.6　/　Étude de deux gestes · hors ligne</small></header>
+<canvas width="480" height="180" aria-label="Oscillation Hydra"></canvas>
+<fieldset id="fields">
+<label for="line">Passage à interpréter</label>
+<textarea spellcheck="false" id="line" rows="2">la nuit tombe avant que la mer monte</textarea>
+<nav><select id="mode" aria-label="Chemin">
+<option value="all">Chaîne complète</option>
+<option value="exact">Dictionnaire seul</option>
+<option value="lex">Voisin lexical</option>
+<option value="sem">Voisin sémantique</option>
+<option value="fixed">Deux fiches fixes · Qwen</option>
+</select><button id="submit">Interpréter</button><button id="play" disabled>Jouer</button><button id="reset">Revenir au mouvement</button></nav>
+</fieldset>
+<output id="result" aria-live="polite">Essayez « marée » seule ou remplacez « avant » par « après ». La lecture locale peut prendre une minute.</output>
+<details open><summary>Mes correspondances · pour cet essai</summary>
+<div id="cards"></div><small>Rotation de −1 à 1 radian · luminosité de −0,5 à 0,5 · durées de 0,25 à 8 s. Les modifications restent en mémoire.</small></details>
+<details><summary>Contexte privé · facultatif</summary>
+<p><input id="context" type="text" spellcheck="false" placeholder="Vers voisin"> <label><input id="allowContext" type="checkbox"> Autoriser ce vers comme contexte</label></p>
+<p><input id="note" type="text" spellcheck="false" placeholder="Note libre"> <label><input id="allowNote" type="checkbox"> Utiliser cette note pour orienter Vibe</label></p>
+</details>
+<details><summary>Dernière lecture · données locales et provenance</summary><pre id="trace"></pre></details>
