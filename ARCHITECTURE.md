@@ -155,7 +155,7 @@ L’instrument est en version 6. Jusqu’à la version 5, Glurdy ajoutait `vers(
 | Jamais dedans | clé API, poids de modèle | clé API, poids de modèle |
 | Nature | transmissible, en clair | privé, contient tous les textes, en clair |
 
-**Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, motif gardé. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Archives relit ces décisions sans interroger de modèle.
+**Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, proposition ouverte dans « motif » sans être jouée. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Archives relit ces décisions sans interroger de modèle.
 
 ## La dépendance à Hydra
 

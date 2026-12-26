@@ -3,7 +3,7 @@ import { scene, repos, motifs as standard } from './standard.js'
 import { lexique as lexiqueDepart, lireLexique } from './lexique.js'
 import { bornes } from './bornes.js'
 import { verifier } from './langage.js'
-import { lireMotifs, ecrireMotifs, nommer, donneImage } from './motifs.js'
+import { lireMotifs, ecrireMotifs, donneImage } from './motifs.js'
 import { ecrireInstrument, ecrireSession } from './fichiers.js'
 import { avecVers, deplier as deplierMotif } from './texte.js'
 import { ouvrirScene } from './cadre.js'
@@ -158,7 +158,7 @@ function proposer(ici, source, origine) {
   dom.append(nom, texte)
   const p = { dom, source, origine }
   p.vue = editeurMotif(texte, origine, { jouer: () => jouerChoisie(), jouerVers, modifier, choisir, change: () => { ecrit(); poeme.mesurer() } })
-  dom.append(bouton('jouer', () => jouerChoisie()), bouton('jouer avec le vers', jouerVers), bouton('modifier', modifier), bouton('garder', () => garder(ici.vers, texteDe(p.vue))))
+  dom.append(bouton('jouer', () => jouerChoisie()), bouton('jouer avec le vers', jouerVers), bouton('modifier', modifier))
   dom.addEventListener('focusin', () => selectionner(ici, ici.liste.indexOf(p)))
   dom.addEventListener('mousedown', () => selectionner(ici, ici.liste.indexOf(p)))
   ici.liste.push(p)
@@ -198,15 +198,6 @@ function modifier() {
   passer('code')
   reporter(motif, true)
   dire('rien n’est joué. Ctrl + Entrée joue la ligne, « jouer » joue tout')
-}
-// Le vers qui a donné ce motif devient la phrase qui le décrit.
-async function garder(vers, corps) {
-  const mots = await demander('nom de ce motif. Le vers sera sa phrase, que le souffleur lira')
-  if (!mots) return
-  const nom = nommer(mots, motifsLus().map(g => g.nom))
-  motifs = motifs.trimEnd() + '\n\nmotif ' + nom + ' : ' + vers + '\n' + corps.trim() + '\n'
-  noter('motif', { nom, vers, code: corps })
-  dire(nom + '() est gardé. « plus », puis « enregistrer » pour le retrouver dans Studio')
 }
 
 // ——— Son, prendre et rendre
