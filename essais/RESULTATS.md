@@ -76,6 +76,25 @@ Mêmes scripts joués dans `hydra-synth` 1.4.0 seul, puis dans Live. Chromium 14
 
 Non repris de l’éditeur en ligne d’Hydra, qui les ajoute à `hydra-synth` : l’enveloppe `P5` et l’échange d’images entre navigateurs, `pb` et `initStream`. Les extensions réelles de la communauté n’ont pas été essayées.
 
+### Une scène Three.js comme fonction de l’artiste
+
+Fonction `cube(vitesse 0..3, eclats 0..0.6)`, décrite « Un cube en trois dimensions tourne et se brise en éclats », avec Three.js 0.170.0. Rendu logiciel. Le vrai fichier de Three.js est servi localement à la place de `unpkg.com`.
+
+- Écrite et jouée dans Studio, enregistrée, puis jouée dans Live depuis une correspondance. La scène 3D est conservée d’un geste à l’autre.
+- Souffleur simulé : la déclaration part, le code de la fonction ne part pas, une valeur hors limites est refusée.
+- Sans réseau, le chargement échoue avec un message.
+- Le code placé dans `update` continue de tourner après un autre geste, jusqu’à `hush()` ou un nouvel `update`.
+
+Avec le vrai modèle du navigateur, Qwen2.5-Coder 1.5B, un seul essai par vers :
+
+| Vers | Gestes proposés avec `cube` |
+|---|---|
+| Une boîte tourne et vole en éclats | 2 sur 4 |
+| Le volume se brise lentement | 1 sur 4 |
+| La pluie tombe sur la mer | 0 sur 4 |
+
+Le mot « cube » n’est dans aucun vers. Trois vers ne suffisent pas à conclure. Mise en route : 165 s, puis 28 à 42 s par vers, sur processeur.
+
 ### Le lexique avec le petit modèle
 
 Même poste, même modèle, cinq vers inventés, deux gestes par vers, sans puis avec le [lexique de départ](../src/live/lexique.js), sans fiches. Hors de Live, avec sa consigne et sa grammaire. **Dix gestes par cas : trop peu pour conclure.**
