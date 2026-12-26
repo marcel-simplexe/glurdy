@@ -109,7 +109,32 @@ function demarrer(canal) {
     try { return { retour: action(), echec } } finally { Object.assign(console, vraie); if (echec) surveiller.dernier = echec }
   }
   const Asynchrone = (async () => {}).constructor
-  async function jouer({ id, code, fonctions }) {
+  // Le vers que l’artiste fait entrer dans l’image. Blanc, dans la police du code, au centre, sur autant de lignes qu’il faut.
+  let pose = ''
+  function poser(texte) {
+    pose = texte
+    const toile = document.createElement('canvas')
+    toile.width = canvas.width
+    toile.height = canvas.height
+    const c = toile.getContext('2d')
+    let taille = toile.height / 9, lignes
+    for (;; taille *= 0.9) {
+      c.font = taille + 'px ui-monospace, Menlo, Consolas, monospace'
+      lignes = ['']
+      for (const mot of texte.split(/\s+/)) {
+        const essai = (lignes.at(-1) + ' ' + mot).trim()
+        if (lignes.at(-1) && c.measureText(essai).width > toile.width * 0.8) lignes.push(mot)
+        else lignes[lignes.length - 1] = essai
+      }
+      if (taille < 8 || lignes.length * taille * 1.4 < toile.height * 0.6 && lignes.every(l => c.measureText(l).width <= toile.width * 0.9)) break
+    }
+    c.fillStyle = '#fff'
+    c.textAlign = 'center'
+    c.textBaseline = 'middle'
+    lignes.forEach((l, i) => c.fillText(l, toile.width / 2, toile.height / 2 + (i - (lignes.length - 1) / 2) * taille * 1.4))
+    window.s3.init({ src: toile, dynamic: false })
+  }
+  async function jouer({ id, code, fonctions, texte }) {
     try {
       for (const f of fonctions) {
         try { window[f.nom] = new (/\bawait\b/.test(f.corps) ? Asynchrone : Function)(...f.parametres.map(p => p.nom), f.corps) }
@@ -119,6 +144,7 @@ function demarrer(canal) {
       const { retour } = surveiller(() => (0, eval)(/\bawait\b/.test(code) ? '(async () => {' + code + '\n})()' : code))
       if (retour instanceof Promise) await retour
       if (surveiller.dernier) throw Error('ce motif ne compile pas (' + surveiller.dernier.slice(0, 160) + ')')
+      if (texte) poser(texte)
       canal.postMessage({ t: 'resultat', id, ok: true })
     } catch (e) {
       canal.postMessage({ t: 'resultat', id, ok: false, erreur: String(e?.message ?? e).slice(0, 300) })
@@ -146,7 +172,11 @@ function demarrer(canal) {
   let attente
   addEventListener('resize', () => {
     clearTimeout(attente)
-    attente = setTimeout(() => innerWidth && hydra.setResolution(innerWidth, innerHeight), 150)
+    attente = setTimeout(() => {
+      if (!innerWidth) return
+      hydra.setResolution(innerWidth, innerHeight)
+      if (pose) poser(pose)
+    }, 150)
   })
 
   let dernier = performance.now(), montrees = 0, images = 0, compte = dernier

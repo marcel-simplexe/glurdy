@@ -48,10 +48,10 @@ export function ouvrirScene(parent, recevoir) {
   return {
     envoyer,
     // Rend { ok, erreur }. Une erreur laisse l’image en place.
-    async jouer(code, fonctions) {
+    async jouer(code, fonctions, texte) {
       const id = ++numero
       const retour = new Promise(ok => attentes.set(id, ok))
-      envoyer('jouer', { id, code, fonctions })
+      envoyer('jouer', { id, code, fonctions, texte })
       const resultat = await retour
       if (resultat.ok) document.querySelector('main').animate([{ filter: 'invert(1)' }, { filter: 'none' }], { duration: 180 })
       return resultat

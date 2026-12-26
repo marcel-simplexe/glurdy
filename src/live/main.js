@@ -5,6 +5,7 @@ import { bornes } from './bornes.js'
 import { verifier } from './langage.js'
 import { lireMotifs, ecrireMotifs, nommer, donneImage } from './motifs.js'
 import { ecrireInstrument, ecrireSession } from './fichiers.js'
+import { avecVers } from './texte.js'
 import { ouvrirScene } from './cadre.js'
 import { $, dire, bouton, ecrit, sauver, date, accueillirInstruments } from './page.js'
 import { ouvrirSon } from './son.js'
@@ -56,10 +57,10 @@ const { envoyer, jouer: jouerScene } = ouvrirScene($('scene'), {
   image: ({ bitmap }) => projeterImage(bitmap)
 })
 
-async function jouer(code, { origine, vers, ajuste }) {
+async function jouer(code, { origine, vers, ajuste, montrer }) {
   if (!code.trim()) return false
-  const { ok, erreur } = await jouerScene(code, motifsLus())
-  noter('jouer', { origine, vers, modifiee: ajuste, code, reussi: ok, erreur })
+  const { ok, erreur } = await jouerScene(code, motifsLus(), montrer ? vers : '')
+  noter('jouer', { origine, vers, modifiee: ajuste, texteMontre: !!montrer, code, reussi: ok, erreur })
   if (!ok) dire(erreur, { erreur: true })
   else if ($('voix').className === 'erreur') dire('')
   return ok
@@ -76,7 +77,7 @@ const code = editeurCode($('code'), scene + '\n\n' + MARQUE + '\n' + repos + '\n
 let motifs = ecrireMotifs(standard), lexique = lexiqueDepart
 const motifsLus = () => lireMotifs(motifs).motifs
 const sens = () => lireLexique(lexique).entrees
-const poeme = editeurPoeme($('vers'), { soumettre, jouer: jouerChoisie, choisir, change: ecrit })
+const poeme = editeurPoeme($('vers'), { soumettre, jouer: () => jouerChoisie(), jouerVers, choisir, change: ecrit })
 let mode
 function passer(vers) {
   mode = vers
@@ -156,8 +157,8 @@ function proposer(ici, source, origine) {
   const texte = document.createElement('div')
   dom.append(nom, texte)
   const p = { dom, source, origine }
-  p.vue = editeurMotif(texte, origine, { jouer: jouerChoisie, choisir, change: () => { ecrit(); poeme.mesurer() } })
-  dom.append(bouton('jouer', jouerChoisie), bouton('garder', () => garder(ici.vers, texteDe(p.vue))))
+  p.vue = editeurMotif(texte, origine, { jouer: () => jouerChoisie(), jouerVers, choisir, change: () => { ecrit(); poeme.mesurer() } })
+  dom.append(bouton('jouer', () => jouerChoisie()), bouton('jouer avec le vers', jouerVers), bouton('garder', () => garder(ici.vers, texteDe(p.vue))))
   dom.addEventListener('focusin', () => selectionner(ici, ici.liste.indexOf(p)))
   dom.addEventListener('mousedown', () => selectionner(ici, ici.liste.indexOf(p)))
   ici.liste.push(p)
@@ -178,11 +179,15 @@ function choisir(pas) {
   if (dedans) vue.focus()
   dom.scrollIntoView({ block: 'nearest' })
 }
-async function jouerChoisie() {
+// Montrer le vers est un choix à part : il part alors dans l’image, donc dans la projection.
+function jouerVers() { jouerChoisie(true) }
+async function jouerChoisie(montrer = false) {
   const p = serie?.liste[serie.choisie]
   if (!p) return dire('écrire un vers, puis Entrée')
   const motif = texteDe(p.vue)
-  if (await jouer(motif, { origine: p.source, vers: serie.vers, ajuste: motif !== p.origine })) reporter(motif)
+  const code = montrer ? avecVers(motif, motifsLus()) : motif
+  if (motif.trim() && !code) return dire('ce motif n’envoie pas d’image vers o0, le vers ne peut pas y entrer', { erreur: true })
+  if (await jouer(code, { origine: p.source, vers: serie.vers, ajuste: motif !== p.origine, montrer })) reporter(code)
 }
 // Le vers qui a donné ce motif devient la phrase qui le décrit.
 async function garder(vers, corps) {
