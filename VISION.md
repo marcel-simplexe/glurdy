@@ -4,7 +4,7 @@
 
 Glurdy est un instrument de création poétique et audiovisuelle en temps réel, dans la continuité d’Hydra. Sur scène, l’artiste improvise un texte et des images. Un vers peut devenir un geste visuel. Il peut aussi rester un vers.
 
-Une métaphore peut infléchir un mouvement, une répétition entretenir une boucle, un vers suspendre une transformation. Le son traverse l’image. L’image nourrit à son tour l’écriture. Le public peut assister à cette conversation entre les mots, le code et la matière visuelle.
+Une métaphore peut infléchir un mouvement, une répétition entretenir une boucle, un vers suspendre une transformation. Le son traverse l’image, et l’artiste peut saisir ce lien puis le rendre à la musique. L’image nourrit à son tour l’écriture. Le public peut assister à cette conversation entre les mots, le code et la matière visuelle.
 
 Glurdy emprunte son nom à la hurdy-gurdy, la vielle à roue. Comme elle, il entretient une matière continue que les doigts de l’interprète viennent transformer. La roue est devenue une boucle de rendu. Le bourdon, une image en mouvement. Le clavier, un lieu d’écriture.
 

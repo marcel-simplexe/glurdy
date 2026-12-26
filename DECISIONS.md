@@ -20,13 +20,15 @@ Elles priment sur tous les documents antérieurs.
 | Le modèle n’écrit que des appels à une liste fermée : fonctions Hydra autorisées et fonctions déclarées par l’artiste, avec nom, paramètres bornés et description. Toute sortie est vérifiée avant exécution. | Une sortie de modèle n’est pas digne de confiance. | Une liste trop pauvre pour des gestes intéressants. On l’élargirait, sans lever la vérification. |
 | Les fonctions visuelles d’Hydra sont autorisées au modèle, avec `out()` et dans des [bornes fixées](essais/instrument/bornes.js). `sum()` est écartée. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie. | Ne pas appauvrir les gestes par avance. `sum()` ne fonctionne pas dans `hydra-synth` 1.4.0. Les autres exclusions évitent d’introduire du code, du réseau ou une capture. | Des images illisibles ou trop sages : on ajuste les bornes. |
 | Un geste peut durer, avec `vers(départ, arrivée, secondes)`, utilisable par le modèle comme par l’artiste. Le mouvement est adouci, puis tient sa valeur d’arrivée. Tout script Hydra continue de fonctionner tel quel. | Un vers parle souvent de lenteur ou de soudaineté. Le départ est écrit, car sa valeur neutre change selon la fonction. | Un script Hydra que cet ajout ferait échouer. |
+| Le modèle peut écrire un geste lié au son, sous la même vérification que les autres. | Le son traverse l’image. | Des gestes sonores incontrôlables en jeu. |
+| L’artiste peut prendre à la main une valeur pilotée par le son, puis la lui rendre. **Essentiel**, selon le créateur du logiciel. | L’artiste reste l’interprète, y compris face à la musique. | Aucun cas identifié. |
 | L’instrument standard contient une scène et huit fiches : marée, nuit, brume, orage, braise, verre, souffle, mémoire ([code](essais/instrument/standard.js)). La scène vit dans `o1`, le geste la transforme vers `o0`. Un geste remplace le précédent. | Jouer dès l’ouverture. La scène continue sous le geste. | Un besoin fréquent de cumuler les gestes. |
 | Le code de l’artiste reste libre. Une proposition qu’il modifie devient son code et n’est plus limitée à la liste fermée. | Glurdy prolonge la pratique d’Hydra. | Aucun cas identifié. |
 | Un vers propose, l’artiste choisit, corrige et joue. Rien ne part tout seul. | L’artiste reste l’interprète. | Aucun cas identifié. |
 
 ### Premier live.html
 
-Il contient : vers, propositions, Jouer, code direct, édition des fiches, fenêtre de projection, réaction au son, journal de session exportable. Rien d’autre n’est promis. Tant que Studio n’existe pas, il s’ouvre sur un instrument standard intégré.
+Il contient : vers, propositions, Jouer, code direct, édition des fiches, fenêtre de projection, réaction au son, prendre et rendre une valeur pilotée par le son, journal de session exportable. Rien d’autre n’est promis. Tant que Studio n’existe pas, il s’ouvre sur un instrument standard intégré.
 
 ## Décisions antérieures conservées
 
@@ -69,13 +71,13 @@ Lecture technique, pas un avis juridique.
 
 ## Questions ouvertes
 
-Les numéros sont stables : une question tranchée disparaît sans décaler les autres. Aucune n’empêche de commencer le premier `live.html`. La question 15 se règle en le construisant.
+Les numéros sont stables : une question tranchée disparaît sans décaler les autres. Aucune n’empêche de commencer le premier `live.html`. Les questions 4, 5 et 15 se règlent en le construisant.
 
 | N° | Question | Ce que l’on sait | Ce qui permettrait de trancher |
 |---|---|---|---|
 | 3 | Archives peut-il nourrir un prochain instrument ? | Live peut enregistrer un instrument pour Studio. Rien n’est décidé depuis Archives. | Le choix du créateur du logiciel, après le premier Live. |
-| 4 | Le modèle peut-il écrire une valeur liée au son, comme `() => a.fft[0]` ? | L’artiste le peut dans son code. Rien n’a été essayé côté modèle. | Un essai avec du son, puis le choix du créateur du logiciel. |
-| 5 | Prendre et rendre à la main une valeur pilotée par le son reste-t-il voulu ? | L’ancien cadrage le prévoyait. Le premier Live ne le mentionne pas. | Le choix du créateur du logiciel. |
+| 4 | Comment le modèle écrit-il une valeur liée au son ? | L’écriture d’Hydra, `() => a.fft[0]`, est une fonction JavaScript, pas un appel de la liste fermée. Avis : une fonction dédiée et bornée, comme `vers`. | Une forme essayée avec du son, puis le choix du créateur du logiciel. |
+| 5 | Comment prendre et rendre : quel geste, et quel retour vers le son, immédiat ou progressif ? | Une fonction JavaScript libre ne laisse pas toujours voir quelle valeur prendre. | Un essai avec du son, puis le choix du créateur du logiciel. |
 | 7 | Quel est le meilleur modèle ? | Qwen2.5-Coder 1.5B est le meilleur des [réglages essayés](essais/RESULTATS.md). | Un essai commun à plusieurs modèles, jugé par le créateur du logiciel. |
 | 8 | Le modèle peut-il répondre au sens du vers ? | Non démontré. | Une comparaison à l’aveugle entre propositions du bon vers et d’un autre. |
 | 9 | Combien de propositions ? | Quatre dans l’essai. Leur durée s’additionne si elles sont produites à la suite. | L’attente acceptable en jeu, mesurée. |

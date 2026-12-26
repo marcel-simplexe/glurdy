@@ -94,6 +94,8 @@ Elle s’affiche près du vers et garde son lien avec lui. Quand l’artiste mod
 
 **La durée** s’appuie sur un mécanisme d’Hydra : une fonction peut remplacer un nombre. Par exemple, `rotate(vers(0, 0.4, 8))` va de 0 à 0,4 en 8 secondes. Les sources d’Hydra ne changent pas.
 
+**Le son** peut piloter une valeur, dans le code de l’artiste comme dans une proposition. L’artiste peut prendre cette valeur à la main, puis la rendre au son. Glurdy doit donc savoir quelles valeurs le son pilote. Le journal note chaque prise et chaque retour.
+
 **La correction** se fait dans le texte de la proposition. Dès que l’artiste le modifie, c’est son code : la liste fermée ne s’y applique plus. **Jouer** envoie ce texte à la scène.
 
 ## La vérification du code généré
