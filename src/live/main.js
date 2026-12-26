@@ -7,7 +7,7 @@ import { lireMotifs, ecrireMotifs, donneImage } from './motifs.js'
 import { ecrireInstrument, ecrireSession } from './fichiers.js'
 import { avecVers, deplier as deplierMotif } from './texte.js'
 import { ouvrirScene } from './cadre.js'
-import { $, dire, bouton, ecrit, sauver, date, accueillirInstruments } from './page.js'
+import { $, dire, bouton, glissiere, ecrit, sauver, date, accueillirInstruments } from './page.js'
 import { brancherSon } from './son.js'
 import * as moteurs from './moteurs.js'
 import { editeurPoeme, editeurCode, editeurMotif, texteDe, remplacer } from './ecriture.js'
@@ -221,15 +221,8 @@ function montrerLiaisons(liste) {
   }
 }
 function creerLiaison(cle, nom) {
-  const dom = document.createElement('div'), texte = document.createElement('span'), jauge = document.createElement('i')
-  dom.className = 'liaison'
-  dom.tabIndex = 0
-  dom.setAttribute('role', 'slider')
-  dom.setAttribute('aria-label', nom)
   const { min, max } = limites(nom)
-  dom.setAttribute('aria-valuemin', min)
-  dom.setAttribute('aria-valuemax', max)
-  const l = { dom, valeur: 0, prise: false, touche: -Infinity }
+  const l = { valeur: 0, prise: false, touche: -Infinity }
   const prendre = v => {
     if (!l.prise) noter('prendre', { valeur: nom })
     l.valeur = Math.min(Math.max(v, Math.min(min, l.valeur)), Math.max(max, l.valeur))
@@ -237,27 +230,18 @@ function creerLiaison(cle, nom) {
     envoyer('prendre', { cle, valeur: l.valeur })
     l.montrer(l.valeur, true)
   }
+  const { dom, texte, montrer } = glissiere('liaison', nom, { min, max }, () => l.valeur, prendre)
   const rendre = bouton('rendre', () => { l.touche = performance.now(); envoyer('rendre', { cle }); noter('rendre', { valeur: nom }); l.montrer(l.valeur, false) })
   rendre.addEventListener('pointerdown', e => e.stopPropagation())
-  dom.append(texte, rendre, jauge)
+  texte.after(rendre)
+  l.dom = dom
   l.montrer = (v, prise) => {
     l.prise = prise
     dom.classList.toggle('prise', prise)
     rendre.hidden = !prise
-    texte.textContent = nom + ' ' + v.toFixed(2)
-    dom.setAttribute('aria-valuenow', v.toFixed(2))
-    jauge.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (v - min) / (max - min))) + ')'
+    montrer(v)
   }
-  let origine
-  dom.onpointerdown = e => { origine = { x: e.clientX, v: l.valeur }; dom.setPointerCapture(e.pointerId); prendre(l.valeur) }
-  dom.onpointermove = e => { if (origine) prendre(origine.v + (e.clientX - origine.x) / 300 * (max - min)) }
-  dom.onpointerup = dom.onpointercancel = () => { origine = null }
-  dom.onkeydown = e => {
-    if (e.target !== dom) return
-    const pas = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]
-    if (pas) { e.preventDefault(); prendre(l.valeur + pas * (max - min) / 50) }
-    else if (e.key === 'Enter' && l.prise) rendre.click()
-  }
+  dom.addEventListener('keydown', e => { if (e.target === dom && e.key === 'Enter' && l.prise) rendre.click() })
   $('liaisons').append(dom)
   return l
 }

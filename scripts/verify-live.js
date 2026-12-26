@@ -171,7 +171,27 @@ export async function verifierLive(html, root, executablePath) {
       await entend()
     }
     await source('Fake Audio Input 2', 'à l’écoute : Fake Audio Input 2')
+    // Le réglage de la source : sans sensibilité, plus rien ne bouge ; « ok » le cache, « son » le rouvre
+    const reglages = page.locator('#reglages'), sensibilite = page.getByRole('slider', { name: 'sensibilité' })
+    await sensibilite.focus()
+    for (let i = 0; i < 13; i++) await page.keyboard.press('ArrowLeft')
+    assert.equal(await sensibilite.getAttribute('aria-valuenow'), '0.00')
+    await page.waitForTimeout(200)
+    assert.equal(await page.evaluate(async () => {
+      let max = 0
+      for (let i = 0; i < 60; i++) {
+        await new Promise(requestAnimationFrame)
+        max = Math.max(max, parseFloat(document.querySelector('.liaison').getAttribute('aria-valuenow')))
+      }
+      return max
+    }), 0)
+    for (let i = 0; i < 13; i++) await page.keyboard.press('ArrowRight')
+    await entend()
+    await reglages.getByText('ok').click()
+    assert(!await reglages.isVisible())
     await page.click('#son')
+    await reglages.getByText('couper').click()
+    assert(!await reglages.isVisible())
     assert.equal(await page.getAttribute('#son', 'aria-pressed'), 'false')
     // Le son partagé (simulé) : l’image du partage est coupée ; quand la source s’arrête, Live le dit
     await page.evaluate(() => {
@@ -198,7 +218,7 @@ export async function verifierLive(html, root, executablePath) {
       const l = document.querySelector('.liaison')
       return !l.classList.contains('prise') && l.getAttribute('aria-valuenow') !== p
     }, prise)
-    await page.click('#son')
+    await reglages.getByText('couper').click()
 
     // Projection : la même image, sans le texte
     const [fenetre] = await Promise.all([page.waitForEvent('popup'), page.click('#projection')])

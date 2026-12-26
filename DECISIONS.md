@@ -22,6 +22,7 @@ Elles priment sur tous les documents antérieurs.
 | L’artiste peut faire entrer son vers dans l’image en le jouant. Le texte est pris dans l’image et transformé par le motif, dans la police du code. | Le vers devient matière, et rien n’est montré au public sans être demandé. | Des vers trop peu lisibles en jeu. |
 | Le langage et la grammaire de l’artiste se créent dans Studio, jamais dans Live. Pour enrichir un instrument à partir d’un set, l’artiste rejouera la trace dans Archives et y retrouvera ce qu’il veut ajouter. | Live ne sert qu’à jouer. | Un besoin de scène que Studio et Archives ne couvrent pas. |
 | L’artiste choisit la source sous « son » : une entrée audio, ou le son d’un onglet ou de l’ordinateur si le navigateur le permet. | Un son pris directement est plus net qu’un micro dans la salle. | Un choix trop long en jeu. |
+| À l’ouverture d’une source, un réglage sans code vaut pour toute la scène. Le lien entre le son et une image précise s’écrit toujours dans le motif. | La force du son dépend de la source, pas du poème. | Un réglage qui gêne le jeu. |
 | Archives n’est pas développé pour l’instant. | Décision du créateur du logiciel. | Sa décision contraire. |
 | Glurdy n’ajoute aucune fonction à Hydra. `vers()` et `son()`, d’abord ajoutées, sont retirées. L’artiste peut composer ses propres fonctions dans Studio. Tout script Hydra fonctionne tel quel. | Un seul langage à connaître, et un code qui se partage avec Hydra. | Une décision contraire du créateur du logiciel. |
 | Le modèle peut écrire un motif lié au son, sous la même vérification que les autres. | Le son traverse l’image. | Des motifs sonores incontrôlables en jeu. |
@@ -48,6 +49,7 @@ Pris pendant la construction, sans avis du créateur du logiciel. Ils se changen
 |---|---|
 | Durée et son écrits par le modèle | `[a, b].fast(vitesse).smooth()` et `a0(force, départ)` à `a3`, écritures natives d’Hydra. Répond provisoirement à la question 4. |
 | Prendre et rendre | Glisser sur la valeur affichée, ou les flèches du clavier. Retour au son en 1,5 seconde. Répond provisoirement à la question 5. |
+| Réglage du son | Sensibilité, silence, douceur, sur les valeurs à glisser déjà connues, avec quatre barres pour `a0` à `a3`. Retenu par source tant que la page est ouverte, absent de l’instrument et de la trace. |
 | Propositions | Jusqu’à quatre, affichées une par une. Sans souffleur, Live propose d’en choisir un. |
 | Envoi au modèle | Entrée soumet le vers. Partent : ce vers, le nom, la phrase et les réglages de tous les motifs, le lexique et la liste des fonctions. Ne partent pas : le code des motifs, le reste du poème. En distant, le destinataire reste affiché dans « souffleur ». |
 | Studio | Trois textes sur l’image : scène de départ, motifs, lexique. Chacun s’essaie avec Ctrl + Entrée. Sur une ligne du lexique, Studio montre ce que fait la fonction. |
