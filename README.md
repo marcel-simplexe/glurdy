@@ -4,6 +4,20 @@
 
 Glurdy est un instrument de livecoding visuel et poétique dans la continuité d’[Hydra](https://hydra.ojack.xyz). L’artiste écrit un vers, Glurdy propose des gestes visuels, l’artiste choisit, corrige et joue. Le code direct reste toujours possible. [Lire l’intention](VISION.md).
 
+## Le nom
+
+Glurdy emprunte son nom à la *hurdy-gurdy*, la vielle à roue. Sur cet instrument, une main tourne une roue qui frotte les cordes et entretient un son continu, le bourdon. L’autre main, au clavier, y fait naître la mélodie. Jouer, c’est transformer une matière qui ne s’arrête pas.
+
+C’est le geste de Glurdy :
+
+| Vielle à roue | Glurdy |
+|---|---|
+| La roue, qui tourne sans cesse | la boucle de rendu, qui redessine l’image en continu |
+| Le bourdon, toujours présent | l’image en mouvement, qui vit sous les gestes |
+| Le clavier, sous les doigts | le lieu d’écriture, où un vers peut devenir un geste |
+
+Comme la vielle, Glurdy ne joue pas seul : la matière continue, mais c’est l’interprète qui lui donne une phrase.
+
 ## État réel
 
 **Un premier `studio.html` prépare un instrument, un premier `live.html` le joue**, en version 0.1.0. Ils ont passé des contrôles automatiques dans un seul navigateur, avec un micro simulé et un rendu sans carte graphique. Ils n’ont encore été ni essayés sur scène, ni jugés par une ou un artiste. Archives n’existe pas.
