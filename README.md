@@ -18,6 +18,8 @@ C’est le geste de Glurdy :
 
 Comme la vielle, Glurdy ne joue pas seul : la matière continue, mais c’est l’interprète qui lui donne une phrase.
 
+Le mot garde d’autres échos. *Gurdy* désigne en anglais une [manivelle](https://kaikki.org/dictionary/English/meaning/g/gu/gurdy.html), et *hirdy-girdy*, en ancien écossais, le [tumulte](https://www.dsl.ac.uk/entry/dost17730). En français, on y entend *bourdon*, la note qui ne s’arrête pas, et [*ourdir*](https://dictionnaire-academie.fr/article/A9O0964), tendre les fils d’une trame, et d’abord commencer. Ce sont des voisinages de sons, pas une étymologie.
+
 ## État réel
 
 **Un premier `studio.html` prépare un instrument, un premier `live.html` le joue**, en version 0.1.0. Ils ont passé des contrôles automatiques dans un seul navigateur, avec un micro simulé et un rendu sans carte graphique. Ils n’ont encore été ni essayés sur scène, ni jugés par une ou un artiste. Archives n’existe pas.
