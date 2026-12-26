@@ -1,4 +1,4 @@
-// Proposition. Rend une fonction du temps, qu’Hydra accepte à la place d’un nombre.
+Rend une fonction du temps, qu’Hydra accepte à la place d’un nombre.
 // Le mouvement commence à la première image jouée et s’arrête sur la valeur d’arrivée.
 export function vers(depart, arrivee, secondes, regulier = false) {
   if (![depart, arrivee, secondes].every(Number.isFinite) || secondes <= 0) {

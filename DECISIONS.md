@@ -18,8 +18,9 @@ Elles priment sur tous les documents antérieurs.
 | La clé API reste en mémoire, jamais dans un fichier. | Un instrument ou une session se transmet, une clé non. | Aucun cas identifié. |
 | En distant, Glurdy annonce ce qui est envoyé et à qui. | Le poème et les notes sont privés. | Aucun cas identifié. |
 | Le modèle n’écrit que des appels à une liste fermée : fonctions Hydra autorisées et fonctions déclarées par l’artiste, avec nom, paramètres bornés et description. Toute sortie est vérifiée avant exécution. | Une sortie de modèle n’est pas digne de confiance. | Une liste trop pauvre pour des gestes intéressants. On l’élargirait, sans lever la vérification. |
-| Toutes les fonctions visuelles d’Hydra sont autorisées au modèle : les 52 sources, transformations et mélanges de `hydra-synth` 1.4.0, et `out()`. | Ne pas appauvrir les gestes par avance. | Des fonctions qui donnent presque toujours de mauvais résultats. |
-| Un geste peut durer. Glurdy ajoute une fonction de durée, utilisable par le modèle comme par l’artiste. Tout script Hydra continue de fonctionner tel quel. | Un vers parle souvent de lenteur ou de soudaineté. | Un script Hydra que cet ajout ferait échouer. |
+| Les fonctions visuelles d’Hydra sont autorisées au modèle, avec `out()` et dans des [bornes fixées](essais/instrument/bornes.js). `sum()` est écartée. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie. | Ne pas appauvrir les gestes par avance. `sum()` ne fonctionne pas dans `hydra-synth` 1.4.0. Les autres exclusions évitent d’introduire du code, du réseau ou une capture. | Des images illisibles ou trop sages : on ajuste les bornes. |
+| Un geste peut durer, avec `vers(départ, arrivée, secondes)`, utilisable par le modèle comme par l’artiste. Le mouvement est adouci, puis tient sa valeur d’arrivée. Tout script Hydra continue de fonctionner tel quel. | Un vers parle souvent de lenteur ou de soudaineté. Le départ est écrit, car sa valeur neutre change selon la fonction. | Un script Hydra que cet ajout ferait échouer. |
+| L’instrument standard contient une scène et huit fiches : marée, nuit, brume, orage, braise, verre, souffle, mémoire ([code](essais/instrument/standard.js)). La scène vit dans `o1`, le geste la transforme vers `o0`. Un geste remplace le précédent. | Jouer dès l’ouverture. La scène continue sous le geste. | Un besoin fréquent de cumuler les gestes. |
 | Le code de l’artiste reste libre. Une proposition qu’il modifie devient son code et n’est plus limitée à la liste fermée. | Glurdy prolonge la pratique d’Hydra. | Aucun cas identifié. |
 | Un vers propose, l’artiste choisit, corrige et joue. Rien ne part tout seul. | L’artiste reste l’interprète. | Aucun cas identifié. |
 
@@ -53,7 +54,7 @@ Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les
 4. La page témoin et sa politique de sécurité interdisent toute connexion, et la fabrication refuse toute adresse web dans les sources. C’est juste pour le témoin. Live devra autoriser des destinations précises, sans supprimer le contrôle.
 5. La fabrication n’assemble que trois fichiers par page. Elle ne sait pas encore embarquer Hydra ni ses notices de licence.
 6. Le [banc de lecture](essais/lecture/README.md) met les poids dans un HTML de 847 Mo et ne laisse au modèle que l’ordre de deux gestes. Il ne préfigure ni le chargement ni la génération décidés.
-7. Les gestes de ce banc durent dans le temps, et les anciens documents écrivaient `vj.to({ angle: 0.4 }, 8)`. La fonction de durée décidée reste à écrire. Voir la question 5.
+7. Les gestes de ce banc durent dans le temps, et les anciens documents écrivaient `vj.to({ angle: 0.4 }, 8)`. La [fonction de durée](essais/instrument/duree.js) existe à l’essai, pas encore dans Live.
 8. Le meilleur essai de génération repose sur une grammaire GBNF. Ollama, LM Studio et les services distants n’offrent pas forcément cette contrainte. Son résultat ne vaut pas pour eux.
 
 ### Avec les licences
@@ -68,13 +69,13 @@ Lecture technique, pas un avis juridique.
 
 ## Questions ouvertes
 
-Les numéros sont stables : une question tranchée disparaît sans décaler les autres. Les questions 4, 5 et 18 pèsent sur la construction du premier `live.html`.
+Les numéros sont stables : une question tranchée disparaît sans décaler les autres. Aucune n’empêche de commencer le premier `live.html`. La question 15 se règle en le construisant.
 
 | N° | Question | Ce que l’on sait | Ce qui permettrait de trancher |
 |---|---|---|---|
 | 3 | Archives peut-il nourrir un prochain instrument ? | Live peut enregistrer un instrument pour Studio. Rien n’est décidé depuis Archives. | Le choix du créateur du logiciel, après le premier Live. |
-| 4 | Quelles bornes pour les arguments des fonctions Hydra ? Le modèle peut-il écrire une valeur liée au son, comme `() => a.fft[0]` ? | Toutes les fonctions visuelles sont autorisées. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie : ils introduisent du code, du réseau ou une capture. | La validation des [bornes proposées](essais/instrument/README.md). Elles écartent aussi `sum()`, qui ne fonctionne pas dans `hydra-synth` 1.4.0. |
-| 5 | Quelle forme donner à la fonction de durée : nom, valeur de départ, courbe ? Prendre et rendre une valeur pilotée par le son reste-t-il voulu ? | Hydra accepte une fonction à la place d’un nombre, ce qui permet la durée sans modifier ses sources. | La validation de la [forme proposée](essais/instrument/README.md). |
+| 4 | Le modèle peut-il écrire une valeur liée au son, comme `() => a.fft[0]` ? | L’artiste le peut dans son code. Rien n’a été essayé côté modèle. | Un essai avec du son, puis le choix du créateur du logiciel. |
+| 5 | Prendre et rendre à la main une valeur pilotée par le son reste-t-il voulu ? | L’ancien cadrage le prévoyait. Le premier Live ne le mentionne pas. | Le choix du créateur du logiciel. |
 | 7 | Quel est le meilleur modèle ? | Qwen2.5-Coder 1.5B est le meilleur des [réglages essayés](essais/RESULTATS.md). | Un essai commun à plusieurs modèles, jugé par le créateur du logiciel. |
 | 8 | Le modèle peut-il répondre au sens du vers ? | Non démontré. | Une comparaison à l’aveugle entre propositions du bon vers et d’un autre. |
 | 9 | Combien de propositions ? | Quatre dans l’essai. Leur durée s’additionne si elles sont produites à la suite. | L’attente acceptable en jeu, mesurée. |
@@ -86,4 +87,3 @@ Les numéros sont stables : une question tranchée disparaît sans décaler les 
 | 15 | Quelle technique d’isolation et quelle fenêtre de projection ? | Un premier essai d’isolation est encourageant, incomplet. | Un prototype avec Three.js, micro et deux écrans. |
 | 16 | Quels navigateurs prendre en charge ? | Seul Chromium 143 a été essayé, sans interface. | Des essais sur les postes visés. |
 | 17 | Que doit produire Archives : poème, PDF, relecture autonome ? | L’ancien cadrage prévoyait les trois. Rien n’est repris d’office. | Le choix du créateur du logiciel, après le premier Live. |
-| 18 | Que contient l’instrument standard ? | Il doit permettre de jouer dès l’ouverture. | La validation de [l’instrument proposé](essais/instrument/README.md). |

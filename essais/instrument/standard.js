@@ -1,4 +1,4 @@
-// Proposition d’instrument standard. La scène vit dans o1, le geste la transforme vers o0.
+// Instrument standard. La scène vit dans o1, le geste la transforme vers o0.
 export const scene = `osc(14, 0.04, 0.9)
   .rotate(1.57)
   .modulate(noise(2, 0.12), 0.15)

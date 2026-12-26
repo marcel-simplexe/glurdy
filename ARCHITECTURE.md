@@ -92,7 +92,7 @@ osc(12, 0.1).rotate(0.4).out(o0)
 
 Elle s’affiche près du vers et garde son lien avec lui. Quand l’artiste modifie le vers, la proposition reste rattachée au texte d’origine *(proposé)*.
 
-**La durée** s’appuie sur un mécanisme d’Hydra : une fonction peut remplacer un nombre. L’écriture serait par exemple `rotate(vers(0, 0.4, 8))`, pour aller de 0 à 0,4 en 8 secondes *(nom et forme [proposés](essais/instrument/README.md))*. Les sources d’Hydra ne changent pas.
+**La durée** s’appuie sur un mécanisme d’Hydra : une fonction peut remplacer un nombre. Par exemple, `rotate(vers(0, 0.4, 8))` va de 0 à 0,4 en 8 secondes. Les sources d’Hydra ne changent pas.
 
 **La correction** se fait dans le texte de la proposition. Dès que l’artiste le modifie, c’est son code : la liste fermée ne s’y applique plus. **Jouer** envoie ce texte à la scène.
 

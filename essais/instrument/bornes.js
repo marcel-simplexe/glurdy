@@ -1,4 +1,4 @@
-// Proposition. Pour chaque fonction visuelle de hydra-synth 1.4.0, sauf sum() qui ne compile pas :
+Pour chaque fonction visuelle de hydra-synth 1.4.0, sauf sum() qui ne compile pas :
 // ses arguments numériques dans l’ordre, avec [minimum, maximum].
 // « entree » : la fonction reçoit d’abord une autre image.
 const n = (nom, min, max) => ({ nom, min, max })

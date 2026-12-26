@@ -14,7 +14,7 @@ Glurdy est un instrument de livecoding visuel et poétique dans la continuité d
 
 ## Prochaine étape
 
-Construire un premier `live.html`, dont le contenu est fixé dans [DECISIONS.md](DECISIONS.md#premier-livehtml). Les [questions ouvertes](DECISIONS.md#questions-ouvertes) indiquent celles à trancher avant de commencer.
+Construire un premier `live.html`, dont le contenu est fixé dans [DECISIONS.md](DECISIONS.md#premier-livehtml). Les [questions ouvertes](DECISIONS.md#questions-ouvertes) n’empêchent pas de commencer.
 
 ## Usage
 

@@ -1,6 +1,6 @@
 # Propositions pour le premier Live
 
-26 décembre 2026. **Rien ici n’est décidé** : ces propositions attendent le choix du créateur du logiciel. La page d’essai permet de les juger à l’œil.
+**Validées par le créateur du logiciel le 26 décembre 2026**, et inscrites dans [DECISIONS.md](../../DECISIONS.md). La page d’essai permet de les juger à l’œil. Ce dossier reste la référence du code jusqu’à sa reprise dans Live.
 
 ```sh
 ./scripts/prepare
@@ -13,7 +13,7 @@ node essais/instrument/mesure.js   # contrôle la page et les bornes
 
 Une scène, un horizon ondulant, et huit fiches : marée, nuit, brume, orage, braise, verre, souffle, mémoire. [Leur code](standard.js). Les mots et les gestes sont inventés pour l’essai.
 
-**La règle proposée** : la scène vit dans la sortie `o1` d’Hydra, et chaque geste la transforme vers `o0`, celle que l’on voit. La scène continue donc sous le geste.
+**La règle** : la scène vit dans la sortie `o1` d’Hydra, et chaque geste la transforme vers `o0`, celle que l’on voit. La scène continue donc sous le geste.
 
 **Sa limite** : un geste remplace le précédent. Jouer « nuit » après « marée » redresse l’horizon d’un coup. Pour cumuler les deux, il faut écrire un geste qui les réunit.
 
@@ -35,7 +35,7 @@ rotate(vers(0, 0.5, 10))   // de 0 à 0,5 en 10 secondes
 - **Trois valeurs : départ, arrivée, secondes.** Le départ est écrit, car sa valeur neutre change selon la fonction : 0 pour une rotation, 1 pour une taille.
 - **Le mouvement est adouci** au départ et à l’arrivée, puis l’image tient la valeur d’arrivée. La page permet de comparer avec une vitesse constante.
 - Le compte commence à la première image après Jouer, sur l’horloge d’Hydra. Si l’artiste change `speed`, la durée change aussi.
-- Le modèle resterait entre 0,25 et 60 secondes.
+- Le modèle reste entre 0,25 et 60 secondes.
 
 ## Ce qui a été mesuré
 
