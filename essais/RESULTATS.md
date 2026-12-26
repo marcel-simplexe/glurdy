@@ -138,7 +138,7 @@ Le petit modèle copie un peu moins, mais suit rarement le lexique. « Un cœur 
 
 **Atelier**, même poste, micro non essayé dans Atelier : les trois textes s’essaient, chaque ligne du lexique de départ se joue sans erreur, et un instrument enregistré dans Atelier s’ouvre et se joue dans Récital, puis se rouvre dans Atelier. Que chaque démonstration fasse bien voir la fonction reste à juger à l’œil.
 
-**Images**, même poste, images de synthèse : déposées dans Atelier, enregistrées, rouvertes dans Récital et choisies à la main, elles passent sous le motif en cours sans l’arrêter. Une image ajoutée en récital ne change rien à l’écran avant le clic et se retrouve dans la trace. Une image en hauteur est recadrée sans déformation. Non essayés : de vraies photos lourdes, le format HEIC des téléphones, l’effet du changement d’image sur la fluidité.
+**Images**, même poste, images de synthèse : déposées dans Atelier, enregistrées, rouvertes dans Récital et jouées par leur code, elles passent sous le motif en cours sans l’arrêter. Une image ajoutée en récital, puis cliquée, ne change rien à l’écran tant que son code n’est pas joué, et se retrouve dans la trace. Une image en hauteur est recadrée sans déformation. Non essayés : de vraies photos lourdes, le format HEIC des téléphones, l’effet du changement d’image sur la fluidité.
 
 Non essayés : le téléchargement complet par Récital, la carte graphique, Ollama, LM Studio et un service distant réels, Firefox, Edge et Safari, un vrai micro, une carte son, le partage réel du son d’un onglet ou de l’ordinateur, deux écrans, la fluidité.
 

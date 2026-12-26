@@ -5,6 +5,7 @@ import { lireMotifs, ecrireMotifs, motifA, donneImage } from '../recital/motifs.
 import { ecrireInstrument } from '../recital/fichiers.js'
 import { ouvrirScene } from '../recital/cadre.js'
 import { brancherImages } from '../recital/images.js'
+import { ecrireImage } from '../recital/texte.js'
 import { brancherSon } from '../recital/son.js'
 import { $, dire, ecrit, sauver, date, accueillirFichiers } from '../recital/page.js'
 import { editeurCode, editeurTexte, ligneCourante, texteDe, remplacer } from '../recital/ecriture.js'
@@ -19,10 +20,8 @@ async function jouer(code, annonce = '') {
   if (!ok) dire(erreur, { erreur: true })
   else dire(annonce)
 }
-// Essayer la scène la montre, à la place de l’image choisie.
-function jouerScene(code) { images.scene(); return jouer(code) }
 const essayer = {
-  'scene-depart': () => jouerScene(texteDe(textes['scene-depart'])),
+  'scene-depart': () => jouer(texteDe(textes['scene-depart'])),
   motifs: () => {
     const motif = motifA(texteDe(textes.motifs), ligneCourante(textes.motifs))
     const valeur = lireMotifs(texteDe(textes.motifs)).motifs.find(m => motif.startsWith(m.nom + '(') && !donneImage(m))
@@ -39,7 +38,7 @@ const essayer = {
 }
 const textes = {
   'scene-depart': editeurCode($('scene-depart'), scene + '\n\n' + repos + '\n', {
-    ligne: c => { jouerScene(c) }, bloc: c => { jouerScene(c) }, tout: () => { essayer['scene-depart']() }, change: ecrit }),
+    ligne: c => { jouer(c) }, bloc: c => { jouer(c) }, tout: () => { essayer['scene-depart']() }, change: ecrit }),
   motifs: editeurTexte($('motifs'), ecrireMotifs(standard), { nom: 'Motifs', change: ecrit, jouer: () => essayer.motifs() }),
   lexique: editeurTexte($('lexique'), lexiqueDepart, { nom: 'Lexique', change: ecrit, jouer: () => essayer.lexique() })
 }
@@ -69,7 +68,11 @@ addEventListener('keydown', e => {
   }
 }, true)
 
-const images = brancherImages(cadre.envoyer, { toujours: true })
+const images = brancherImages({ envoyer: cadre.envoyer, toujours: true, ecrire: nom => {
+  const { texte, place } = ecrireImage(texteDe(textes['scene-depart']), nom)
+  passer('scene-depart')
+  remplacer(textes['scene-depart'], texte, { anchor: place })
+} })
 brancherSon(mesure => cadre.envoyer('son', { mesure }))
 
 // Le choix de moteur appartient à Récital : Atelier le conserve sans le changer.

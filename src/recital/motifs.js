@@ -49,6 +49,8 @@ export function lireMotifs(texte) {
 }
 
 // Un motif peut aussi rendre une valeur, à placer dans un autre : return () => Math.sin(time). Il ne se joue pas seul.
+// Le souffleur ne choisit jamais une image : un motif qui en charge une ne lui est pas confié.
+export const pourSouffleur = m => donneImage(m) && !/\binitImage\b/.test(m.corps)
 export const donneImage = ({ corps }) => !/\breturn\b/.test(corps) || /\.out\(/.test(corps)
 
 // L’appel du motif où se trouve le curseur, au milieu de ses réglages.

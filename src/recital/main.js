@@ -3,9 +3,9 @@ import { scene, repos, motifs as standard } from './standard.js'
 import { lexique as lexiqueDepart, lireLexique } from './lexique.js'
 import { bornes } from './bornes.js'
 import { verifier } from './langage.js'
-import { lireMotifs, ecrireMotifs, donneImage } from './motifs.js'
+import { lireMotifs, ecrireMotifs, pourSouffleur } from './motifs.js'
 import { ecrireInstrument, ecrireSession } from './fichiers.js'
-import { avecVers, deplier as deplierMotif } from './texte.js'
+import { avecVers, ecrireImage, deplier as deplierMotif } from './texte.js'
 import { ouvrirScene } from './cadre.js'
 import { $, dire, bouton, glissiere, ecrit, sauver, date, accueillirFichiers } from './page.js'
 import { brancherImages } from './images.js'
@@ -63,7 +63,7 @@ async function jouer(code, { origine, vers, ajuste, montrer }) {
   const { ok, erreur } = await jouerScene(code, motifsLus(), montrer ? vers : '')
   noter('jouer', { origine, vers, modifiee: ajuste, texteMontre: !!montrer, code, reussi: ok, erreur })
   if (!ok) dire(erreur, { erreur: true })
-  else if ($('voix').className === 'erreur') dire('')
+  else if ($('voix').className === 'erreur' || /rien n’est joué/.test($('voix').textContent)) dire('')
   return ok
 }
 
@@ -122,7 +122,7 @@ async function soumettre(vers) {
   const ici = serie = { vers, liste: [], choisie: 0, arret: new AbortController() }
   noter('vers', { vers })
   if (!moteur) return dire('un souffleur est nécessaire pour traduire ce vers ·', { choix: [['choisir', choisirSouffleur]] })
-  const fonctions = motifsLus().filter(donneImage)
+  const fonctions = motifsLus().filter(pourSouffleur)
   const messages = moteurs.preparer({ vers, fonctions, lexique: sens(), courte: moteur.courte })
   const utilise = moteur
   noter('demande', { moteur: utilise.nom, envoye: messages })
@@ -205,7 +205,11 @@ function modifier() {
 brancherSon(mesure => envoyer('son', { mesure }), actif => noter('son', { actif }))
 
 // ——— Images : choisies à la main, jamais par un vers
-const images = brancherImages(envoyer, { noter })
+const images = brancherImages({ envoyer, noter, ecrire: nom => {
+  const { texte, place } = ecrireImage(texteDe(code), nom)
+  passer('code')
+  remplacer(code, texte, { anchor: place })
+} })
 
 const affichees = new Map()
 const limites = nom => {
@@ -317,7 +321,7 @@ async function choisirNavigateur() {
   }
   ouverture = true
   try {
-    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), { fonctions: motifsLus().filter(donneImage), lexique: sens() }), 'navigateur')
+    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), { fonctions: motifsLus().filter(pourSouffleur), lexique: sens() }), 'navigateur')
     dire('le souffleur est prêt')
   } catch (e) {
     dire('souffleur du navigateur : ' + e.message, { erreur: true })

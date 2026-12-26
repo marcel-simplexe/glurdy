@@ -84,10 +84,13 @@ son
 
 images
   Déposer ses images sur la fenêtre, ou les préparer dans Atelier.
-  « images » montre les vignettes. Un clic, ou Alt + 1 à 9, met
-  l’image à la place de la scène : le motif en cours la transforme.
-  Alt + 0 revient à la scène. Un motif qui n’emploie pas src(o1)
-  ne montre pas l’image. Le souffleur ne les reçoit jamais.
+  « images » montre les vignettes. Un clic, ou Alt + 1 à 9, écrit
+  le code dans « motif », sans le jouer :
+  s0.initImage("port")
+  src(s0).out(o1)
+  Alt + Entrée le joue. L’image prend la place de la scène, et le
+  motif en cours la transforme. Rejouer la scène la ramène.
+  Le souffleur ne reçoit jamais les images.
 
 durée
   Un nombre peut aller et venir :

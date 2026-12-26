@@ -134,47 +134,37 @@ function demarrer(canal) {
     lignes.forEach((l, i) => c.fillText(l, toile.width / 2, toile.height / 2 + (i - (lignes.length - 1) / 2) * taille * 1.4))
     window.s3.init({ src: toile, dynamic: false })
   }
-  // L’image choisie à la main remplace ce qui se dessine dans o1, sans prendre s0 à s3.
-  // Le code joué ensuite dans o1 attend dessous : il revient avec « scène ».
-  const o1 = hydra.o[1], rendre = o1.render, source = new hydra.s[0].constructor({ regl: hydra.regl, width: 1, height: 1 })
-  const depuis = generateur.generators.src
-  let matiere = null, dessinImage, dessinScene
-  o1.render = function (passes) {
-    rendre.call(o1, passes)
-    if (matiere) { dessinScene = o1.draw; o1.draw = dessinImage }
-  }
+  // initImage() d’Hydra accepte aussi le nom d’une image de l’instrument : s0.initImage("port").
+  let matieres = new Map()
+  const cadrees = new Map() // la source d’Hydra, et l’image qui l’occupe
+  const lire = async i => i.bitmap ??= await createImageBitmap(i.blob)
   // Recadrée au centre, sans déformation.
-  function cadrer() {
+  function cadrer(source, bitmap, params) {
     const toile = document.createElement('canvas')
     toile.width = canvas.width
     toile.height = canvas.height
-    const e = Math.max(toile.width / matiere.width, toile.height / matiere.height), l = matiere.width * e, h = matiere.height * e
-    toile.getContext('2d').drawImage(matiere, (toile.width - l) / 2, (toile.height - h) / 2, l, h)
-    const ancienne = source.tex
-    source.init({ src: toile, dynamic: false })
-    ancienne.destroy()
+    const e = Math.max(toile.width / bitmap.width, toile.height / bitmap.height), l = bitmap.width * e, h = bitmap.height * e
+    toile.getContext('2d').drawImage(bitmap, (toile.width - l) / 2, (toile.height - h) / 2, l, h)
+    const ancienne = cadrees.get(source)?.toile === source.src && source.src ? source.tex : null
+    source.init({ src: toile, dynamic: false }, params)
+    ancienne?.destroy()
+    cadrees.set(source, { bitmap, params, toile })
   }
-  function montrer({ bitmap, quitter }) {
-    if (bitmap) {
-      if (!dessinImage) {
-        const avant = o1.draw
-        depuis(source).out(o1)
-        dessinImage = o1.draw
-        o1.draw = avant
-      }
-      if (o1.draw !== dessinImage) dessinScene = o1.draw
-      matiere?.close()
-      matiere = bitmap
-      cadrer()
-      o1.draw = dessinImage
-      return
+  for (const source of hydra.s) {
+    const initImage = source.initImage
+    source.initImage = (url = '', params) => {
+      const image = matieres.get(url)
+      if (image?.bitmap) cadrer(source, image.bitmap, params)
+      else if (image) lire(image).then(b => cadrer(source, b, params))
+      else if (/^(https?:|data:|blob:|\/\/)/.test(url)) initImage.call(source, url, params)
+      else throw Error('image inconnue : ' + url)
     }
-    matiere?.close()
-    matiere = null
-    if (!quitter && dessinScene && o1.draw === dessinImage) o1.draw = dessinScene
   }
   async function jouer({ id, code, fonctions, texte }) {
     try {
+      // Lues avant de jouer : l’image paraît d’un coup.
+      const textes = [code, ...fonctions.map(f => f.corps)].join('\n')
+      if (textes.includes('initImage')) await Promise.all([...matieres].filter(([nom]) => textes.includes(nom)).map(([, i]) => lire(i)))
       for (const f of fonctions) {
         try { window[f.nom] = new (/\bawait\b/.test(f.corps) ? Asynchrone : Function)(...f.parametres.map(p => p.nom), f.corps) }
         catch (e) { window[f.nom] = () => { throw Error('motif ' + f.nom + ' : ' + e.message) } } // les autres restent jouables
@@ -194,7 +184,7 @@ function demarrer(canal) {
   canal.onmessage = ({ data }) => {
     const lien = liaisons.get(data.cle)
     if (data.t === 'jouer') jouer(data)
-    else if (data.t === 'matiere') montrer(data)
+    else if (data.t === 'images') matieres = new Map(data.liste.map(i => [i.nom, i]))
     else if (data.t === 'son') mesure = data.mesure
     else if (data.t === 'prendre' && lien) { lien.prise = data.valeur ?? lien.valeur; lien.rendue = null }
     else if (data.t === 'rendre' && lien?.prise != null) {
@@ -216,7 +206,10 @@ function demarrer(canal) {
       if (!innerWidth) return
       hydra.setResolution(innerWidth, innerHeight)
       if (pose) poser(pose)
-      if (matiere) cadrer()
+      for (const [source, { bitmap, params, toile }] of cadrees) {
+        if (source.src === toile) cadrer(source, bitmap, params)
+        else cadrees.delete(source)
+      }
     }, 150)
   })
 

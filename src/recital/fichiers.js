@@ -9,7 +9,7 @@ import { strFromU8, strToU8, zipSync } from 'fflate'
 // Version 7 : les images de l’artiste.
 export const VERSION = 7
 // Un geste gardé se note « fiche » en version 1, « geste » en version 2, « motif » en version 3.
-// Version 5 : « image » et « image ajoutée » entrent au journal.
+// Version 5 : « image ajoutée » entre au journal.
 const VERSION_SESSION = 5
 const LIMITE = 100 * 1024 * 1024
 

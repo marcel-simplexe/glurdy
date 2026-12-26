@@ -1,5 +1,5 @@
 // Les images de l’artiste : déposées sur la fenêtre, enregistrées dans l’instrument, choisies à la main.
-// Une image prend la place de la scène dans o1. Le motif en cours continue de la transformer.
+// Un clic écrit le code qui la montre, sans le jouer : tout changement de l’image passe par du code.
 import { $, dire, bouton } from './page.js'
 
 const COTE = 1920, TOTAL_MAX = 60 * 1024 * 1024
@@ -33,8 +33,8 @@ export function nomImage(fichier, pris) {
 }
 
 // toujours : le bouton « images » reste visible sans image, et une image peut se retirer (Atelier).
-export function brancherImages(envoyer, { toujours = false, noter = () => {} } = {}) {
-  let liste = [], choisie = -1, demande = 0 // -1 : la scène
+export function brancherImages({ envoyer, ecrire, toujours = false, noter = () => {} }) {
+  let liste = []
   const rangee = document.createElement('div')
   rangee.id = 'vignettes'
   rangee.hidden = true
@@ -46,45 +46,41 @@ export function brancherImages(envoyer, { toujours = false, noter = () => {} } =
     const dom = document.createElement('div'), b = bouton('', () => choisir(rang)), toile = document.createElement('canvas')
     toile.width = 208
     toile.height = 116
-    if (blob) b.append(toile)
-    b.append(nom)
+    b.append(toile, nom)
     if (rang < 9) b.title = 'Alt + ' + (rang + 1)
-    b.setAttribute('aria-pressed', rang === choisie)
-    if (blob) createImageBitmap(blob).then(i => {
+    createImageBitmap(blob).then(i => {
       const e = Math.max(toile.width / i.width, toile.height / i.height)
       toile.getContext('2d').drawImage(i, (toile.width - i.width * e) / 2, (toile.height - i.height * e) / 2, i.width * e, i.height * e)
       i.close()
     }, () => {})
     dom.append(b)
-    if (toujours && rang >= 0) {
+    if (toujours) {
       const x = bouton('×', () => retirer(rang))
       x.setAttribute('aria-label', 'retirer ' + nom)
       dom.append(x)
     }
     return dom
   }
+  // La scène reçoit les images, son code les appelle par leur nom.
+  function changer() {
+    envoyer('images', { liste: liste.map(({ nom, blob }) => ({ nom, blob })) })
+    dessiner()
+  }
   const ouvrir = oui => { rangee.hidden = !oui; $('images').setAttribute('aria-pressed', oui) }
   function dessiner() {
     $('images').hidden = !toujours && !liste.length
-    rangee.replaceChildren(...(liste.length ? [vignette('scène', -1)] : ['déposer des images sur la fenêtre']), ...liste.map((i, rang) => vignette(i.nom, rang, i.blob)),
-      bouton('ajouter', demander), bouton('ok', () => ouvrir(false)))
+    if (!liste.length) rangee.replaceChildren('déposer des images sur la fenêtre')
+    else rangee.replaceChildren(...liste.map((i, rang) => vignette(i.nom, rang, i.blob)))
+    rangee.append(bouton('ajouter', demander), bouton('ok', () => ouvrir(false)))
   }
-  async function choisir(rang) {
-    if (rang >= liste.length) return
-    const ici = ++demande
-    const bitmap = rang < 0 ? null : await createImageBitmap(liste[rang].blob).catch(() => null)
-    if (ici !== demande) return bitmap?.close()
-    if (rang >= 0 && !bitmap) return dire('image illisible', { erreur: true })
-    choisie = rang
-    envoyer('matiere', { bitmap }, bitmap ? [bitmap] : [])
-    noter('image', { nom: rang < 0 ? null : liste[rang].nom })
-    rangee.querySelectorAll('button[aria-pressed]').forEach((b, i) => b.setAttribute('aria-pressed', i - 1 === rang))
+  function choisir(rang) {
+    if (!liste[rang]) return
+    ecrire(liste[rang].nom)
+    dire('rien n’est joué. Alt + Entrée joue l’image, « jouer » joue tout')
   }
   function retirer(rang) {
     liste.splice(rang, 1)
-    if (rang === choisie) choisir(-1)
-    else if (rang < choisie) choisie--
-    dessiner()
+    changer()
   }
   async function ajouter(fichiers) {
     const noms = []
@@ -97,11 +93,11 @@ export function brancherImages(envoyer, { toujours = false, noter = () => {} } =
         liste.push({ nom, donnees, blob: enBlob(donnees) })
         noter('image ajoutée', { nom })
         noms.push(nom)
-      } catch (e) { dessiner(); if (noms.length) ouvrir(true); return dire(e.message, { erreur: true }) }
+      } catch (e) { changer(); if (noms.length) ouvrir(true); return dire(e.message, { erreur: true }) }
     }
-    dessiner()
+    changer()
     ouvrir(true)
-    dire('ajout : ' + noms.join(', ') + '. Rien n’est montré avant un clic')
+    dire('ajout : ' + noms.join(', ') + '. Un clic écrit le code, sans le jouer')
   }
   function demander() {
     const choix = document.createElement('input')
@@ -112,9 +108,9 @@ export function brancherImages(envoyer, { toujours = false, noter = () => {} } =
     choix.click()
   }
   $('images').onclick = () => ouvrir(rangee.hidden)
-  // Alt + 1 à 9 montre une image, Alt + 0 la scène. La touche, pas le caractère : les chiffres d’un clavier français demandent Maj.
+  // Alt + 1 à 9 écrit le code d’une image. La touche, pas le caractère : les chiffres d’un clavier français demandent Maj.
   addEventListener('keydown', e => {
-    const chiffre = e.altKey && !e.ctrlKey && !e.metaKey && e.code.match(/^Digit(\d)$/)
+    const chiffre = e.altKey && !e.ctrlKey && !e.metaKey && e.code.match(/^Digit([1-9])$/)
     if (!chiffre || !liste.length) return
     e.preventDefault()
     choisir(chiffre[1] - 1)
@@ -123,20 +119,11 @@ export function brancherImages(envoyer, { toujours = false, noter = () => {} } =
 
   return {
     ajouter,
-    scene() { if (choisie >= 0) choisir(-1) },
     liste: () => liste.map(({ nom, donnees }) => ({ nom, donnees })),
-    // Un autre instrument : l’image montrée reste à l’écran jusqu’à ce qu’on joue.
     remplacer(images) {
       liste = images.map(i => ({ ...i, blob: enBlob(i.donnees) }))
-      this.quitter()
+      changer()
       ouvrir(false)
-    },
-    // La scène reprend sa place dès qu’elle est jouée.
-    quitter() {
-      demande++
-      choisie = -1
-      envoyer('matiere', { quitter: true })
-      dessiner()
     }
   }
 }

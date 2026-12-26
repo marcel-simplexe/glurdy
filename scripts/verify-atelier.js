@@ -61,19 +61,16 @@ export async function verifierAtelier(built, root, executablePath) {
     }
     assert(montrees >= 51, 'fonctions montrées : ' + montrees)
 
-    // Des images : ajoutées, essayées à la place de la scène, l’une retirée. Jouer la scène la ramène.
+    // Des images : ajoutées, l’une écrite dans la scène et jouée, puis retirée.
     await page.click('[data-mode=scene-depart]')
     await ajouterImages(page, { rouge: '#f00', verte: '#0f0' })
-    await page.locator('#vignettes').getByText('verte').click()
-    await page.click('[data-mode=scene-depart]')
-    await page.keyboard.press('Control+End')
     await coller(page, 'solid(0, 0, 1).out(o1)\nsrc(o1).out(o0)')
-    await page.keyboard.press('Control+Shift+Enter')
-    await attendre(page, c => c[2] > 200 && c[1] < 30)
     await page.locator('#vignettes').getByText('verte').click()
+    await page.keyboard.press('Control+Shift+Enter')
     await attendre(page, c => c[1] > 200 && c[2] < 30)
     await page.getByRole('button', { name: 'retirer verte' }).click()
-    await attendre(page, c => c[2] > 200 && c[1] < 30)
+    await page.keyboard.press('Control+Shift+Enter')
+    await page.waitForFunction(() => /image inconnue : verte/.test(document.querySelector('#voix').textContent))
     await page.locator('#vignettes').getByText('ok').click()
     await page.click('[data-mode=lexique]')
 

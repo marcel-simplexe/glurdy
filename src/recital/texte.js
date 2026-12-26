@@ -39,3 +39,14 @@ export function avecVers(code, motifs = []) {
   })
   return places.length ? places.sort((a, b) => b - a).reduce((c, p) => c.slice(0, p) + ENTREE + c.slice(p), code) : ''
 }
+
+// Écrit le code qui met une image à la place de la scène, sous « // image », avant le motif.
+export function ecrireImage(texte, nom) {
+  const bloc = '// image\ns0.initImage(' + JSON.stringify(nom) + ')\nsrc(s0).out(o1)'
+  const deja = texte.match(/^\/\/ image\n(?:.*\S.*(?:\n|$))*/m)
+  const motif = texte.lastIndexOf('\n// motif\n') + 1
+  const debut = deja ? deja.index : motif || texte.trimEnd().length
+  const avant = texte.slice(0, debut) + (deja || motif || !debut ? '' : '\n\n')
+  const apres = deja ? '\n' + texte.slice(debut + deja[0].length) : motif ? '\n\n' + texte.slice(debut) : '\n'
+  return { texte: avant + bloc + apres, place: avant.length + bloc.length }
+}
