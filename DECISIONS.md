@@ -24,6 +24,7 @@ Elles priment sur tous les documents antérieurs.
 | L’artiste peut prendre à la main une valeur pilotée par le son, puis la lui rendre. **Essentiel**, selon le créateur du logiciel. | L’artiste reste l’interprète, y compris face à la musique. | Aucun cas identifié. |
 | L’instrument standard contient une scène et huit fiches : marée, nuit, brume, orage, braise, verre, souffle, mémoire ([code](src/live/standard.js)). La scène vit dans `o1`, le geste la transforme vers `o0`. Un geste remplace le précédent. | Jouer dès l’ouverture. La scène continue sous le geste. | Un besoin fréquent de cumuler les gestes. |
 | Live a une interface à la Hydra : l’image et l’écriture d’abord, une interface simple vibe / code / exécution, sans formulaire ni élément administratif. | L’écran est un lieu de jeu. | Aucun cas identifié. |
+| Les règles de développement habituelles du créateur du logiciel pour ses outils HTML ne s’appliquent pas à Glurdy. | Glurdy répond à d’autres contraintes. | Une décision contraire du créateur du logiciel. |
 | Le code de l’artiste reste libre. Une proposition qu’il modifie devient son code et n’est plus limitée à la liste fermée. | Glurdy prolonge la pratique d’Hydra. | Aucun cas identifié. |
 | Un vers propose, l’artiste choisit, corrige et joue. Rien ne part tout seul. | L’artiste reste l’interprète. | Aucun cas identifié. |
 
@@ -44,7 +45,7 @@ Pris pendant la construction, sans avis du créateur du logiciel. Ils se changen
 | Changer de moteur | Possible à tout moment. En cas de panne, les fiches et le code continuent. |
 | Geste joué | Il remplace le précédent dans le code, sous la ligne `// geste`. |
 | Moteur du navigateur | Qwen2.5-Coder 1.5B par `@wllama/wllama` 4.1.0, sur la carte graphique si le navigateur le permet. |
-| Exports | En clair, sans mot de passe. Fond sombre, sans voile d’inactivité : l’image occupe l’écran pendant le jeu. |
+| Exports | L’instrument et la session sont en clair. |
 | Texte projeté | Aucun : la projection ne montre que l’image. Montrer le code (ARB-004) reste à faire si besoin. |
 
 ## Décisions antérieures conservées
