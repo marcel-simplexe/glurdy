@@ -1,10 +1,12 @@
+> **Archive · ne fait plus foi.** Document conservé pour mémoire depuis le 26 décembre 2026. Références actuelles : [README](../../README.md).
+
 # Matrice de couverture · 139 engagements
 
-[Feuille de route active](../ROADMAP.md) · [VAL-003](../DECISIONS.md) · [Contrat fonctionnel v1.9](Glurdy-Cahier-fonctionnel-v1.9.md) · [Référence technique v1.8](Glurdy-Cahier-developpement-v1.8.md)
+[Feuille de route active](../ROADMAP.md) · [VAL-003](../DECISIONS-anciennes.md) · [Contrat fonctionnel v1.9](Glurdy-Cahier-fonctionnel-v1.9.md) · [Référence technique v1.8](Glurdy-Cahier-developpement-v1.8.md)
 
 [Plan détaillé](SESSIONS.md) · [Correspondance](CORRESPONDANCE.md)
 
-**Suivi MAND-02.** [Transport, première lecture et gestes](../lecture/README.md) · [Résultats et limites](../DEVELOPPEMENT.md). Les essais partiels de 01.4–01.6 laissent ouverts les jalons ultérieurs, notamment V08, R06 et D05.
+**Suivi MAND-02.** [Transport, première lecture et gestes](../../essais/lecture/README.md) · [Résultats et limites](../DEVELOPPEMENT.md). Les essais partiels de 01.4–01.6 laissent ouverts les jalons ultérieurs, notamment V08, R06 et D05.
 
 Les cinq colonnes de progression sont des **affectations prévisionnelles**. Exploration désigne le premier essai, réalisation le travail principal ou la constitution du banc pour les scénarios. Intégration relie le résultat aux autres espaces. Non-régression indique où le retester explicitement, en complément des contrôles courants. Qualification indique la vérification finale. Une même session peut couvrir plusieurs étapes dans cet ordre. Chaque ligne complète les fiches du plan, même lorsque celles-ci ne répètent pas tous les codes. Les mentions préliminaires de 01.1 sont des repères de conception. Pour DEP, 00 désigne seulement le socle réalisé. Consigner à terme révision, profil, méthode, résultat, incertitude et lien vers la preuve. Aucune case ne vaut validation artistique.
 

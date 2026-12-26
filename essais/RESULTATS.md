@@ -1,0 +1,49 @@
+# Résultats d’essais
+
+Une mesure vaut pour ses conditions. Aucune de celles-ci ne vient d’un concert ni d’un poste de scène.
+
+## Interpréter un vers par du code Hydra
+
+Résultats communiqués par l’artiste et consignés le 26 décembre 2026. Le banc, les six vers et les sorties brutes ne sont pas dans le dépôt : cet essai n’est pas rejouable d’ici.
+
+**Conditions.** Calcul sur processeur, sortie contrainte par une grammaire GBNF. Modèle de processeur, moteur d’exécution, compression des poids et autres réglages comparés : non précisés.
+
+**Meilleur réglage.** Qwen2.5-Coder 1.5B, sans exemples dans la demande, température 0,9, quatre propositions par vers.
+
+| Mesure | Résultat |
+|---|---|
+| Sorties exécutables, non noires et non copiées | 19 sur 24 |
+| Vers ayant au moins une sortie de ce type | 6 sur 6 |
+| Durée par proposition | 6,6 s |
+
+**Ce que cela ne montre pas**
+
+- La capacité à répondre au **sens** du vers n’est pas démontrée. Les critères ci-dessus portent sur le code et l’image, pas sur leur rapport au texte.
+- La vitesse dans le navigateur n’est pas mesurée.
+- Six vers forment un très petit échantillon.
+- Le résultat dépend de la grammaire. Il ne se transpose pas à un moteur qui ne l’accepte pas.
+
+À 6,6 s l’une, quatre propositions produites à la suite demanderaient environ 26 s. C’est un calcul, pas une mesure.
+
+## Stockage et calcul depuis un fichier local
+
+26 décembre 2026, Chromium 143.0.7499.0 sans interface, Linux x86-64, profil conservé entre deux lancements. Une page ouverte par `file://` écrit un petit contenu, puis une autre page d’un autre dossier le relit.
+
+| Capacité | Constat |
+|---|---|
+| Cache du navigateur et IndexedDB | écriture acceptée, contenu retrouvé après relance |
+| Partage entre fichiers locaux | contenu lisible par l’autre page |
+| Système de fichiers privé (OPFS) | refusé |
+| `SharedArrayBuffer`, nécessaire au calcul sur plusieurs fils | absent |
+| Origine annoncée aux serveurs | `null` |
+
+Restent à vérifier : un fichier de plus d’un gigaoctet, l’éviction du cache, Firefox et Safari.
+
+**Services testés ou lus avec cette origine `null`.** Hugging Face l’accepte à la première réponse pour le fichier Qwen2.5-Coder 1.5B Q4_K_M, qui pèse 1 117 320 768 octets. La suite du téléchargement depuis le navigateur n’a pas été essayée. Le code source d’Ollama lu ce jour ne la mentionne pas dans ses origines autorisées par défaut : un réglage `OLLAMA_ORIGINS` sera sans doute nécessaire. LM Studio et les services distants n’ont pas été examinés.
+
+## Bancs conservés
+
+Leurs notices contiennent le protocole, les mesures et les incidents. Elles emploient des repères de l’ancien cadrage (01.x, DEP, ARB), définis dans [archive/](../archive/README.md).
+
+- [moteur/](moteur/README.md) · Hydra intact, Hydra instrumenté, Hydra modifié et moteur propre donnent les mêmes images sur une scène simple. Base du choix du moteur graphique.
+- [lecture/](lecture/README.md) · Deux fiches, une recherche par proximité (E5) et Qwen2.5 0.5B dans un HTML hors ligne. Le modèle y choisit seulement l’ordre de deux gestes. Ce banc met les poids dans le HTML, ce que Glurdy ne fera pas.

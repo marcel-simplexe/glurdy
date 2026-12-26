@@ -1,6 +1,8 @@
+> **Archive · ne fait plus foi.** Document conservé pour mémoire depuis le 26 décembre 2026. Références actuelles : [README](../../README.md).
+
 # Correspondance des trois plans
 
-[Feuille de route active](../ROADMAP.md) · [VAL-003](../DECISIONS.md) · [Contrat fonctionnel v1.9](Glurdy-Cahier-fonctionnel-v1.9.md) · [Référence technique v1.8](Glurdy-Cahier-developpement-v1.8.md)
+[Feuille de route active](../ROADMAP.md) · [VAL-003](../DECISIONS-anciennes.md) · [Contrat fonctionnel v1.9](Glurdy-Cahier-fonctionnel-v1.9.md) · [Référence technique v1.8](Glurdy-Cahier-developpement-v1.8.md)
 
 [Plan détaillé](SESSIONS.md) · [Matrice](MATRICE.md)
 

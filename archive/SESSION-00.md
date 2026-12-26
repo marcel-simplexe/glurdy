@@ -1,3 +1,5 @@
+> **Archive · ne fait plus foi.** Document conservé pour mémoire depuis le 26 décembre 2026. Références actuelles : [README](../README.md).
+
 # Session 00 — Préparer le développement
 
 ## Résultat attendu

@@ -1,3 +1,5 @@
+> **Archive · ne fait plus foi.** Document conservé pour mémoire depuis le 26 décembre 2026. Références actuelles : [README](../README.md).
+
 # Journal de développement
 
 **Point de départ · cadrage v1.8** — Avant la session 00. Le dépôt initial contient les textes et le suivi. Aucune construction de l’application ni aucun essai fonctionnel n’est revendiqué. La prochaine action est décrite dans [SESSION-00.md](SESSION-00.md).
@@ -13,8 +15,8 @@ Pour chaque session, ajouter la date, la branche ou la révision de départ, l�
 - DEP01–02 · src/, scripts/, tests/, package.json, package-lock.json, .node-version et .gitignore. Exécution de ./scripts/prepare, ./scripts/build, ./scripts/test puis ./scripts/verify. Trois tests réussis, aucun ignoré. Concordance des 131 rubriques et huit scénarios avec EXIGENCES.md, dont C08.1 à C08.7. Absence de style.css diagnostiquée par prepare et build. HTML altéré et fichier supplémentaire refusés.
 - Seule sortie dist/glurdy.html, 1 147 octets. Deux copies propres des mêmes sources préparées et compilées séparément, comparaison cmp identique. SHA-256 commun `8e6d28c642df74eddc381e837efccf694f9104ea5c41ccc193a678669aa85023`.
 - Inspection statique des références et comparaison aux sources réussies. Chromium 143.0.7499.0 sans interface a ouvert le fichier isolé en profil neuf, contexte Playwright hors ligne, titre et changement d’état au clic vérifiés. Aucune autre requête observée. Le réseau de la machine restait disponible.
-- DEP03–04 · AGENTS.md, README.md, ROADMAP.md, DECISIONS.md, EXIGENCES.md, ce journal et .github/workflows/check.yml. [Audit et risques](DECISIONS.md). Aucun changement des références.
-- Restent à prouver après ouverture de la demande de fusion : exécution GitHub et contrôle manuel de l’artefact selon le [README](README.md). Aucun essai de scène, validation artistique ou recette U01 complète. Après acceptation, 01.1 mesurera le démarrage hors ligne du premier HTML animé.
+- DEP03–04 · AGENTS.md, README.md, ROADMAP.md, DECISIONS.md, EXIGENCES.md, ce journal et .github/workflows/check.yml. [Audit et risques](DECISIONS-anciennes.md). Aucun changement des références.
+- Restent à prouver après ouverture de la demande de fusion : exécution GitHub et contrôle manuel de l’artefact selon le [README](README-ancien.md). Aucun essai de scène, validation artistique ou recette U01 complète. Après acceptation, 01.1 mesurera le démarrage hors ligne du premier HTML animé.
 
 ## Consolidation documentaire hors session de développement
 
@@ -70,7 +72,7 @@ DEP02 réussi, application inchangée. Les lectures synchrones ralentissent le r
 
 ### 01.3 · MAND-01 · arbitrage rendu
 
-Après 588dc69, comparaison ARB-005 B effectuée. [Rapport, sources, contrôles et limites](lab/README.md). Trois voies exécutées. Le refus de script diffère en C, le carnet fictif reste inaccessible et les repères sont reconstruits depuis zéro. Après examen de 0e28723, le créateur retient le 23 décembre 2026 la voie A, instrumentation d’Hydra ([ARB-006](DECISIONS.md)). Aucun nouveau mandat engagé. Suivre [REPRISE.md](REPRISE.md). Les essais sur poste et l’examen des licences restent ouverts. Aucune qualification de scène.
+Après 588dc69, comparaison ARB-005 B effectuée. [Rapport, sources, contrôles et limites](../essais/moteur/README.md). Trois voies exécutées. Le refus de script diffère en C, le carnet fictif reste inaccessible et les repères sont reconstruits depuis zéro. Après examen de 0e28723, le créateur retient le 23 décembre 2026 la voie A, instrumentation d’Hydra ([ARB-006](DECISIONS-anciennes.md)). Aucun nouveau mandat engagé. Suivre [REPRISE.md](REPRISE.md). Les essais sur poste et l’examen des licences restent ouverts. Aucune qualification de scène.
 
 ## MAND-02 · AUT-2 · 23 décembre 2026
 
@@ -78,15 +80,15 @@ MAND-01 validé dans ses limites, ARB-006 A confirmé. Nº 5 fusionnée sur main
 
 ### 01.4 · Transport
 
-Deux générateurs et un encodeur lus sur profils vierges. [Mesures, incidents et reproduction](lecture/README.md). Qwen retenu à titre expérimental pour 01.5. V08, REF03/04, DEP02/04 et F08 restent partiels.
+Deux générateurs et un encodeur lus sur profils vierges. [Mesures, incidents et reproduction](../essais/lecture/README.md). Qwen retenu à titre expérimental pour 01.5. V08, REF03/04, DEP02/04 et F08 restent partiels.
 
 ### 01.5 · Première lecture
 
-Après 0c09013, Qwen sur passage inédit, profil Chromium hors ligne, fichier isolé. Chargement 3,57 s dont décodage 0,70 s, inférence 30,36 s pour 64 jetons d’entrée et une décision binaire, sous charge concurrente. [Protocole](lecture/README.md). Plan valide mais chronologie erronée. Réponse et prompt conservés hors Git. Aucun témoin privé transmis. Panne par ressource retirée, refus sans réseau. Aucun profil A05 qualifié. Retester V05, V08/09, D02/03/05 en intégration et reprendre la formulation en 01.6.
+Après 0c09013, Qwen sur passage inédit, profil Chromium hors ligne, fichier isolé. Chargement 3,57 s dont décodage 0,70 s, inférence 30,36 s pour 64 jetons d’entrée et une décision binaire, sous charge concurrente. [Protocole](../essais/lecture/README.md). Plan valide mais chronologie erronée. Réponse et prompt conservés hors Git. Aucun témoin privé transmis. Panne par ressource retirée, refus sans réseau. Aucun profil A05 qualifié. Retester V05, V08/09, D02/03/05 en intégration et reprendre la formulation en 01.6.
 
 ### 01.6 · Deux correspondances et une relation
 
-Depuis 1b45f1a, [prototype, commandes, essais, mesures et incidents](lecture/README.md). Branche dev/mand-02, sources de référence Hydra inchangées. Le choix des associations appartient à l’artiste. Le dictionnaire seul permet de jouer sans modèle. La recherche lexicale retrouve « marées » mais ne rapproche pas « la mer monte » de « marée ». Le tokenizer initial donnait deux vecteurs identiques. Après remplacement du tokenizer de recherche par celui d’origine, E5 place « marée » au premier rang pour cette expression.
+Depuis 1b45f1a, [prototype, commandes, essais, mesures et incidents](../essais/lecture/README.md). Branche dev/mand-02, sources de référence Hydra inchangées. Le choix des associations appartient à l’artiste. Le dictionnaire seul permet de jouer sans modèle. La recherche lexicale retrouve « marées » mais ne rapproche pas « la mer monte » de « marée ». Le tokenizer initial donnait deux vecteurs identiques. Après remplacement du tokenizer de recherche par celui d’origine, E5 place « marée » au premier rang pour cette expression.
 
 BIB01, N03, R01, R03, R04, R06 et D04 explorés sur deux fiches, sans module ni archivage. Les essais ponctuels, la sortie à un jeton et le seuil ajusté sur ce corpus ne permettent aucune qualification globale. Le poids, le profil WebGL, le temps de première lecture et les ambiguïtés doivent être éprouvés sur poste. Aucune licence du projet décidée. Suite uniquement sur instruction du créateur.
 

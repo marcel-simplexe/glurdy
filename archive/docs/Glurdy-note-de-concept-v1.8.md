@@ -1,3 +1,5 @@
+> **Archive · ne fait plus foi.** Document conservé pour mémoire depuis le 26 décembre 2026. Références actuelles : [README](../../README.md).
+
 # Glurdy — Écrire un poème en jouant l’image
 
 *Note de concept pour une discussion critique · Décembre 2026 · D’après le cahier de développement v1.8*
@@ -20,7 +22,7 @@ Glurdy emprunte son nom à la hurdy-gurdy, la vielle à roue. Comme elle, il ent
 
 La roue est devenue une boucle de rendu. Le bourdon, une image en mouvement. Le clavier, un lieu d’écriture.
 
-*Texte de référence repris de [VISION.md](../VISION.md).*
+*Texte de référence repris de [VISION.md](../VISION-ancienne.md).*
 
 ## Le pari de Glurdy
 

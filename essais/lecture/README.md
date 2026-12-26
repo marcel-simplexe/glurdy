@@ -1,18 +1,22 @@
 # MAND-02 · Laboratoire du passage au geste
 
+> Banc daté du 23 décembre 2026, conservé avec ses mesures. Les décisions actuelles sont dans [DECISIONS.md](../../DECISIONS.md). « DEP02 » désigne les quatre commandes du [README](../../README.md#usage), les autres repères renvoient à l’[archive](../../archive/README.md).
+>
+> Le 26 décembre, après déplacement dans `essais/lecture/`, le HTML complet a été reconstruit et ses contrôles `inspect` et `trial` rejoués avec succès. La notice de provenance qu’il contient ayant changé, son empreinte est désormais `0875670fd6fc266917c58b815a52a5a1fb72669089f757ad8f1580c3e5240356`. L’empreinte citée plus bas correspond à la version d’origine.
+
 ## 01.4 · Transport
 
 Sur Linux x86-64, Node 24.22.3, après DEP02, depuis la racine. Utiliser un dossier privé hors dépôt, plusieurs Gio libres. Les installations et la préparation initiale nécessitent le réseau. Les essais suivants ouvrent chacun une copie renommée dans un dossier vide sur un profil neuf hors ligne.
 
 ```sh
-npm ci --prefix lab --ignore-scripts --no-audit --no-fund
-npm ci --prefix lecture --ignore-scripts --no-audit --no-fund
+npm ci --prefix essais/moteur --ignore-scripts --no-audit --no-fund
+npm ci --prefix essais/lecture --ignore-scripts --no-audit --no-fund
 D="$PWD/private"
-sh lecture/fetch.sh "$D" compare
-python3 lecture/size.py "$D"/*.gguf
+sh essais/lecture/fetch.sh "$D" compare
+python3 essais/lecture/size.py "$D"/*.gguf
 for n in Smol Qwen E5; do
-  node lecture/build.js "$D" "$n"
-  node lecture/test.js "$D/$n.html"
+  node essais/lecture/build.js "$D" "$n"
+  node essais/lecture/test.js "$D/$n.html"
 done
 ```
 
@@ -37,9 +41,9 @@ Qwen et Smol sous Apache 2.0, conversions GGUF indiquées dans fetch.sh. [E5 amo
 ## 01.5 · Lecture privée
 
 ```sh
-node lecture/build.js "$D" Qwen first
-node lecture/test.js "$D/Qwen.html" cold
-node lecture/test.js "$D/Qwen.html" outage
+node essais/lecture/build.js "$D" Qwen first
+node essais/lecture/test.js "$D/Qwen.html" cold
+node essais/lecture/test.js "$D/Qwen.html" outage
 ```
 
 La commande cold affiche la réponse brute et le passage synthétique. Garder la sortie dans un dossier privé. La panne s’obtient en retirant les ressources du profil d’essai avant l’initialisation. Aucun modèle de secours. Le navigateur n’autorise aucune connexion HTTP. Pas de stockage du vers. Le prompt est reconstruit par demande avec deux autorisations indépendantes, sans réutiliser le cache de contexte. Fenêtre de 512 jetons, refus au-delà de 478 en entrée. La saturation reste à qualifier. Les tests de tests/lecture.test.js contrôlent exclusion, retrait, signature et refus global, sans faire d’inférence.
@@ -51,11 +55,11 @@ Le plan est limité à deux ordres possibles entre deux gestes dont les paramèt
 Reprendre la préparation de 01.4. Sans compare, Smol est facultatif. Le choix de moteur graphique reste ARB-006 A. Les scripts du laboratoire précédent demeurent les témoins. DEP02 et GitHub Actions construisent toujours le petit HTML 01.1. Le paquet expérimental complet se construit séparément. Le garder privé.
 
 ```sh
-node lecture/build.js "$D" Qwen app
-node lecture/test.js "$D/glurdy.html" trial
+node essais/lecture/build.js "$D" Qwen app
+node essais/lecture/test.js "$D/glurdy.html" trial
 sha256sum "$D/glurdy.html"
-node lecture/build.js "$D" E5 vectors
-node lecture/test.js "$D/E5.html"
+node essais/lecture/build.js "$D" E5 vectors
+node essais/lecture/test.js "$D/E5.html"
 ```
 
 Placer uniquement glurdy.html dans un dossier vide. Fermer les onglets lourds, couper le réseau et ouvrir par double-clic dans un profil vierge de Chromium récent avec WebGL, WASM SIMD et Uint8Array.fromBase64. Attendre la fin de lecture du fichier. Ouvrir les détails de provenance après chaque proposition. L’écriture est locale. Ne pas communiquer une trace personnelle. Les champs et la dernière trace disparaissent au rechargement.
@@ -94,7 +98,7 @@ Même environnement que 01.4 avec rendu Hydra sur Chromium et SwiftShader demand
 | Rotation 2 | Contrôle moteur | Refus intégral |
 | un autre ciel | Exact | Aucune correspondance |
 
-Rejouer les tests additionnels par `node lecture/test.js "$D/glurdy.html" inspect` pour vérifier la réattribution d’une expression et le retour au dictionnaire après panne, sans écrire de poids dans le dépôt. Les changements de pixels ne mesurent pas la perception de l’artiste.
+Rejouer les tests additionnels par `node essais/lecture/test.js "$D/glurdy.html" inspect` pour vérifier la réattribution d’une expression et le retour au dictionnaire après panne, sans écrire de poids dans le dépôt. Les changements de pixels ne mesurent pas la perception de l’artiste.
 
 ### Incidents à conserver
 
@@ -102,7 +106,7 @@ Dans une première version, « la mer monte avant que la nuit tombe » faisait c
 
 Le profil cloud ne valide ni le double-clic physique ni le téléchargement sur le poste, le confort de jeu, la compatibilité des autres navigateurs ou les performances d’un set. Le navigateur doit lire tout le document puis décoder de gros blocs en mémoire. La CSP permet l’évaluation requise par les bibliothèques. Ouvrir seulement un fichier de confiance dont l’empreinte est vérifiée.
 
-Pour mesurer la mémoire sous Linux, lancer en parallèle du seul essai, sans autre Chromium, `python3 lecture/memory.py` et arrêter après fermeture. Colonnes en sortie, heure Unix, somme des PSS en Kio et maximum individuel en Kio. Les lectures de smaps_rollup sont espacées d’au moins 200 ms. Les pics entre échantillons, le cache du système et la mémoire physique d’un GPU dédié restent inconnus. La charge du cloud varie entre essais. Une reconstruction depuis une copie propre avec les deux verrous npm et les mêmes notices et ressources a donné les mêmes octets.
+Pour mesurer la mémoire sous Linux, lancer en parallèle du seul essai, sans autre Chromium, `python3 essais/lecture/memory.py` et arrêter après fermeture. Colonnes en sortie, heure Unix, somme des PSS en Kio et maximum individuel en Kio. Les lectures de smaps_rollup sont espacées d’au moins 200 ms. Les pics entre échantillons, le cache du système et la mémoire physique d’un GPU dédié restent inconnus. La charge du cloud varie entre essais. Une reconstruction depuis une copie propre avec les deux verrous npm et les mêmes notices et ressources a donné les mêmes octets.
 
 | Vers de R06 | Fiches fixes, temps du modèle | Chaîne complète, temps du modèle | Ordre sur les deux chemins |
 |---|---:|---:|---|

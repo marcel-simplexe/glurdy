@@ -1,20 +1,22 @@
 # ARB-006 · Que peut-on rejouer sans perdre la liberté de programmer ?
 
+> Banc daté du 23 décembre 2026, conservé avec ses mesures. Les décisions actuelles sont dans [DECISIONS.md](../../DECISIONS.md). « DEP02 » désigne les quatre commandes du [README](../../README.md#usage), les autres repères renvoient à l’[archive](../../archive/README.md).
+
 À l’écran, les trois variantes montrent ici le même mouvement. Le bouton change la fréquence. Un script plus ample peut sortir immédiatement du sous-ensemble de C. Un appel de bibliothèque peut sembler réussi sous Hydra alors que son chargement a été refusé. Ce sont deux risques distincts pour le jeu.
 
 ## Refaire la comparaison
 
-Sur la branche du mandat, Linux x86-64, Node 24.22.3, lancer depuis la racine les quatre commandes du [README](../README.md), puis les commandes suivantes.
+Sur la branche du mandat, Linux x86-64, Node 24.22.3, lancer depuis la racine les quatre commandes du [README](../../README.md), puis les commandes suivantes.
 
 ```sh
-npm ci --prefix lab --ignore-scripts --no-audit --no-fund
-node lab/run.js
+npm ci --prefix essais/moteur --ignore-scripts --no-audit --no-fund
+node essais/moteur/run.js
 sha256sum reports/*.rgba
 ```
 
 Installation initiale avec accès au registre. Le laboratoire reste séparé de la fabrication de glurdy.html et de la CI. Ouvrir R.html, A.html, B.html et C.html de reports sans fragment, hors ligne, laisser passer la rampe et actionner le bouton. Pour le profil du poste, relancer avec NATIVE=/chemin/vers/chromium devant la commande node et relever le GPU réellement annoncé. Comparer les tableaux differences entre profils en conservant chaque dossier avant de relancer. Sur un autre navigateur, essayer manuellement les HTML. Ne charger aucun code non vérifié.
 
-[Scène](scene.js) · [pilote et modification B](run.js) · [R et A](hydra.js) · [C](own.js) · [versions et intégrités npm](package-lock.json) · [protocole initial](../DEVELOPPEMENT.md)
+[Scène](scene.js) · [pilote et modification B](run.js) · [R et A](hydra.js) · [C](own.js) · [versions et intégrités npm](package-lock.json) · [protocole initial](../../archive/DEVELOPPEMENT.md)
 
 Le test utilise exactement la même expression JavaScript dans les quatre cas. Le repère zéro est une page neuve, générateur et tampons réinitialisés. R utilise le paquet intact regroupé par esbuild 0.25.12. Fragment de test réservé au pilote pour supprimer l’horloge libre. Les JSON donnent les traces ordonnées, le nombre de pixels différents sur 2 304 et les mesures. Les fichiers rgba contiennent 64 × 36 pixels, quatre octets par pixel, origine basse. Les sources sont synthétiques. Aucun carnet réel.
 
@@ -50,4 +52,4 @@ Dans les trois cas, une bibliothèque préparée peut rester locale au prix de s
 
 **Avis.** Préférer A comme étape réversible pour DOCT-01/02/03. Reconsidérer B si une reprise exige un état inaccessible de l’extérieur. Garder C comme témoin tant que sa couverture reste étroite. Vérifier DOCT-08/09 avec scripts personnels autorisés, document isolé, refus, tampons, transition et bibliothèques sur deuxième pile.
 
-**Décision ultérieure.** Le créateur a retenu A seule dans [ARB-006](../DECISIONS.md).
+**Décision ultérieure.** Le créateur a retenu A seule dans [ARB-006](../../DECISIONS.md).
