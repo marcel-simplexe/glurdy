@@ -6,7 +6,7 @@ Ce document décrit la cible. `studio.html` et `live.html` existent en première
 
 | Fichier | Rôle | Reçoit | Produit |
 |---|---|---|---|
-| `studio.html` | Préparer : lexique, fiches, fonctions déclarées, scripts, matières | un instrument `.glurdy` | un instrument `.glurdy` |
+| `studio.html` | Préparer : lexique, correspondances, fonctions déclarées, scripts, matières | un instrument `.glurdy` | un instrument `.glurdy` |
 | `live.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip`, et un instrument `.glurdy` si l’artiste enregistre ses changements |
 | `archives.html` | Relire et monter le poème | une session `.zip` | |
 
@@ -23,7 +23,7 @@ La fabrication assemble chaque dossier de `src/` en un HTML du même nom dans `d
 ## Dans live.html
 
 ```text
-            fiches ─────────┐
+   correspondances ─────────┐
                             ▼
 vers ──▶ demande ──▶ moteur d’interprétation ──▶ vérification ──▶ propositions
                                                                        │
@@ -35,13 +35,13 @@ son ─────────────────────────�
                                                                  journal
 ```
 
-**L’écran** : l’image occupe tout, le texte s’écrit dessus. Deux modes, *vibe* pour le poème et *code* pour Hydra, et une action, Jouer. Les fiches se modifient comme un texte. Le reste tient en quelques mots qui s’effacent pendant l’écriture.
+**L’écran** : l’image occupe tout, le texte s’écrit dessus. Deux modes, *vers* pour le poème et *geste* pour le code Hydra, et une action, *jouer*. Les correspondances se modifient comme un texte. Le reste tient en quelques mots qui s’effacent pendant l’écriture. À l’écran, le modèle s’appelle *souffleur* et la session *trace*. Dans le code et les fichiers, les correspondances gardent le nom `fiches`.
 
 Sans fichier `.glurdy`, Live s’ouvre sur un instrument standard intégré.
 
 La scène ne dépend jamais du moteur d’interprétation. Elle démarre, réagit au son et accepte le code direct sans lui. Une interprétation lente ou en échec laisse l’image, le curseur et la saisie intacts.
 
-La fenêtre de projection ne reçoit que l’image et les textes que l’artiste a choisi de montrer. Propositions en attente, fiches, brouillons et réglages restent sur l’écran privé.
+La fenêtre de projection ne reçoit que l’image et les textes que l’artiste a choisi de montrer. Propositions en attente, correspondances, brouillons et réglages restent sur l’écran privé.
 
 ## Les moteurs d’interprétation
 
@@ -68,7 +68,7 @@ Tous remplissent le même contrat *(proposé)* : recevoir une demande, rendre z�
 
 ## Du vers à la proposition
 
-**La fiche** est une association écrite par l’artiste entre une expression et un geste. Elle peut porter une note. Une note n’est transmise au modèle que si l’artiste l’a autorisée.
+**La correspondance** est une association écrite par l’artiste entre une expression et un geste. Elle peut porter une note. Une note n’est transmise au modèle que si l’artiste l’a autorisée.
 
 **La fonction déclarée** donne au modèle un accès borné à du code de l’artiste, par exemple une scène Three.js. Le corps de la fonction reste chez l’artiste. Le modèle n’en connaît que la déclaration :
 
@@ -82,7 +82,7 @@ Tous remplissent le même contrat *(proposé)* : recevoir une demande, rendre z�
 }
 ```
 
-Dans le texte des fiches, l’artiste l’écrit ainsi, puis met son code en dessous :
+Dans le texte des correspondances, l’artiste l’écrit ainsi, puis met son code en dessous :
 
 ```text
 fonction houle(hauteur 0..2) : Soulève la surface de l’eau.
@@ -97,7 +97,7 @@ brightness : jour, éblouissement ; plus bas, nuit
 
 Une fonction sans entrée reste permise, sans indication de sens. Le lexique fait partie de l’instrument et part avec chaque demande.
 
-**La demande** réunit le vers, les fiches utiles, le lexique, les contextes autorisés et la liste fermée : fonctions visuelles d’Hydra, fonction de durée et fonctions déclarées.
+**La demande** réunit le vers, les correspondances utiles, le lexique, les contextes autorisés et la liste fermée : fonctions visuelles d’Hydra, fonction de durée et fonctions déclarées.
 
 **La proposition** est un texte fait uniquement d’appels à cette liste, par exemple :
 
@@ -154,15 +154,15 @@ Les deux fichiers portent un nom de format et un numéro de version entier, lus 
 { "format": "glurdy-session", "version": 1 }
 ```
 
-L’instrument est en version 3, où le lexique a son propre champ. À l’ouverture, un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé aux fiches, en est séparé. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
+L’instrument est en version 3, où le lexique a son propre champ. À l’ouverture, un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé aux correspondances, en est séparé. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
 
 | | Instrument `.glurdy` | Session `.zip` |
 |---|---|---|
-| Contenu | code, fiches, fonctions déclarées et lexique, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
+| Contenu | code, correspondances, fonctions déclarées et lexique, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
 | Jamais dedans | clé API, poids de modèle | clé API, poids de modèle |
 | Nature | transmissible, en clair | privé, contient tous les textes, en clair |
 
-**Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, modification d’une fiche. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Archives relit ces décisions sans interroger de modèle.
+**Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, modification d’une correspondance. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Archives relit ces décisions sans interroger de modèle.
 
 ## La dépendance à Hydra
 

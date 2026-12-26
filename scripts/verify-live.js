@@ -82,12 +82,12 @@ export async function verifierLive(html, root, executablePath) {
 
     // Ouverture hors réseau, sur l’instrument standard
     await page.goto(url)
-    await page.waitForFunction(() => document.querySelector('iframe') && document.querySelector('#vibe .cm-content'))
+    await page.waitForFunction(() => document.querySelector('iframe') && document.querySelector('#vers .cm-content'))
     const image = attendu => attendre(page, attendu)
     await image(c => c.some(v => v > 20))
     assert.match(await page.title(), /^glurdy \d/)
 
-    // Vibe : un vers propose, rien ne part seul, l’artiste corrige puis joue
+    // Vers : un vers propose, rien ne part seul, l’artiste corrige puis joue
     await page.keyboard.type('Le verre dans la nuit')
     await page.keyboard.press('Enter')
     const propositions = page.locator('.proposition')
@@ -165,7 +165,7 @@ export async function verifierLive(html, root, executablePath) {
     await page.keyboard.press('Enter')
     await voix.getByText('essai').click()
     await dit('prêt|partent')
-    await page.click('[data-mode=vibe]')
+    await page.click('[data-mode=vers]')
     await page.keyboard.press('Control+End')
     await page.keyboard.type('Brouillon jamais soumis')
     await page.keyboard.press('Shift+Enter')
@@ -220,7 +220,7 @@ export async function verifierLive(html, root, executablePath) {
 
     // Panne : le jeu continue
     await new Promise(ok => { service.closeAllConnections(); service.close(ok) })
-    await page.click('[data-mode=vibe]')
+    await page.click('[data-mode=vers]')
     await page.keyboard.press('Control+End')
     await page.keyboard.type('Encore la mer')
     await page.keyboard.press('Enter')

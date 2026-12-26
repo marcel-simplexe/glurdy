@@ -1,4 +1,4 @@
-// Studio prépare un instrument : une scène, des fiches, un lexique. Live le joue.
+// Studio prépare un instrument : une scène, des correspondances, un lexique. Live le joue.
 import { scene, repos, fiches as standard } from '../live/standard.js'
 import { lexique as lexiqueDepart, lireLexique, montrer } from '../live/lexique.js'
 import { lireFiches, ecrireFiches, gesteA } from '../live/fiches.js'
@@ -23,7 +23,7 @@ const essayer = {
   fiches: () => {
     const geste = gesteA(texteDe(textes.fiches), ligneCourante(textes.fiches))
     if (geste) jouer(geste)
-    else dire('placer le curseur dans une fiche')
+    else dire('placer le curseur dans une correspondance')
   },
   lexique: () => {
     const vue = textes.lexique
@@ -35,7 +35,7 @@ const essayer = {
 const textes = {
   'scene-depart': editeurCode($('scene-depart'), scene + '\n\n' + repos + '\n', {
     ligne: c => { jouer(c) }, bloc: c => { jouer(c) }, tout: () => { essayer['scene-depart']() }, change: ecrit }),
-  fiches: editeurTexte($('fiches'), ecrireFiches(standard), { nom: 'Fiches', change: ecrit, jouer: () => essayer.fiches() }),
+  fiches: editeurTexte($('fiches'), ecrireFiches(standard), { nom: 'Correspondances', change: ecrit, jouer: () => essayer.fiches() }),
   lexique: editeurTexte($('lexique'), lexiqueDepart, { nom: 'Lexique', change: ecrit, jouer: () => essayer.lexique() })
 }
 const premiereErreur = () => lireFiches(texteDe(textes.fiches)).erreurs[0] ?? lireLexique(texteDe(textes.lexique)).erreurs[0]

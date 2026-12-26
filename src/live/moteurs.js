@@ -56,13 +56,13 @@ async function adresseWasm() {
 export async function moteurNavigateur(etat, { fonctions, lexique }) {
   const reponse = await (await caches.open(CACHE)).match(POIDS.url)
   if (!reponse) throw Error('poids absents')
-  etat('chargement du modèle…')
+  etat('chargement du souffleur…')
   const muet = () => {}
   const w = new Wllama({ default: await adresseWasm() }, { suppressNativeLog: true, logger: { debug: muet, log: muet, warn: muet, error: console.error } })
   w.setCompat(null)
   await w.loadModel([await reponse.blob()], { n_ctx: 2048 })
   const demander = (messages, reste) => w.createChatCompletion({ messages, temperature: TEMPERATURE, max_tokens: JETONS, cache_prompt: true, ...reste })
-  etat('mise en route du modèle…')
+  etat('mise en route du souffleur…')
   await demander(preparer({ vers: '', fiches: [], fonctions, lexique, courte: true }), { max_tokens: 1 })
   return {
     nom: POIDS.nom + ' dans le navigateur', distant: null, courte: true,

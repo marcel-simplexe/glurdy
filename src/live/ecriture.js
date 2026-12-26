@@ -1,4 +1,4 @@
-// Les trois textes de Live : le poème, le code, les fiches. Même allure, même place.
+// Les trois textes de Live : les vers, le geste, les correspondances. Même allure, même place.
 import { EditorView, WidgetType, Decoration, keymap, drawSelection, placeholder } from '@codemirror/view'
 import { EditorState, StateEffect, StateField, Prec } from '@codemirror/state'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
@@ -39,7 +39,7 @@ export function remplacer(vue, texte, selection) {
 }
 
 export function editeurCode(parent, doc, { ligne, bloc, tout, change }) {
-  return creer(parent, doc, [...commun('Code'), javascript(), couleurs, bracketMatching(),
+  return creer(parent, doc, [...commun('Geste'), javascript(), couleurs, bracketMatching(),
     touches([['Mod-Enter', v => ligne(v.state.doc.lineAt(v.state.selection.main.head).text)],
       ['Alt-Enter', v => bloc(blocCourant(v))], ['Mod-Shift-Enter', tout]])], change)
 }
@@ -77,7 +77,7 @@ export function editeurPoeme(parent, { soumettre, jouer, choisir, change }) {
     },
     provide: f => EditorView.decorations.from(f)
   })
-  const vue = creer(parent, '', [Prec.high(poesie), ...commun('Poème'), place, placeholder('un vers, puis Entrée'),
+  const vue = creer(parent, '', [Prec.high(poesie), ...commun('Vers'), place, placeholder('un vers, puis Entrée'),
     EditorView.theme({
       '.propositions': { padding: '.3rem 0 .6rem 1.2rem', fontSize: '1rem', fontFamily: 'ui-monospace, Menlo, Consolas, monospace' },
       '.proposition': { display: 'flex', flexWrap: 'wrap', gap: '0 .8rem', width: 'fit-content', maxWidth: '100%', padding: '.1rem .6rem', margin: '0 0 3px',

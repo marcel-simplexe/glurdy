@@ -72,10 +72,10 @@ const code = editeurCode($('code'), scene + '\n\n' + MARQUE + '\n' + repos + '\n
   tout: () => { jouer(texteDe(code), { origine: 'code' }) },
   change: ecrit
 })
-const fiches = editeurTexte($('fiches'), ecrireFiches(standard), { nom: 'Fiches', change: ecrit })
+const fiches = editeurTexte($('fiches'), ecrireFiches(standard), { nom: 'Correspondances', change: ecrit })
 let lexique = lexiqueDepart // écrit dans Studio, jamais montré ici
 const sens = () => lireLexique(lexique).entrees
-const poeme = editeurPoeme($('vibe'), { soumettre, jouer: jouerChoisie, choisir, change: ecrit })
+const poeme = editeurPoeme($('vers'), { soumettre, jouer: jouerChoisie, choisir, change: ecrit })
 let mode
 function passer(vers) {
   if (mode === 'fiches' && vers !== 'fiches') {
@@ -83,20 +83,20 @@ function passer(vers) {
     if (erreurs.length) dire(erreurs[0], { erreur: true })
   }
   mode = vers
-  for (const m of ['vibe', 'code', 'fiches']) $(m).classList.toggle('vu', m === vers)
+  for (const m of ['vers', 'code', 'fiches']) $(m).classList.toggle('vu', m === vers)
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-current', b.dataset.mode === vers))
-  const vue = { vibe: poeme.vue, code, fiches }[vers]
+  const vue = { vers: poeme.vue, code, fiches }[vers]
   vue.requestMeasure()
   vue.focus()
 }
 document.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => { deplier(false); passer(b.dataset.mode) } })
-$('jouer').onclick = () => mode === 'vibe' ? jouerChoisie() : mode === 'code' ? jouer(texteDe(code), { origine: 'code' }) : passer('vibe')
+$('jouer').onclick = () => mode === 'vers' ? jouerChoisie() : mode === 'code' ? jouer(texteDe(code), { origine: 'code' }) : passer('vers')
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     e.preventDefault()
     if (!$('page').hidden) return fermerPage()
     if (!$('suite').hidden) return deplier(false)
-    passer(mode === 'vibe' ? 'code' : 'vibe')
+    passer(mode === 'vers' ? 'code' : 'vers')
   } else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'h') {
     e.preventDefault()
     document.body.classList.toggle('nu')
@@ -135,7 +135,7 @@ async function soumettre(vers) {
   let recues = 0, refusees = 0
   try {
     for (let essai = 0; essai < ESSAIS && recues < PROPOSITIONS; essai++) {
-      dire(utilise.distant ? 'envoyé à ' + utilise.distant + ' : ce vers, ' + reconnues.length + ' fiche(s) et le lexique' : 'le modèle cherche, ' + recues + ' sur ' + PROPOSITIONS, { reste: true })
+      dire(utilise.distant ? 'envoyé à ' + utilise.distant + ' : ce vers, ' + reconnues.length + ' correspondance(s) et le lexique' : 'le souffleur cherche, ' + recues + ' sur ' + PROPOSITIONS, { reste: true })
       const texte = await utilise.ecrire(messages, lu.fonctions, ici.arret.signal)
       if (serie !== ici) return
       try {
@@ -149,12 +149,12 @@ async function soumettre(vers) {
       }
     }
     if (!ici.liste.length) proposer(ici, 'à écrire', repos)
-    dire(recues ? '' : refusees ? 'aucun geste valable (' + refusees + ' refusés)' : 'le modèle n’a rien trouvé de neuf')
+    dire(recues ? '' : refusees ? 'aucun geste valable (' + refusees + ' refusés)' : 'le souffleur n’a rien trouvé de neuf')
   } catch (e) {
     if (serie !== ici) return
     if (!ici.liste.length) proposer(ici, 'à écrire', repos)
     noter('erreur', { message: e.message })
-    dire('modèle : ' + e.message + '. Le jeu continue sans lui.', { erreur: true })
+    dire('souffleur : ' + e.message + '. Le jeu continue sans lui.', { erreur: true })
   }
 }
 function proposer(ici, source, origine) {
@@ -162,7 +162,7 @@ function proposer(ici, source, origine) {
   dom.className = 'proposition'
   const nom = document.createElement('span')
   nom.className = 'origine'
-  nom.textContent = source
+  nom.textContent = source === 'modèle' ? 'souffleur' : source // le journal garde « modèle »
   const texte = document.createElement('div')
   dom.append(nom, texte)
   const p = { dom, source, origine }
@@ -200,7 +200,7 @@ function garderFiche(vers, geste) {
   passer('fiches')
   remplacer(fiches, avant + (avant ? '\n\n' : '') + 'mot : ' + vers + '\n' + geste.trim() + '\n', { anchor: debutMot, head: debutMot + 3 })
   noter('fiche', { vers, code: geste })
-  dire('donner un mot à cette fiche')
+  dire('donner un mot à cette correspondance')
 }
 
 // ——— Son, prendre et rendre
@@ -317,12 +317,12 @@ function adopter(nouveau, quelle) {
   moteur = nouveau
   sorte = quelle
   noter('modele', { moteur: nouveau?.nom ?? 'aucun' })
-  $('modele').textContent = nouveau?.distant ? 'modèle → ' + nouveau.distant : 'modèle'
+  $('modele').textContent = nouveau?.distant ? 'souffleur → ' + nouveau.distant : 'souffleur'
 }
 $('modele').onclick = () => {
   deplier(false)
-  dire('modèle : ' + (moteur?.nom ?? 'aucun') + ' ·', { choix: [
-    ['aucun', () => { adopter(null, 'aucun'); dire('sans modèle, les fiches répondent') }],
+  dire('souffleur, un modèle de langage : ' + (moteur?.nom ?? 'aucun') + ' ·', { choix: [
+    ['aucun', () => { adopter(null, 'aucun'); dire('sans souffleur, les correspondances répondent') }],
     ['navigateur', choisirNavigateur],
     ['Ollama', () => choisirHttp('machine', 'http://localhost:11434/v1')],
     ['LM Studio', () => choisirHttp('machine', 'http://localhost:1234/v1')],
@@ -339,9 +339,9 @@ async function choisirNavigateur() {
   ouverture = true
   try {
     adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), { fonctions: lireFiches(texteDe(fiches)).fonctions, lexique: sens() }), 'navigateur')
-    dire('le modèle est prêt')
+    dire('le souffleur est prêt')
   } catch (e) {
-    dire('modèle du navigateur : ' + e.message, { erreur: true })
+    dire('souffleur du navigateur : ' + e.message, { erreur: true })
   } finally { ouverture = false }
 }
 async function telecharger() {
@@ -386,8 +386,8 @@ async function choisirHttp(quelle, connue) {
   const prendre = nom => {
     adopter(moteurs.moteurHttp(adresse, nom, cle), quelle)
     dire(moteur.distant
-      ? 'À chaque Entrée, le vers, les fiches reconnues, le lexique et la liste des fonctions partent vers ' + moteur.distant + '. Rien d’autre du poème.'
-      : 'le modèle est prêt, sur cette machine', { reste: !!moteur.distant })
+      ? 'À chaque Entrée, le vers, les correspondances reconnues, le lexique et la liste des fonctions partent vers ' + moteur.distant + '. Rien d’autre du poème.'
+      : 'le souffleur est prêt, sur cette machine', { reste: !!moteur.distant })
   }
   if (modeles.length && modeles.length <= 12) return dire('quel modèle ? ·', { choix: modeles.map(m => [m, () => prendre(m)]) })
   if (connue && !modeles.length) return dire(adresse.hote + ' n’a aucun modèle', { erreur: true })
@@ -401,9 +401,9 @@ let instrumentDepart = instrument()
 $('enregistrer').onclick = () => { deplier(false); sauver('instrument-' + date() + '.glurdy', instrument(), 'application/json') }
 $('session').onclick = () => {
   deplier(false)
-  sauver('session-' + date() + '.zip', ecrireSession({ debut, instrument: instrumentDepart, instrumentFinal: instrument(), poeme: texteDe(poeme.vue), journal }), 'application/zip')
+  sauver('trace-' + date() + '.zip', ecrireSession({ debut, instrument: instrumentDepart, instrumentFinal: instrument(), poeme: texteDe(poeme.vue), journal }), 'application/zip')
   garde = journal.length
-  dire('la session contient le poème et le code, en clair')
+  dire('la trace contient le poème et le code, en clair')
 }
 accueillirInstruments((lu, nom) => {
   remplacer(code, lu.code)
@@ -421,5 +421,5 @@ $('plus').onclick = () => deplier($('suite').hidden)
 function fermerPage() { $('page').hidden = true; passer(mode) }
 $('aide').onclick = () => { deplier(false); $('page').hidden = false; $('page').focus() }
 $('page').onclick = fermerPage
-passer('vibe')
+passer('vers')
 noter('ouverture', { version })

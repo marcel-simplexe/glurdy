@@ -6,7 +6,7 @@ Glurdy est un instrument de création poétique et audiovisuelle en temps réel,
 
 Une métaphore peut infléchir un mouvement, une répétition entretenir une boucle, un vers suspendre une transformation. Le son traverse l’image, et l’artiste peut saisir ce lien puis le rendre à la musique. L’image nourrit à son tour l’écriture. Le public peut assister à cette conversation entre les mots, le code et la matière visuelle.
 
-Glurdy emprunte son nom à la hurdy-gurdy, la vielle à roue. Comme elle, il entretient une matière continue que les doigts de l’interprète viennent transformer. La roue est devenue une boucle de rendu. Le bourdon, une image en mouvement. Le clavier, un lieu d’écriture.
+Son nom et son geste viennent de la [vielle à roue](README.md#le-nom) : une matière continue, que les doigts de l’interprète viennent transformer.
 
 ## Le pari
 
@@ -35,7 +35,7 @@ La question décisive est celle de l’écriture : **le texte garde-t-il une lib
 ## Ce qui mettrait la promesse en défaut
 
 - Les artistes reviennent au code aux moments décisifs : le double geste, écrire puis jouer, coûterait trop cher.
-- Les propositions du modèle n’apportent rien de plus que les fiches de l’artiste : le modèle ne se justifierait pas.
+- Les propositions du modèle n’apportent rien de plus que les correspondances de l’artiste : le modèle ne se justifierait pas.
 - Les vers sont écrits pour se faire comprendre de la machine, et aucun ne mérite d’être repris le lendemain : la promesse poétique resterait à construire.
 
-Une façon de l’éprouver consiste à comparer, avec des artistes familiers d’Hydra et sur une même matière sonore, le code direct, le jeu avec les fiches seules et le jeu avec un modèle, puis à leur demander le lendemain quels vers ils gardent.
+Une façon de l’éprouver consiste à comparer, avec des artistes familiers d’Hydra et sur une même matière sonore, le code direct, le jeu avec les correspondances seules et le jeu avec un modèle, puis à leur demander le lendemain quels vers ils gardent.

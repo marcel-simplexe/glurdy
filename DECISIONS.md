@@ -10,7 +10,7 @@ Elles priment sur tous les documents antérieurs.
 |---|---|---|
 | Glurdy est hors Cadastre. | Non communiquée. | Une décision contraire du créateur du logiciel. |
 | Trois HTML : Studio prépare, Live joue et projette, Archives relit et monte. Aucun passage de l’un à l’autre pendant un set. | Chaque fichier reste simple, et le set ne dépend que de Live. | Un besoin de scène qui exige Studio ou Archives en plein jeu. |
-| Deux fichiers d’échange versionnés : instrument `.glurdy`, de Studio vers Live, et de Live vers Studio quand l’artiste enregistre ses changements ; session `.zip`, de Live vers Archives. | Les trois HTML peuvent évoluer séparément. Une fiche trouvée en jouant ne se perd pas, et l’instrument de départ reste intact. | Un échange nécessaire dans un autre sens. Voir la question 3. |
+| Deux fichiers d’échange versionnés : instrument `.glurdy`, de Studio vers Live, et de Live vers Studio quand l’artiste enregistre ses changements ; session `.zip`, de Live vers Archives. | Les trois HTML peuvent évoluer séparément. Une correspondance trouvée en jouant ne se perd pas, et l’instrument de départ reste intact. | Un échange nécessaire dans un autre sens. Voir la question 3. |
 | Hydra et les bibliothèques sont dans les HTML, qui s’ouvrent hors ligne. | Pouvoir jouer sans réseau ni installation. | Un fichier trop lourd pour s’ouvrir confortablement. |
 | Licence GNU AGPL, version 3 ou ultérieure. La variante a été choisie par délégation du créateur du logiciel. | Hydra, embarqué, est sous AGPL version 3. « Ou ultérieure » évite un blocage si une dépendance change de version. | Le remplacement d’Hydra, ou la volonté de figer les conditions actuelles. |
 | Moteur d’interprétation au choix : navigateur, machine ou distant. On joue aussi sans modèle. | Les postes, les budgets et les exigences de confidentialité diffèrent. | Un moteur inutilisable sur scène, ou trop coûteux à maintenir. |
@@ -22,17 +22,18 @@ Elles priment sur tous les documents antérieurs.
 | Un geste peut durer, avec `vers(départ, arrivée, secondes)`, utilisable par le modèle comme par l’artiste. Le mouvement est adouci, puis tient sa valeur d’arrivée. Tout script Hydra continue de fonctionner tel quel. | Un vers parle souvent de lenteur ou de soudaineté. Le départ est écrit, car sa valeur neutre change selon la fonction. | Un script Hydra que cet ajout ferait échouer. |
 | Le modèle peut écrire un geste lié au son, sous la même vérification que les autres. | Le son traverse l’image. | Des gestes sonores incontrôlables en jeu. |
 | L’artiste peut prendre à la main une valeur pilotée par le son, puis la lui rendre. **Essentiel**, selon le créateur du logiciel. | L’artiste reste l’interprète, y compris face à la musique. | Aucun cas identifié. |
-| L’instrument standard contient une scène et huit fiches : marée, nuit, brume, orage, braise, verre, souffle, mémoire ([code](src/live/standard.js)). La scène vit dans `o1`, le geste la transforme vers `o0`. Un geste remplace le précédent. | Jouer dès l’ouverture. La scène continue sous le geste. | Un besoin fréquent de cumuler les gestes. |
-| Live a une interface à la Hydra : l’image et l’écriture d’abord, une interface simple vibe / code / exécution, sans formulaire ni élément administratif. | L’écran est un lieu de jeu. | Aucun cas identifié. |
+| L’instrument standard contient une scène et huit correspondances : marée, nuit, brume, orage, braise, verre, souffle, mémoire ([code](src/live/standard.js)). La scène vit dans `o1`, le geste la transforme vers `o0`. Un geste remplace le précédent. | Jouer dès l’ouverture. La scène continue sous le geste. | Un besoin fréquent de cumuler les gestes. |
+| Live a une interface à la Hydra : l’image et l’écriture d’abord, une interface simple vers / geste / jouer, sans formulaire ni élément administratif. | L’écran est un lieu de jeu. | Aucun cas identifié. |
 | Les règles de développement habituelles du créateur du logiciel pour ses outils HTML ne s’appliquent pas à Glurdy. | Glurdy répond à d’autres contraintes. | Une décision contraire du créateur du logiciel. |
 | Dans Studio, chaque artiste crée sa propre grammaire autour des fonctions d’Hydra. Le vocabulaire d’Hydra reste entier. Un [lexique de départ](src/live/lexique.js) dit ce que chaque fonction évoque, et l’artiste le réécrit. | Le sens d’un geste appartient à qui le joue. | Aucun cas identifié. |
-| Le lexique s’écrit seulement dans Studio. Live s’en sert et le transporte sans le montrer. Les fiches restent modifiables dans Live. | Studio prépare, Live joue. | Un besoin de retoucher le lexique en plein set. |
+| Les mots de l’écran disent l’intention poétique : vers, geste, jouer, correspondances, lexique, souffleur, trace. L’aide et le choix du souffleur disent qu’il s’agit d’un modèle de langage, et Live annonce toujours ce qui part et à qui. | Prolonger le livecoding vers l’écriture générative, sans vocabulaire technique ni masquer l’IA. | Un mot mal compris par les artistes. |
+| Le lexique s’écrit seulement dans Studio. Live s’en sert et le transporte sans le montrer. Les correspondances restent modifiables dans Live. | Studio prépare, Live joue. | Un besoin de retoucher le lexique en plein set. |
 | Le code de l’artiste reste libre. Une proposition qu’il modifie devient son code et n’est plus limitée à la liste fermée. | Glurdy prolonge la pratique d’Hydra. | Aucun cas identifié. |
 | Un vers propose, l’artiste choisit, corrige et joue. Rien ne part tout seul. | L’artiste reste l’interprète. | Aucun cas identifié. |
 
 ### Premier live.html
 
-Il contient : vers, propositions, Jouer, code direct, édition des fiches, fenêtre de projection, réaction au son, prendre et rendre une valeur pilotée par le son, journal de session exportable. Rien d’autre n’est promis. Il s’ouvre sur un instrument standard intégré, jusqu’à l’ouverture d’un autre.
+Il contient : vers, propositions, Jouer, code direct, édition des correspondances, fenêtre de projection, réaction au son, prendre et rendre une valeur pilotée par le son, journal de session exportable. Rien d’autre n’est promis. Il s’ouvre sur un instrument standard intégré, jusqu’à l’ouverture d’un autre.
 
 ### Choix de construction, à juger en jouant
 
@@ -42,11 +43,11 @@ Pris pendant la construction, sans avis du créateur du logiciel. Ils se changen
 |---|---|
 | Valeur liée au son écrite par le modèle | `son(bande, min, max)`, avec les bandes 0 à 3 d’Hydra. Répond provisoirement à la question 4. |
 | Prendre et rendre | Glisser sur la valeur affichée, ou les flèches du clavier. Retour au son en 1,5 seconde. Répond provisoirement à la question 5. |
-| Propositions | Les fiches dont le mot est dans le vers, puis jusqu’à quatre gestes du modèle, affichés un par un. |
-| Envoi au modèle | Entrée soumet le vers. Partent : ce vers, le mot et le code des fiches reconnues, le lexique et la liste des fonctions. Ne partent pas : les notes, le reste du poème. En distant, le destinataire reste affiché dans « modèle ». |
-| Studio | Trois textes sur l’image : scène de départ, fiches, lexique. Chacun s’essaie avec Ctrl + Entrée. Sur une ligne du lexique, Studio montre ce que fait la fonction. |
+| Propositions | Les correspondances dont le mot est dans le vers, puis jusqu’à quatre gestes du modèle, affichés un par un. |
+| Envoi au modèle | Entrée soumet le vers. Partent : ce vers, le mot et le code des correspondances reconnues, le lexique et la liste des fonctions. Ne partent pas : les notes, le reste du poème. En distant, le destinataire reste affiché dans « souffleur ». |
+| Studio | Trois textes sur l’image : scène de départ, correspondances, lexique. Chacun s’essaie avec Ctrl + Entrée. Sur une ligne du lexique, Studio montre ce que fait la fonction. |
 | Lexique | Live emploie celui de l’instrument ouvert, ou celui de départ. Il oriente le modèle sans changer ce qui lui est permis. |
-| Changer de moteur | Possible à tout moment. En cas de panne, les fiches et le code continuent. |
+| Changer de moteur | Possible à tout moment. En cas de panne, les correspondances et le code continuent. |
 | Geste joué | Il remplace le précédent dans le code, sous la ligne `// geste`. |
 | Moteur du navigateur | Qwen2.5-Coder 1.5B par `@wllama/wllama` 4.1.0, sur la carte graphique si le navigateur le permet. |
 | Exports | L’instrument et la session sont en clair. |
@@ -105,7 +106,7 @@ Les numéros sont stables : une question tranchée disparaît sans décaler les 
 | 9 | Combien de propositions ? | Quatre dans l’essai. Leur durée s’additionne si elles sont produites à la suite. | L’attente acceptable en jeu, mesurée. |
 | 10 | L’image reste-t-elle fluide pendant l’interprétation ? Quel seuil retenir ? | Aucune mesure sur un poste de scène. | Des mesures sur le poste de l’artiste, son et projection actifs. |
 | 11 | Quelle vitesse dans le navigateur ? | Lente sur un processeur seul ([mesures](essais/RESULTATS.md#live-010)). Un fichier local n’a pas accès au calcul sur plusieurs fils. | Une mesure avec une vraie carte graphique. |
-| 12 | Garde-t-on la recherche de fiches par le sens (E5) ? | Elle fonctionne sur deux fiches. Elle ajoute un second modèle. | Une comparaison avec la recherche par mots, sur un vrai répertoire. |
+| 12 | Garde-t-on la recherche de correspondances par le sens (E5) ? | Elle fonctionne sur deux correspondances. Elle ajoute un second modèle. | Une comparaison avec la recherche par mots, sur un vrai répertoire. |
 | 13 | Le moteur peut-il changer pendant un set ? Que faire s’il tombe en panne ? | L’ancien cadrage le verrouillait. Sans modèle, le jeu continue. | Le choix du créateur du logiciel. |
 | 14 | En distant, faut-il un accord à chaque envoi, ou un accord par set ? Quels services ? | L’annonce est décidée, pas sa forme. | Un essai en situation, et la vérification que chaque service accepte un appel depuis un fichier local. |
 | 15 | Quelle technique d’isolation et quelle fenêtre de projection ? | Un premier essai d’isolation est encourageant, incomplet. | Un prototype avec Three.js, micro et deux écrans. |

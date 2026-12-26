@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
+import { lexique, montrer } from '../src/live/lexique.js'
 import { OPTIONS, attendre, coller } from './verify-live.js'
 
 export async function verifierStudio(built, root, executablePath) {
@@ -42,16 +43,22 @@ export async function verifierStudio(built, root, executablePath) {
     // Lexique : chaque ligne se montre sans erreur
     await page.keyboard.press('Escape')
     await page.keyboard.press('Control+Home')
-    const lignes = 70
-    const vus = new Set()
-    for (let i = 0; i < lignes; i++) {
-      await page.keyboard.press('Control+Enter')
-      await page.waitForTimeout(30)
-      assert.notEqual(await voix.getAttribute('class'), 'erreur', await voix.textContent())
-      vus.add(await voix.textContent())
-      await page.keyboard.press('ArrowDown')
+    let montrees = 0
+    for (const ligne of lexique.trimEnd().split('\n')) {
+      const geste = montrer(ligne)
+      if (geste) {
+        await page.keyboard.press('Control+Enter')
+        await page.waitForFunction(attendu => {
+          const voix = document.querySelector('#voix')
+          return voix.className === 'erreur' || voix.textContent === attendu
+        }, geste)
+        assert.equal(await voix.textContent(), geste)
+        montrees++
+      }
+      // La fin de ligne, puis un pas : « flèche bas » suivrait les lignes repliées.
+      for (const touche of ['End', 'End', 'ArrowRight']) await page.keyboard.press(touche)
     }
-    assert(vus.size >= 55, 'fonctions montrées : ' + vus.size)
+    assert(montrees >= 55, 'fonctions montrées : ' + montrees)
 
     // Une faute se signale, l’enregistrement reste possible
     await coller(page, 'pixelate : neige\ninconnue : x')
@@ -77,7 +84,7 @@ export async function verifierStudio(built, root, executablePath) {
     await choisir(live, () => live.click('#plus'))
     await live.click('#jouer')
     await attendre(live, c => c[2] > 200 && c[0] < 30)
-    await live.click('[data-mode=vibe]')
+    await live.click('[data-mode=vers]')
     await live.keyboard.type('Tout devient rouge')
     await live.keyboard.press('Enter')
     await live.locator('.proposition').waitFor()
