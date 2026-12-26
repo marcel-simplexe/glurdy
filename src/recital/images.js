@@ -32,8 +32,8 @@ export function nomImage(fichier, pris) {
   return nom
 }
 
-// toujours : le bouton « images » reste visible sans image, et une image peut se retirer (Atelier).
-export function brancherImages({ envoyer, ecrire, toujours = false, noter = () => {} }) {
+// retirable : une image peut se retirer (Atelier).
+export function brancherImages({ envoyer, ecrire, retirable = false, noter = () => {} }) {
   let liste = []
   const rangee = document.createElement('div')
   rangee.id = 'vignettes'
@@ -41,6 +41,9 @@ export function brancherImages({ envoyer, ecrire, toujours = false, noter = () =
   rangee.setAttribute('aria-label', 'Images')
   rangee.addEventListener('mousedown', e => e.preventDefault()) // le curseur reste dans le texte
   $('voix').before(rangee)
+
+  const invite = document.createElement('span')
+  invite.textContent = 'déposer des images sur la fenêtre'
 
   function vignette(nom, rang, blob) {
     const dom = document.createElement('div'), b = bouton('', () => choisir(rang)), toile = document.createElement('canvas')
@@ -54,7 +57,7 @@ export function brancherImages({ envoyer, ecrire, toujours = false, noter = () =
       i.close()
     }, () => {})
     dom.append(b)
-    if (toujours) {
+    if (retirable) {
       const x = bouton('×', () => retirer(rang))
       x.setAttribute('aria-label', 'retirer ' + nom)
       dom.append(x)
@@ -68,8 +71,7 @@ export function brancherImages({ envoyer, ecrire, toujours = false, noter = () =
   }
   const ouvrir = oui => { rangee.hidden = !oui; $('images').setAttribute('aria-pressed', oui) }
   function dessiner() {
-    $('images').hidden = !toujours && !liste.length
-    if (!liste.length) rangee.replaceChildren('déposer des images sur la fenêtre')
+    if (!liste.length) rangee.replaceChildren(invite)
     else rangee.replaceChildren(...liste.map((i, rang) => vignette(i.nom, rang, i.blob)))
     rangee.append(bouton('ajouter', demander), bouton('ok', () => ouvrir(false)))
   }

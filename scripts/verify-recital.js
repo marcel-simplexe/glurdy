@@ -366,7 +366,8 @@ export async function verifierRecital(html, root, executablePath) {
     assert.notEqual(await voix.getAttribute('class'), 'erreur')
 
     // Une image ajoutée en plein jeu, puis cliquée, ne se montre qu’une fois son code joué. Le motif reste.
-    assert(!await page.locator('#images').isVisible())
+    await page.click('#images')
+    assert.match(await page.locator('#vignettes').textContent(), /déposer des images/)
     await joue('solid(1, 0, 0).out(o1)')
     await joue('src(o1).out(o0)')
     await image(c => c[0] > 200 && c[1] < 30)

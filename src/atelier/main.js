@@ -68,7 +68,7 @@ addEventListener('keydown', e => {
   }
 }, true)
 
-const images = brancherImages({ envoyer: cadre.envoyer, toujours: true, ecrire: nom => {
+const images = brancherImages({ envoyer: cadre.envoyer, retirable: true, ecrire: nom => {
   const { texte, place } = ecrireImage(texteDe(textes['scene-depart']), nom)
   passer('scene-depart')
   remplacer(textes['scene-depart'], texte, { anchor: place })

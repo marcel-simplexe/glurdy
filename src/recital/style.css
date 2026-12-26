@@ -27,6 +27,7 @@ footer > * { pointer-events: auto }
 .niveaux { display: flex; gap: 2px; padding: 3px .4rem; background: rgba(0, 0, 0, .55) }
 .niveaux i { width: .5rem; background: #fff; transform: scaleY(.03); transform-origin: bottom }
 #vignettes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .35rem; margin-bottom: .4rem; max-height: 45vh; overflow-y: auto; width: fit-content }
+#vignettes > span { background: rgba(0, 0, 0, .55); padding: .1rem .5rem }
 #vignettes > div { position: relative }
 #vignettes canvas { display: block; width: 104px; height: 58px; background: #333 }
 #vignettes div > button:has(canvas) { padding: 4px; width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
