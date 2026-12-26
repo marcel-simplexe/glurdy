@@ -388,7 +388,8 @@ $('session').onclick = () => {
   deplier(false)
   sauver('trace-' + date() + '.zip', ecrireSession({ debut, instrument: instrumentDepart, instrumentFinal: instrument(), poeme: texteDe(poeme.vue), journal }), 'application/zip')
   garde = journal.length
-  dire('la trace contient le poème et le code, en clair')
+  const vues = images.compte()
+  dire('la trace contient le poème' + (vues ? ', le code et ' + vues : ' et le code') + ', en clair')
 }
 accueillirFichiers((lu, nom) => {
   remplacer(code, lu.code)

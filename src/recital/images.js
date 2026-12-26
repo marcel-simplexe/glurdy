@@ -121,6 +121,8 @@ export function brancherImages({ envoyer, ecrire, retirable = false, noter = () 
 
   return {
     ajouter,
+    // « 1 image », « 3 images », ou rien : à dire avant de transmettre un fichier.
+    compte: () => liste.length ? liste.length + (liste.length > 1 ? ' images' : ' image') : '',
     liste: () => liste.map(({ nom, donnees }) => ({ nom, donnees })),
     remplacer(images) {
       liste = images.map(i => ({ ...i, blob: enBlob(i.donnees) }))
