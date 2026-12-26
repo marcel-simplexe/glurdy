@@ -63,4 +63,5 @@ export const bornes = {
   modulateScrollX: image(n('scrollX', -1, 1), n('speed', -0.5, 0.5)),
   modulateScrollY: image(n('scrollY', -1, 1), n('speed', -0.5, 0.5))
 }
-export const duree = { min: 0.25, max: 60 }
+// Vitesse d’un tableau de valeurs, [a, b].fast(vitesse). Au tempo de départ d’Hydra, 0.2 donne dix secondes par valeur.
+export const vitesse = { nom: 'vitesse', min: 0.05, max: 4 }

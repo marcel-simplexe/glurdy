@@ -87,7 +87,7 @@ brightness : jour, éblouissement ; plus bas, nuit
 
 Une fonction sans entrée reste permise, sans indication de sens. Le lexique fait partie de l’instrument et part avec chaque demande.
 
-**La demande** réunit le vers, le lexique et la liste fermée : fonctions visuelles d’Hydra, durée, son et motifs de l’artiste.
+**La demande** réunit le vers, le lexique et la liste fermée : fonctions visuelles d’Hydra, tableaux de valeurs, son et motifs de l’artiste.
 
 **La proposition** est un texte fait uniquement d’appels à cette liste, par exemple :
 
@@ -97,9 +97,9 @@ osc(12, 0.1).rotate(0.4).out(o0)
 
 Elle s’affiche près du vers et garde son lien avec lui. Quand l’artiste modifie le vers, la proposition reste rattachée au texte d’origine *(proposé)*.
 
-**La durée** s’appuie sur un mécanisme d’Hydra : une fonction peut remplacer un nombre. Par exemple, `rotate(vers(0, 0.4, 8))` va de 0 à 0,4 en 8 secondes. Les sources d’Hydra ne changent pas.
+**La durée** s’écrit avec Hydra. Un tableau remplace un nombre : `rotate([0, 0.4].fast(0.2).smooth())` va et vient entre 0 et 0,4, dix secondes par valeur. Pour un mouvement qui s’arrête, l’artiste compose un motif qui rend une valeur (`return …`) et le place dans un autre. Un tel motif n’est pas proposé au modèle.
 
-**Le son** peut piloter une valeur, dans le code de l’artiste comme dans une proposition. L’artiste peut prendre cette valeur à la main, puis la rendre au son. Live reconnaît ces valeurs parce que leur calcul lit `a.fft`, `a.bins` ou `a.vol`, que le code vienne de `son(bande, min, max)` ou de l’écriture libre d’Hydra. Il les affiche en bas de l’écran : les glisser les prend, « rendre » les ramène au son en 1,5 seconde. Le journal note chaque prise et chaque retour.
+**Le son** peut piloter une valeur, dans le code de l’artiste comme dans une proposition. L’artiste peut prendre cette valeur à la main, puis la rendre au son. Live reconnaît ces valeurs parce que leur calcul lit `a.fft`, `a.bins` ou `a.vol`, que le code vienne du raccourci d’Hydra `a0(force, départ)`, employé par le modèle, ou d’une fonction libre. Il les affiche en bas de l’écran : les glisser les prend, « rendre » les ramène au son en 1,5 seconde. Le journal note chaque prise et chaque retour.
 
 **La correction** se fait dans le texte de la proposition. Dès que l’artiste le modifie, c’est son code : la liste fermée ne s’y applique plus. **Jouer** envoie ce texte à la scène.
 
@@ -138,14 +138,14 @@ La projection est une seconde fenêtre qui reçoit une copie de l’image.
 Les deux fichiers portent un nom de format et un numéro de version entier, lus avant tout le reste :
 
 ```json
-{ "format": "glurdy-instrument", "version": 5 }
+{ "format": "glurdy-instrument", "version": 6 }
 ```
 
 ```json
 { "format": "glurdy-session", "version": 3 }
 ```
 
-L’instrument est en version 5. En version 4, un motif s’appelait « geste ». Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des motifs, la note devenant la phrase, et Live ou Studio l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session, un motif gardé se note `motif` ; il se notait `fiche` en version 1 et `geste` en version 2. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
+L’instrument est en version 6. Jusqu’à la version 5, Glurdy ajoutait `vers()` et `son()` à Hydra : un instrument qui s’en sert les reçoit à l’ouverture comme ses propres motifs, et Live ou Studio l’annonce. En version 4, un motif s’appelait « geste ». Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des motifs, la note devenant la phrase, et Live ou Studio l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session, un motif gardé se note `motif` ; il se notait `fiche` en version 1 et `geste` en version 2. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
 
 | | Instrument `.glurdy` | Session `.zip` |
 |---|---|---|

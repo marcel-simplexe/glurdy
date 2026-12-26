@@ -3,7 +3,6 @@
 import Hydra from 'hydra-synth'
 import Audio from '../../node_modules/hydra-synth/src/lib/audio.js'
 import Enregistreur from '../../node_modules/hydra-synth/src/lib/video-recorder.js'
-import { vers } from './duree.js'
 import { recevoirCaptures } from './captures.js'
 
 const RETOUR = 1.5 // secondes pour rendre une valeur au son
@@ -46,8 +45,6 @@ function demarrer(canal) {
   for (const objet of [window, hydra.synth]) {
     Object.defineProperty(objet, 'vidRecorder', { configurable: true, get: () => enregistreur ??= new Enregistreur(canvas.captureStream(25)) })
   }
-  window.vers = vers
-  window.son = (bande, min = 0, max = 1) => () => min + (max - min) * Math.min(1, a.fft[bande] || 0)
 
   // Hydra tait l’échec d’un chargement.
   hydra.synth.loadScript = window.loadScript = url => new Promise((ok, non) => {

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { bornes, duree } from '../src/live/bornes.js'
-import { vers } from '../src/live/duree.js'
+import { bornes } from '../src/live/bornes.js'
+import { lireMotifs, donneImage, rendreRetires } from '../src/live/motifs.js'
 import { scene, repos, motifs } from '../src/live/standard.js'
 
 // Rejoue un code sans image et relève les appels.
@@ -10,8 +10,9 @@ function appels(code) {
   const chaine = new Proxy({}, { get: (_, nom) => (...args) => { vus.push([nom, args]); return chaine } })
   const noms = Object.keys(bornes)
   const portee = Object.fromEntries(noms.map(nom => [nom, (...args) => chaine[nom](...args)]))
-  Object.assign(portee, { o0: chaine, o1: chaine, vers: (...plage) => ({ plage }) })
-  new Function(...Object.keys(portee), code)(...Object.values(portee))
+  Object.assign(portee, { o0: chaine, o1: chaine })
+  const tableaux = code.replace(/\]\.fast\([\d.]+\)\.smooth\(\)/g, ']')
+  new Function(...Object.keys(portee), tableaux)(...Object.values(portee))
   return vus
 }
 
@@ -24,17 +25,21 @@ test('la scène et les motifs proposés respectent les bornes proposées', () =>
       const valeurs = entree ? args.slice(1) : args
       assert.ok(valeurs.length <= limites.length, code)
       valeurs.forEach((valeur, i) => {
-        const [a, b, secondes = duree.min] = valeur.plage ?? [valeur, valeur]
-        for (const v of [a, b]) assert.ok(v >= limites[i].min && v <= limites[i].max, nom + ' ' + v)
-        assert.ok(secondes >= duree.min && secondes <= duree.max, nom)
+        for (const v of [valeur].flat()) assert.ok(v >= limites[i].min && v <= limites[i].max, nom + ' ' + v)
       })
     }
   }
 })
 
-test('vers part de la première image jouée, tient l’arrivée et refuse une saisie incomplète', () => {
-  const f = vers(1, 3, 4)
+test('un ancien instrument garde vers() et son() comme ses propres motifs', () => {
+  const { noms, motifs: texte } = rendreRetires('osc(vers(1, 3, 4)).out()', 'motif nu : b\nosc(son(0)).out()\n')
+  assert.deepEqual(noms, ['vers', 'son'])
+  const lu = lireMotifs(texte)
+  assert.deepEqual(lu.erreurs, [])
+  assert.deepEqual(lu.motifs.map(m => [m.nom, donneImage(m)]), [['nu', true], ['vers', false], ['son', false]])
+  const [, vers, son] = lu.motifs.map(m => new Function('a', ...m.parametres.map(p => p.nom), m.corps))
+  const f = vers(null, 1, 3, 4)
   assert.deepEqual([100, 102, 104, 200].map(time => f({ time })), [1, 2, 3, 3])
-  assert.equal(vers(0, 4, 4, true)({ time: 0 }), 0)
-  for (const args of [[0.4, 8], [0, 1, 0], [0, NaN, 2]]) assert.throws(() => vers(...args))
+  assert.deepEqual([son({ fft: [0.5] }, 0)(), son({ fft: [9] }, 0, 1, 3)(), son({ fft: [0] }, 0, 1, 3)()], [0.5, 3, 1])
+  assert.deepEqual(rendreRetires('noter.vers(1); reson(2)', 'x').noms, [])
 })

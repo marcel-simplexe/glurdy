@@ -3,7 +3,7 @@ import { scene, repos, motifs as standard } from './standard.js'
 import { lexique as lexiqueDepart, lireLexique } from './lexique.js'
 import { bornes } from './bornes.js'
 import { verifier } from './langage.js'
-import { lireMotifs, ecrireMotifs, nommer } from './motifs.js'
+import { lireMotifs, ecrireMotifs, nommer, donneImage } from './motifs.js'
 import { ecrireInstrument, ecrireSession } from './fichiers.js'
 import { ouvrirScene } from './cadre.js'
 import { $, dire, bouton, ecrit, sauver, date, accueillirInstruments } from './page.js'
@@ -120,7 +120,7 @@ async function soumettre(vers) {
   const ici = serie = { vers, liste: [], choisie: 0, arret: new AbortController() }
   noter('vers', { vers })
   if (!moteur) return dire('un souffleur est nécessaire pour traduire ce vers ·', { choix: [['choisir', choisirSouffleur]] })
-  const fonctions = motifsLus()
+  const fonctions = motifsLus().filter(donneImage)
   const messages = moteurs.preparer({ vers, fonctions, lexique: sens(), courte: moteur.courte })
   const utilise = moteur
   noter('demande', { moteur: utilise.nom, envoye: messages })
@@ -330,7 +330,7 @@ async function choisirNavigateur() {
   }
   ouverture = true
   try {
-    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), { fonctions: motifsLus(), lexique: sens() }), 'navigateur')
+    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), { fonctions: motifsLus().filter(donneImage), lexique: sens() }), 'navigateur')
     dire('le souffleur est prêt')
   } catch (e) {
     dire('souffleur du navigateur : ' + e.message, { erreur: true })

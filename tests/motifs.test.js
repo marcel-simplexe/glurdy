@@ -8,6 +8,8 @@ import { bornes } from '../src/live/bornes.js'
 import { consigne, grammaire, verifier } from '../src/live/langage.js'
 import { motifs } from '../src/live/standard.js'
 
+const NOTES = 'Vos notes sont devenues les phrases de vos motifs : le souffleur les lira.'
+
 test('les motifs de départ se relisent, se jouent et se disent au souffleur', () => {
   const lu = lireMotifs(ecrireMotifs(motifs))
   assert.deepEqual(lu, { motifs: motifs.map(({ nom, description, code }) => ({ nom, parametres: [], description, corps: code })), erreurs: [] })
@@ -17,7 +19,7 @@ test('les motifs de départ se relisent, se jouent et se disent au souffleur', (
   assert.throws(() => verifier('memoire()', lu.motifs))
   assert.match(grammaire(lu.motifs), /"marée\("  "\)"/)
   const dit = consigne(lu.motifs, true)
-  assert(dit.includes('marée() : L’horizon s’incline lentement.') && !dit.includes(motifs[0].code))
+  assert(dit.includes('marée() : L’horizon s’incline lentement, puis revient.') && !dit.includes(motifs[0].code))
 })
 
 test('un motif a un nom, une phrase, des réglages bornés et un code libre', () => {
@@ -51,15 +53,19 @@ test('les anciennes fiches et fonctions deviennent des motifs', () => {
 
 test('l’instrument se relit, les fichiers étrangers sont refusés', () => {
   const i = { code: 'osc().out()', motifs: 'motif pluie : b\nosc().out()', lexique: 'osc : vagues\n', moteur: 'aucun' }
-  assert.deepEqual(lireInstrument(ecrireInstrument(i)), { ...i, ancien: false })
+  assert.deepEqual(lireInstrument(ecrireInstrument(i)), { ...i, annonce: '' })
   const lire = (version, reste) => lireInstrument(JSON.stringify({ format: 'glurdy-instrument', version, code: i.code, moteur: 'aucun', ...reste }))
   const fiches = 'pluie : b\nosc().out()'
-  assert.deepEqual(lire(1, { fiches }), { ...i, lexique, ancien: true })
+  assert.deepEqual(lire(1, { fiches }), { ...i, lexique, annonce: NOTES })
   assert.deepEqual(lire(2, { fiches: fiches + '\n\n' + lexique + '\nmer : x\nsrc(o1).out(o0)\n' }),
-    { ...i, motifs: i.motifs + '\n\nmotif mer : x\nsrc(o1).out(o0)\n', lexique, ancien: true })
-  assert.deepEqual(lire(3, { fiches, lexique: i.lexique }), { ...i, ancien: true })
+    { ...i, motifs: i.motifs + '\n\nmotif mer : x\nsrc(o1).out(o0)\n', lexique, annonce: NOTES })
+  assert.deepEqual(lire(3, { fiches, lexique: i.lexique }), { ...i, annonce: NOTES })
   assert.deepEqual(lire(4, { code: 'a\n// geste\nb', gestes: 'geste pluie : b\nosc().out()\n\ngeste mer : x\ngeste (1)\n', lexique: i.lexique }),
-    { ...i, code: 'a\n// motif\nb', motifs: i.motifs + '\n\nmotif mer : x\ngeste (1)\n', ancien: false })
+    { ...i, code: 'a\n// motif\nb', motifs: i.motifs + '\n\nmotif mer : x\ngeste (1)\n', annonce: '' })
+  const retire = lire(5, { code: 'osc(vers(0, 1, 2)).out()', motifs: i.motifs, lexique: 'osc : vagues\nvers, en 2 secondes : x\nson : y\n' })
+  assert.match(retire.motifs, /\n\nmotif vers\(/)
+  assert.equal(retire.lexique, i.lexique)
+  assert.match(retire.annonce, /^vers\(\) :/)
   assert.throws(() => lire(3, { fiches }), /incomplet/)
   assert.throws(() => lire(4, { fiches, lexique }), /incomplet/)
   assert.throws(() => lire(5, { gestes: '', lexique }), /incomplet/)
@@ -79,7 +85,7 @@ test('la session contient ses cinq fichiers', () => {
 test('le lexique de départ dit chaque fonction', () => {
   const { entrees, erreurs } = lireLexique(lexique)
   assert.deepEqual(erreurs, [])
-  assert.deepEqual([...new Set(entrees.map(e => e.nom))].sort(), ['vers', 'son', ...Object.keys(bornes)].sort())
+  assert.deepEqual([...new Set(entrees.map(e => e.nom))].sort(), Object.keys(bornes).sort())
   assert.match(consigne([], true, entrees), /\npixelate : oubli, ruine/)
 })
 

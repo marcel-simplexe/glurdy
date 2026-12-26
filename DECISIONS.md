@@ -19,7 +19,7 @@ Elles priment sur tous les documents antérieurs.
 | En distant, Glurdy annonce ce qui est envoyé et à qui. | Le poème et les notes sont privés. | Aucun cas identifié. |
 | Le modèle n’écrit que des appels à une liste fermée : fonctions Hydra autorisées et motifs de l’artiste, avec nom, réglages bornés et description. Toute sortie est vérifiée avant exécution. | Une sortie de modèle n’est pas digne de confiance. | Une liste trop pauvre pour des motifs intéressants. On l’élargirait, sans lever la vérification. |
 | Les fonctions visuelles d’Hydra sont autorisées au modèle, avec `out()` et dans des [bornes fixées](src/live/bornes.js). `sum()` est écartée. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie. | Ne pas appauvrir les motifs par avance. `sum()` ne fonctionne pas dans `hydra-synth` 1.4.0. Les autres exclusions évitent d’introduire du code, du réseau ou une capture. | Des images illisibles ou trop sages : on ajuste les bornes. |
-| Un motif peut durer, avec `vers(départ, arrivée, secondes)`, utilisable par le modèle comme par l’artiste. Le mouvement est adouci, puis tient sa valeur d’arrivée. Tout script Hydra continue de fonctionner tel quel. | Un vers parle souvent de lenteur ou de soudaineté. Le départ est écrit, car sa valeur neutre change selon la fonction. | Un script Hydra que cet ajout ferait échouer. |
+| Glurdy n’ajoute aucune fonction à Hydra. `vers()` et `son()`, d’abord ajoutées, sont retirées. L’artiste peut composer ses propres fonctions dans Studio. Tout script Hydra fonctionne tel quel. | Un seul langage à connaître, et un code qui se partage avec Hydra. | Une décision contraire du créateur du logiciel. |
 | Le modèle peut écrire un motif lié au son, sous la même vérification que les autres. | Le son traverse l’image. | Des motifs sonores incontrôlables en jeu. |
 | L’artiste peut prendre à la main une valeur pilotée par le son, puis la lui rendre. **Essentiel**, selon le créateur du logiciel. | L’artiste reste l’interprète, y compris face à la musique. | Aucun cas identifié. |
 | L’instrument standard contient une scène et huit motifs nommés : marée, nuit, brume, orage, braise, verre, souffle, mémoire ([code](src/live/standard.js)). La scène vit dans `o1`, le motif la transforme vers `o0`. Un motif remplace le précédent. | Jouer dès l’ouverture. La scène continue sous le motif. | Un besoin fréquent de cumuler les motifs. |
@@ -42,7 +42,7 @@ Pris pendant la construction, sans avis du créateur du logiciel. Ils se changen
 
 | Sujet | Choix fait dans Live 0.1.0 |
 |---|---|
-| Valeur liée au son écrite par le modèle | `son(bande, min, max)`, avec les bandes 0 à 3 d’Hydra. Répond provisoirement à la question 4. |
+| Durée et son écrits par le modèle | `[a, b].fast(vitesse).smooth()` et `a0(force, départ)` à `a3`, écritures natives d’Hydra. Répond provisoirement à la question 4. |
 | Prendre et rendre | Glisser sur la valeur affichée, ou les flèches du clavier. Retour au son en 1,5 seconde. Répond provisoirement à la question 5. |
 | Propositions | Jusqu’à quatre, affichées une par une. Sans souffleur, Live propose d’en choisir un. |
 | Envoi au modèle | Entrée soumet le vers. Partent : ce vers, le nom, la phrase et les réglages de tous les motifs, le lexique et la liste des fonctions. Ne partent pas : le code des motifs, le reste du poème. En distant, le destinataire reste affiché dans « souffleur ». |
@@ -73,7 +73,7 @@ Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les
 ### Entre les décisions elles-mêmes
 
 1. **« Hors ligne » et moteur du navigateur.** Le HTML s’ouvre hors ligne, mais ce moteur demande un premier téléchargement, environ 1,1 Go pour Qwen2.5-Coder 1.5B. Hors ligne sans cache, on joue sans modèle.
-2. **Durée et compatibilité avec Hydra.** La compatibilité vaut dans un sens : Glurdy joue les scripts Hydra, mais un script qui emploie la fonction de durée ne marche pas dans Hydra seul, sauf à y copier cette fonction.
+2. **Compatibilité avec Hydra.** Glurdy joue les scripts Hydra. Un code écrit dans Glurdy marche dans Hydra seul, sauf s’il appelle un motif de l’artiste : il faut alors y copier ce motif.
 3. **Clé en mémoire et code libre.** Sans isolation, le code de l’artiste ou une bibliothèque chargée pourrait lire la clé. L’isolation devient nécessaire dès le moteur distant.
 
 ### Avec le code existant
@@ -81,7 +81,7 @@ Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les
 4. La page témoin et sa politique de sécurité interdisent toute connexion, et la fabrication refuse toute adresse web dans les sources. C’est juste pour le témoin. Live permet des connexions sécurisées, puisque l’artiste choisit son service et ses bibliothèques. Le contrôle des sources demeure, et `verify` compte les requêtes.
 5. *Levée* : la fabrication embarque Hydra, les bibliothèques et leurs notices.
 6. Le [banc de lecture](essais/lecture/README.md) met les poids dans un HTML de 847 Mo et ne laisse au modèle que l’ordre de deux gestes. Il ne préfigure ni le chargement ni la génération décidés.
-7. Les gestes de ce banc durent dans le temps, et les anciens documents écrivaient `vj.to({ angle: 0.4 }, 8)`. La [fonction de durée](src/live/duree.js) est maintenant dans Live, sous une écriture différente.
+7. Les gestes de ce banc durent dans le temps, et les anciens documents écrivaient `vj.to({ angle: 0.4 }, 8)`. La durée s’écrit maintenant avec Hydra seul.
 8. Le meilleur essai de génération repose sur une grammaire GBNF. Ollama, LM Studio et les services distants n’offrent pas forcément cette contrainte. Son résultat ne vaut pas pour eux.
 
 ### Avec les licences
@@ -101,7 +101,7 @@ Les numéros sont stables : une question tranchée disparaît sans décaler les 
 | N° | Question | Ce que l’on sait | Ce qui permettrait de trancher |
 |---|---|---|---|
 | 3 | Archives peut-il nourrir un prochain instrument ? | Live peut enregistrer un instrument pour Studio. Rien n’est décidé depuis Archives. | Le choix du créateur du logiciel, après le premier Live. |
-| 4 | Comment le modèle écrit-il une valeur liée au son ? | L’écriture d’Hydra, `() => a.fft[0]`, est une fonction JavaScript, pas un appel de la liste fermée. Avis : une fonction dédiée et bornée, comme `vers`. | Une forme essayée avec du son, puis le choix du créateur du logiciel. |
+| 4 | Comment le modèle écrit-il une valeur liée au son ? | L’écriture d’Hydra, `() => a.fft[0]`, est une fonction JavaScript, hors de la liste fermée. Le raccourci d’Hydra `a0(force, départ)` est retenu. Il ne plafonne pas la valeur quand le son est très fort. | Une forme essayée avec du son, puis le choix du créateur du logiciel. |
 | 5 | Comment prendre et rendre : quel geste, et quel retour vers le son, immédiat ou progressif ? | Une fonction JavaScript libre ne laisse pas toujours voir quelle valeur prendre. | Un essai avec du son, puis le choix du créateur du logiciel. |
 | 7 | Quel est le meilleur modèle ? | Qwen2.5-Coder 1.5B est le meilleur des [réglages essayés](essais/RESULTATS.md). | Un essai commun à plusieurs modèles, jugé par le créateur du logiciel. |
 | 8 | Le modèle peut-il répondre au sens du vers ? | Non démontré. | Une comparaison à l’aveugle entre propositions du bon vers et d’un autre. |

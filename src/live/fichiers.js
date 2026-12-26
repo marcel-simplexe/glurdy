@@ -1,11 +1,12 @@
 // Formats d’échange. La clé API n’y a aucune place : elle n’est jamais passée à ce module.
 import { lexique as depart, separer } from './lexique.js'
-import { convertirFiches } from './motifs.js'
+import { convertirFiches, rendreRetires } from './motifs.js'
 import { strFromU8, strToU8, zipSync } from 'fflate'
 
 // Version 1 : sans lexique. Version 2 : lexique mêlé aux fiches. Version 3 : lexique à part.
 // Version 4 : les fiches et les fonctions deviennent des gestes. Version 5 : les gestes deviennent des motifs.
-export const VERSION = 5
+// Version 6 : seul le vocabulaire d’Hydra ; vers() et son() deviennent des motifs des instruments qui s’en servent.
+export const VERSION = 6
 // Un geste gardé se note « fiche » en version 1, « geste » en version 2, « motif » en version 3.
 const VERSION_SESSION = 3
 const LIMITE = 20 * 1024 * 1024
@@ -23,12 +24,20 @@ export function lireInstrument(texte) {
   const ancien = lu.version < 4
   if (typeof lu.code !== 'string' || typeof (ancien ? lu.fiches : lu.version === 4 ? lu.gestes : lu.motifs) !== 'string') throw Error('instrument incomplet')
   if (lu.version >= 3 && typeof lu.lexique !== 'string') throw Error('instrument incomplet')
-  const { fiches, lexique } = lu.version === 1 ? { fiches: lu.fiches, lexique: depart }
+  let { fiches, lexique } = lu.version === 1 ? { fiches: lu.fiches, lexique: depart }
     : lu.version === 2 ? separer(lu.fiches) : lu
-  const motifs = ancien ? convertirFiches(fiches) : lu.version === 4 ? lu.gestes.replace(/(^|\n[ \t]*\n)geste(?=\s)/g, '$1motif') : lu.motifs
+  let motifs = ancien ? convertirFiches(fiches) : lu.version === 4 ? lu.gestes.replace(/(^|\n[ \t]*\n)geste(?=\s)/g, '$1motif') : lu.motifs
   const code = lu.version < 5 ? lu.code.replace(/^\/\/ geste$/gm, '// motif') : lu.code
-  return { code, motifs, lexique,
-    moteur: typeof lu.moteur === 'string' ? lu.moteur : 'aucun', ancien }
+  let annonce = ancien ? 'Vos notes sont devenues les phrases de vos motifs : le souffleur les lira.' : ''
+  if (lu.version < 6) {
+    const rendus = rendreRetires(code, motifs)
+    if (rendus.noms.length) {
+      motifs = rendus.motifs
+      annonce += (annonce && ' ') + rendus.noms.map(n => n + '()').join(' et ') + ' : Glurdy ne les fournit plus, ils sont maintenant dans vos motifs.'
+    }
+    lexique = lexique.replace(/^(?:vers|son)\b[^:\n]*:.*(?:\n|$)/gm, '')
+  }
+  return { code, motifs, lexique, moteur: typeof lu.moteur === 'string' ? lu.moteur : 'aucun', annonce }
 }
 
 export function ecrireSession({ debut, instrument, instrumentFinal, poeme, journal }) {

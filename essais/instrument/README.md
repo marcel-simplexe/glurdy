@@ -28,6 +28,8 @@ Une scène, un horizon ondulant, et huit motifs : marée, nuit, brume, orage, br
 
 ## 3 · La fonction de durée
 
+Essayée ici, puis [retirée de Glurdy](../../DECISIONS.md) au profit du seul vocabulaire d’Hydra.
+
 ```js
 rotate(vers(0, 0.5, 10))   // de 0 à 0,5 en 10 secondes
 ```
