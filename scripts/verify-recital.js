@@ -389,6 +389,7 @@ export async function verifierRecital(html, root, executablePath) {
     await joue('solid(0, 0, 0).out(o1)')
     await image(c => c[0] > 200 && c[1] > 200 && c[2] > 200)
     const fin = await trace()
+    assert.match(await voix.textContent(), /le poème, le code et 2 images, en clair/)
     assert.deepEqual(JSON.parse(strFromU8(fin['instrument-fin.glurdy'])).images.map(i => i.nom), ['verte', 'bleue'])
     assert.deepEqual(JSON.parse(strFromU8(fin['instrument-depart.glurdy'])).images, [])
     await page.locator('#vignettes').getByText('ok').click()

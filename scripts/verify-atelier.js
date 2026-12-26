@@ -82,6 +82,7 @@ export async function verifierAtelier(built, root, executablePath) {
     await coller(page, 'pixelate : neige')
     const [fichier] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
     const chemin = await fichier.path()
+    assert.match(await voix.textContent(), /avec 1 image, à ouvrir/)
     const instrument = JSON.parse(readFileSync(chemin, 'utf8'))
     assert.equal(instrument.version, 7)
     assert.deepEqual(instrument.images.map(i => i.nom), ['rouge'])

@@ -85,7 +85,7 @@ $('enregistrer').onclick = () => {
   sauver('instrument-' + date() + '.glurdy', garde, 'application/json')
   const erreur = premiereErreur()
   if (erreur) dire('enregistré, avec une erreur à corriger · ' + erreur, { erreur: true })
-  else dire('instrument enregistré, à ouvrir dans Récital')
+  else dire('instrument enregistré' + (images.compte() && ' avec ' + images.compte()) + ', à ouvrir dans Récital')
 }
 accueillirFichiers(lu => {
   remplacer(textes['scene-depart'], lu.code)

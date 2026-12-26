@@ -84,7 +84,7 @@ Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les
 ### Entre les décisions elles-mêmes
 
 1. **« Hors ligne » et moteur du navigateur.** Le HTML s’ouvre hors ligne, mais ce moteur demande un premier téléchargement, environ 1,1 Go pour Qwen2.5-Coder 1.5B. Hors ligne sans cache, on joue sans modèle.
-2. **Compatibilité avec Hydra.** Glurdy joue les scripts Hydra. Un code écrit dans Glurdy marche dans Hydra seul, sauf s’il appelle un motif de l’artiste : il faut alors y copier ce motif.
+2. **Compatibilité avec Hydra.** Glurdy joue les scripts Hydra. Un code écrit dans Glurdy marche dans Hydra seul, sauf dans deux cas. S’il appelle un motif de l’artiste, il faut y copier ce motif. S’il nomme une image de l’instrument, il faut remplacer ce nom par une adresse web : Hydra charge ses images depuis le web, Glurdy accepte aussi celles de l’artiste, qui restent sur son ordinateur. L’exception est assumée.
 3. **Clé en mémoire et code libre.** Sans isolation, le code de l’artiste ou une bibliothèque chargée pourrait lire la clé. L’isolation devient nécessaire dès le moteur distant.
 
 ### Avec le code existant
@@ -124,3 +124,4 @@ Les numéros sont stables : une question tranchée disparaît sans décaler les 
 | 15 | Quelle technique d’isolation et quelle fenêtre de projection ? | Un premier essai d’isolation est encourageant, incomplet. | Un prototype avec Three.js, micro et deux écrans. |
 | 16 | Quels navigateurs prendre en charge ? | Seul Chromium 143 a été essayé, sans interface. | Des essais sur les postes visés. |
 | 17 | Que doit produire Écho : poème, PDF, relecture autonome ? | L’ancien cadrage prévoyait les trois. Rien n’est repris d’office. | Le choix du créateur du logiciel, après le premier Récital. |
+| 19 | Que doit garder la trace pour qu’Écho puisse rejouer un set ? | Trois paradoxes. **Le geste** : tout changement de l’image passe par du code, sauf le réglage du son et la valeur prise à la main, geste essentiel. La trace note qu’une valeur est prise, pas laquelle, et rien du réglage ni de la source. **Le son** : l’image suit la musique, mais la trace ne contient ni la musique, ni son volume. Noter `a0` à `a3` au fil du temps suffirait peut-être, sans enregistrer le son. **La fidélité** : la vision veut une trace honnête, or un set rejoué ne sera pas identique. Il faut le dire, ou en garder davantage. Les sets joués d’ici là resteront incomplets. | Le choix du créateur du logiciel sur ce que fait Écho (question 17). |
