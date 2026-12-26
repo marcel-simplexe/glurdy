@@ -21,6 +21,7 @@
   <nav aria-label="Scène">
     <button id="modele">souffleur</button>
     <button id="son" aria-pressed="false">son</button>
+    <button id="images" aria-pressed="false">images</button>
     <button id="projection" aria-pressed="false">projection</button>
     <button id="plus" aria-expanded="false">plus</button>
   </nav>
@@ -80,6 +81,19 @@ son
   a0 écoute les graves, a3 les aigus. D’abord la force, puis
   la valeur du silence. a.show() montre les niveaux.
   Glisser sur une valeur la prend. « rendre » la rend au son.
+
+images
+  Déposer ses images sur la fenêtre, ou les préparer dans Atelier.
+  « images » montre les vignettes. Un clic, ou Alt + 1 à 9, écrit
+  le code dans « motif », sans le jouer :
+  s0.initImage("port")
+  src(s0).scale(1.16).modulate(noise(2, 0.12), a0(0.05, 0.03)).out(o1)
+  0.12 est la vitesse de l’ondulation, 0.03 sa force, et 0.05 ce
+  que les graves y ajoutent quand une source de son est ouverte.
+  Pour une image immobile : src(s0).out(o1)
+  Alt + Entrée le joue. L’image prend la place de la scène, et le
+  motif en cours la transforme. Rejouer la scène la ramène.
+  Le souffleur ne reçoit jamais les images.
 
 durée
   Un nombre peut aller et venir :

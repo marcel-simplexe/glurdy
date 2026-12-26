@@ -52,7 +52,7 @@ test('les anciennes fiches et fonctions deviennent des motifs', () => {
 })
 
 test('l’instrument se relit, les fichiers étrangers sont refusés', () => {
-  const i = { code: 'osc().out()', motifs: 'motif pluie : b\nosc().out()', lexique: 'osc : vagues\n', moteur: 'aucun' }
+  const i = { code: 'osc().out()', motifs: 'motif pluie : b\nosc().out()', lexique: 'osc : vagues\n', moteur: 'aucun', images: [] }
   assert.deepEqual(lireInstrument(ecrireInstrument(i)), { ...i, annonce: '' })
   const lire = (version, reste) => lireInstrument(JSON.stringify({ format: 'glurdy-instrument', version, code: i.code, moteur: 'aucun', ...reste }))
   const fiches = 'pluie : b\nosc().out()'
@@ -79,7 +79,7 @@ test('la session contient ses cinq fichiers', () => {
   const zip = unzipSync(ecrireSession({ debut: 'd', instrument: 'a', instrumentFinal: 'b', poeme: 'é', journal: [{ ms: 1 }] }))
   assert.deepEqual(Object.keys(zip).sort(), ['instrument-depart.glurdy', 'instrument-fin.glurdy', 'journal.json', 'poeme.txt', 'session.json'])
   assert.equal(strFromU8(zip['poeme.txt']), 'é')
-  assert.equal(JSON.parse(strFromU8(zip['session.json'])).version, 4)
+  assert.equal(JSON.parse(strFromU8(zip['session.json'])).version, 5)
 })
 
 test('le lexique de départ dit chaque fonction', () => {

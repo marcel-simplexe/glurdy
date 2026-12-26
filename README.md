@@ -27,7 +27,7 @@ Le mot garde d’autres échos. *Gurdy* désigne en anglais une [manivelle](http
 Le dépôt contient :
 
 - `recital.html`, dont le [contenu est fixé](DECISIONS.md#premier-recitalhtml) ;
-- `atelier.html`, où s’écrivent la scène de départ, les motifs et le lexique ;
+- `atelier.html`, où se préparent la scène de départ, les motifs, le lexique et les images ;
 - une page témoin, qui vérifie la chaîne de fabrication d’un HTML autonome. Ce n’est pas une version de Glurdy ;
 - des [essais](essais/RESULTATS.md) sur le moteur d’image et sur l’interprétation d’un vers ;
 - les documents qui cadrent la suite.

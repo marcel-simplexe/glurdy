@@ -33,6 +33,18 @@ export async function attendre(page, attendu) {
 }
 
 // Remplace un texte entier comme le ferait un collage.
+// Dépose des images d’une couleur sur la fenêtre, comme depuis un dossier.
+export const ajouterImages = (page, couleurs) => page.evaluate(async couleurs => {
+  const dataTransfer = new DataTransfer()
+  for (const [nom, couleur] of Object.entries(couleurs)) {
+    const toile = new OffscreenCanvas(90, 300), c = toile.getContext('2d')
+    c.fillStyle = couleur
+    c.fillRect(0, 0, 90, 300)
+    dataTransfer.items.add(new File([await toile.convertToBlob()], nom + '.png', { type: 'image/png' }))
+  }
+  document.activeElement.dispatchEvent(new DragEvent('drop', { dataTransfer, bubbles: true, cancelable: true }))
+  while (document.querySelectorAll('#vignettes canvas').length < Object.keys(couleurs).length) await new Promise(ok => setTimeout(ok, 50))
+}, couleurs)
 export async function coller(page, texte) {
   await page.keyboard.press('Control+a')
   await page.evaluate(texte => {
@@ -162,8 +174,9 @@ export async function verifierRecital(html, root, executablePath) {
     // Son simulé, prendre et rendre
     await joue('src(o1).rotate(a0(3)).out(o0)')
     const valeur = page.locator('.liaison')
-    await valeur.waitFor()
-    const entend = () => page.waitForFunction(() => parseFloat(document.querySelector('.liaison').getAttribute('aria-valuenow')) > 0.2)
+    await page.waitForTimeout(300)
+    assert.equal(await valeur.count(), 0, 'pastille sans source de son')
+    const entend = () => page.waitForFunction(() => parseFloat(document.querySelector('.liaison')?.getAttribute('aria-valuenow')) > 0.2)
     const source = async (nom, attendu) => {
       await page.click('#son')
       await voix.getByText(nom).click()
@@ -352,6 +365,33 @@ export async function verifierRecital(html, root, executablePath) {
     await page.click('#jouer')
     await image(c => c[1] > 200 && c[0] < 30)
     assert.notEqual(await voix.getAttribute('class'), 'erreur')
+
+    // Une image ajoutée en plein jeu, puis cliquée, ne se montre qu’une fois son code joué. Le motif reste.
+    await page.click('#images')
+    assert.match(await page.locator('#vignettes').textContent(), /déposer des images/)
+    await joue('solid(1, 0, 0).out(o1)')
+    await joue('src(o1).out(o0)')
+    await image(c => c[0] > 200 && c[1] < 30)
+    await ajouterImages(page, { verte: '#0f0', bleue: '#00f' })
+    await page.locator('#vignettes').getByText('verte').click()
+    assert.match(await page.locator('#code').textContent(), /s0\.initImage\("verte"\)src\(s0\)\.scale\(1\.16\)\.modulate\(noise\(2, 0\.12\), a0\(0\.05, 0\.03\)\)\.out\(o1\)/)
+    await page.waitForTimeout(300)
+    await image(c => c[0] > 200 && c[1] < 30)
+    assert.match(await page.locator('#voix').textContent(), /rien n’est joué/)
+    await page.keyboard.press('Alt+Enter')
+    await image(c => c[1] > 200 && c[0] < 30)
+    assert.equal(await page.locator('#voix').textContent(), '')
+    await joue('src(o1).invert().out(o0)')
+    await image(c => c[0] > 200 && c[1] < 30 && c[2] > 200)
+    await page.keyboard.press('Alt+Digit2')
+    await page.keyboard.press('Alt+Enter')
+    await image(c => c[0] > 200 && c[1] > 200 && c[2] < 30)
+    await joue('solid(0, 0, 0).out(o1)')
+    await image(c => c[0] > 200 && c[1] > 200 && c[2] > 200)
+    const fin = await trace()
+    assert.deepEqual(JSON.parse(strFromU8(fin['instrument-fin.glurdy'])).images.map(i => i.nom), ['verte', 'bleue'])
+    assert.deepEqual(JSON.parse(strFromU8(fin['instrument-depart.glurdy'])).images, [])
+    await page.locator('#vignettes').getByText('ok').click()
 
     // Panne : le jeu continue
     await new Promise(ok => { service.closeAllConnections(); service.close(ok) })

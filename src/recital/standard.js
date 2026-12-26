@@ -1,7 +1,8 @@
 // Instrument standard. La scène vit dans o1, le motif la transforme vers o0.
+// Elle ondule seule, et davantage avec les graves dès qu’une source de son est ouverte.
 export const scene = `osc(14, 0.04, 0.9)
   .rotate(1.57)
-  .modulate(noise(2, 0.12), 0.15)
+  .modulate(noise(2, 0.12), a0(0.3, 0.15))
   .color(0.9, 0.7, 1.1)
   .out(o1)`
 export const repos = 'src(o1).out(o0)'

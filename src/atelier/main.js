@@ -4,8 +4,10 @@ import { lexique as lexiqueDepart, lireLexique, montrer } from '../recital/lexiq
 import { lireMotifs, ecrireMotifs, motifA, donneImage } from '../recital/motifs.js'
 import { ecrireInstrument } from '../recital/fichiers.js'
 import { ouvrirScene } from '../recital/cadre.js'
+import { brancherImages } from '../recital/images.js'
+import { ecrireImage } from '../recital/texte.js'
 import { brancherSon } from '../recital/son.js'
-import { $, dire, ecrit, sauver, date, accueillirInstruments } from '../recital/page.js'
+import { $, dire, ecrit, sauver, date, accueillirFichiers } from '../recital/page.js'
 import { editeurCode, editeurTexte, ligneCourante, texteDe, remplacer } from '../recital/ecriture.js'
 
 const cadre = ouvrirScene($('scene'), {
@@ -66,11 +68,16 @@ addEventListener('keydown', e => {
   }
 }, true)
 
+const images = brancherImages({ envoyer: cadre.envoyer, retirable: true, ecrire: nom => {
+  const { texte, place } = ecrireImage(texteDe(textes['scene-depart']), nom)
+  passer('scene-depart')
+  remplacer(textes['scene-depart'], texte, { anchor: place })
+} })
 brancherSon(mesure => cadre.envoyer('son', { mesure }))
 
 // Le choix de moteur appartient à Récital : Atelier le conserve sans le changer.
 let moteur = 'aucun'
-const instrument = () => ecrireInstrument({ code: texteDe(textes['scene-depart']), motifs: texteDe(textes.motifs), lexique: texteDe(textes.lexique), moteur })
+const instrument = () => ecrireInstrument({ code: texteDe(textes['scene-depart']), motifs: texteDe(textes.motifs), lexique: texteDe(textes.lexique), moteur, images: images.liste() })
 let garde = instrument()
 addEventListener('beforeunload', e => { if (instrument() !== garde) e.preventDefault() })
 $('enregistrer').onclick = () => {
@@ -80,14 +87,15 @@ $('enregistrer').onclick = () => {
   if (erreur) dire('enregistré, avec une erreur à corriger · ' + erreur, { erreur: true })
   else dire('instrument enregistré, à ouvrir dans Récital')
 }
-accueillirInstruments(lu => {
+accueillirFichiers(lu => {
   remplacer(textes['scene-depart'], lu.code)
   remplacer(textes.motifs, lu.motifs)
   remplacer(textes.lexique, lu.lexique)
   moteur = lu.moteur
+  images.remplacer(lu.images)
   garde = instrument()
   passer('scene-depart')
-})
+}, images.ajouter)
 
 function fermerPage() { $('page').hidden = true; passer(mode) }
 $('aide').onclick = () => { $('page').hidden = false; $('page').focus() }

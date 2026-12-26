@@ -3,11 +3,12 @@ import { scene, repos, motifs as standard } from './standard.js'
 import { lexique as lexiqueDepart, lireLexique } from './lexique.js'
 import { bornes } from './bornes.js'
 import { verifier } from './langage.js'
-import { lireMotifs, ecrireMotifs, donneImage } from './motifs.js'
+import { lireMotifs, ecrireMotifs, pourSouffleur } from './motifs.js'
 import { ecrireInstrument, ecrireSession } from './fichiers.js'
-import { avecVers, deplier as deplierMotif } from './texte.js'
+import { avecVers, ecrireImage, deplier as deplierMotif } from './texte.js'
 import { ouvrirScene } from './cadre.js'
-import { $, dire, bouton, glissiere, ecrit, sauver, date, accueillirInstruments } from './page.js'
+import { $, dire, bouton, glissiere, ecrit, sauver, date, accueillirFichiers } from './page.js'
+import { brancherImages } from './images.js'
 import { brancherSon } from './son.js'
 import * as moteurs from './moteurs.js'
 import { editeurPoeme, editeurCode, editeurMotif, texteDe, remplacer } from './ecriture.js'
@@ -62,7 +63,7 @@ async function jouer(code, { origine, vers, ajuste, montrer }) {
   const { ok, erreur } = await jouerScene(code, motifsLus(), montrer ? vers : '')
   noter('jouer', { origine, vers, modifiee: ajuste, texteMontre: !!montrer, code, reussi: ok, erreur })
   if (!ok) dire(erreur, { erreur: true })
-  else if ($('voix').className === 'erreur') dire('')
+  else if ($('voix').className === 'erreur' || /rien n’est joué/.test($('voix').textContent)) dire('')
   return ok
 }
 
@@ -121,7 +122,7 @@ async function soumettre(vers) {
   const ici = serie = { vers, liste: [], choisie: 0, arret: new AbortController() }
   noter('vers', { vers })
   if (!moteur) return dire('un souffleur est nécessaire pour traduire ce vers ·', { choix: [['choisir', choisirSouffleur]] })
-  const fonctions = motifsLus().filter(donneImage)
+  const fonctions = motifsLus().filter(pourSouffleur)
   const messages = moteurs.preparer({ vers, fonctions, lexique: sens(), courte: moteur.courte })
   const utilise = moteur
   noter('demande', { moteur: utilise.nom, envoye: messages })
@@ -201,14 +202,25 @@ function modifier() {
 }
 
 // ——— Son, prendre et rendre
-brancherSon(mesure => envoyer('son', { mesure }), actif => noter('son', { actif }))
+let ecoute = false
+brancherSon(mesure => envoyer('son', { mesure }), actif => { ecoute = actif; noter('son', { actif }) })
+
+// ——— Images : choisies à la main, jamais par un vers
+const images = brancherImages({ envoyer, noter, ecrire: nom => {
+  const { texte, place } = ecrireImage(texteDe(code), nom)
+  passer('code')
+  remplacer(code, texte, { anchor: place })
+} })
+
 const affichees = new Map()
 const limites = nom => {
   const [f, quoi] = nom.split('.')
   const b = bornes[f]?.args.find(p => p.nom === quoi)
   return b && b.min < b.max ? b : { min: -1, max: 1 }
 }
-function montrerLiaisons(liste) {
+// Sans source, une valeur liée au son ne bouge pas : rien à montrer, sauf si l’artiste la tient.
+function montrerLiaisons(toutes) {
+  const liste = toutes.filter(l => ecoute || l.prise)
   const vues = new Set(liste.map(l => l.cle))
   for (const [cle, l] of affichees) if (!vues.has(cle)) { l.dom.remove(); affichees.delete(cle) }
   for (const { cle, nom, valeur, prise } of liste) {
@@ -312,7 +324,7 @@ async function choisirNavigateur() {
   }
   ouverture = true
   try {
-    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), { fonctions: motifsLus().filter(donneImage), lexique: sens() }), 'navigateur')
+    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), { fonctions: motifsLus().filter(pourSouffleur), lexique: sens() }), 'navigateur')
     dire('le souffleur est prêt')
   } catch (e) {
     dire('souffleur du navigateur : ' + e.message, { erreur: true })
@@ -370,7 +382,7 @@ async function choisirHttp(quelle, connue) {
 }
 
 // ——— Fichiers
-const instrument = () => ecrireInstrument({ code: texteDe(code), motifs, lexique, moteur: sorte })
+const instrument = () => ecrireInstrument({ code: texteDe(code), motifs, lexique, moteur: sorte, images: images.liste() })
 let instrumentDepart = instrument()
 $('session').onclick = () => {
   deplier(false)
@@ -378,14 +390,15 @@ $('session').onclick = () => {
   garde = journal.length
   dire('la trace contient le poème et le code, en clair')
 }
-accueillirInstruments((lu, nom) => {
+accueillirFichiers((lu, nom) => {
   remplacer(code, lu.code)
   ;({ motifs, lexique } = lu)
+  images.remplacer(lu.images)
   instrumentDepart = instrument()
   noter('instrument', { nom })
   deplier(false)
   passer('code')
-})
+}, fichiers => { deplier(false); return images.ajouter(fichiers) })
 
 // ——— Reste de l’interface
 function deplier(oui) { $('suite').hidden = !oui; $('plus').setAttribute('aria-expanded', oui) }

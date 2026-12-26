@@ -2,7 +2,7 @@
 import { lireInstrument } from './fichiers.js'
 
 export const $ = id => document.getElementById(id)
-const TAILLE_MAX = 20 * 1024 * 1024
+const TAILLE_MAX = 100 * 1024 * 1024
 
 let silence
 export function dire(texte, { erreur = false, choix = [], reste = false } = {}) {
@@ -54,8 +54,8 @@ export function sauver(nom, contenu, type) {
 }
 export const date = () => new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', 'h')
 
-// Un instrument s’ouvre par le bouton ou en déposant le fichier. Rien n’est joué.
-export function accueillirInstruments(ouvrir) {
+// Un instrument s’ouvre par le bouton ou en déposant le fichier. Rien n’est joué. Les images déposées vont à ajouter.
+export function accueillirFichiers(ouvrir, ajouter) {
   const lire = async fichier => {
     try {
       if (fichier.size > TAILLE_MAX) throw Error('fichier trop lourd')
@@ -65,17 +65,23 @@ export function accueillirInstruments(ouvrir) {
       else dire('instrument ouvert, rien n’est joué')
     } catch (e) { dire(e.message, { erreur: true }) }
   }
+  const recevoir = async fichiers => {
+    const images = fichiers.filter(f => f.type.startsWith('image/')), autre = fichiers.find(f => !images.includes(f))
+    if (autre) await lire(autre)
+    if (images.length) await ajouter(images)
+  }
   $('ouvrir').addEventListener('click', () => {
     const choix = document.createElement('input')
     choix.type = 'file'
-    choix.accept = '.glurdy'
-    choix.onchange = () => choix.files[0] && lire(choix.files[0])
+    choix.accept = '.glurdy,image/*'
+    choix.multiple = true
+    choix.onchange = () => recevoir([...choix.files])
     choix.click()
   })
   addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files')) e.preventDefault() })
   addEventListener('drop', e => {
     if (!e.dataTransfer.files.length) return
     e.preventDefault()
-    lire(e.dataTransfer.files[0])
+    recevoir([...e.dataTransfer.files])
   }, true)
 }

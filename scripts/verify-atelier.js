@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { lexique, montrer } from '../src/recital/lexique.js'
-import { OPTIONS, attendre, coller } from './verify-recital.js'
+import { OPTIONS, attendre, coller, ajouterImages } from './verify-recital.js'
 
 export async function verifierAtelier(built, root, executablePath) {
   const browser = await chromium.launch({ executablePath, args: OPTIONS })
@@ -61,6 +61,19 @@ export async function verifierAtelier(built, root, executablePath) {
     }
     assert(montrees >= 51, 'fonctions montrées : ' + montrees)
 
+    // Des images : ajoutées, l’une écrite dans la scène et jouée, puis retirée.
+    await page.click('[data-mode=scene-depart]')
+    await ajouterImages(page, { rouge: '#f00', verte: '#0f0' })
+    await coller(page, 'solid(0, 0, 1).out(o1)\nsrc(o1).out(o0)')
+    await page.locator('#vignettes').getByText('verte').click()
+    await page.keyboard.press('Control+Shift+Enter')
+    await attendre(page, c => c[1] > 200 && c[2] < 30)
+    await page.getByRole('button', { name: 'retirer verte' }).click()
+    await page.keyboard.press('Control+Shift+Enter')
+    await page.waitForFunction(() => /image inconnue : verte/.test(document.querySelector('#voix').textContent))
+    await page.locator('#vignettes').getByText('ok').click()
+    await page.click('[data-mode=lexique]')
+
     // Une faute se signale, l’enregistrement reste possible
     await coller(page, 'pixelate : neige\ninconnue : x')
     await page.keyboard.press('Escape')
@@ -70,7 +83,9 @@ export async function verifierAtelier(built, root, executablePath) {
     const [fichier] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
     const chemin = await fichier.path()
     const instrument = JSON.parse(readFileSync(chemin, 'utf8'))
-    assert.equal(instrument.version, 6)
+    assert.equal(instrument.version, 7)
+    assert.deepEqual(instrument.images.map(i => i.nom), ['rouge'])
+    assert.match(instrument.images[0].donnees, /^data:image\/webp;base64,/)
     assert.equal(instrument.lexique, 'pixelate : neige')
 
     // Le même choix de source et le même réglage que dans Récital
