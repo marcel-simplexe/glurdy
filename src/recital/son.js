@@ -1,4 +1,4 @@
-// Le son reste dans Live, d’où qu’il vienne. La scène ne reçoit que les mesures de volume par bande.
+// Le son reste dans Récital, d’où qu’il vienne. La scène ne reçoit que les mesures de volume par bande.
 import Meyda from 'meyda'
 import { $, dire, bouton, glissiere } from './page.js'
 
@@ -16,9 +16,9 @@ const partagePossible = () => !!navigator.mediaDevices.getSupportedConstraints()
 const capterEntree = id => navigator.mediaDevices.getUserMedia({ video: false, audio: id ? { ...brut, deviceId: { exact: id } } : brut })
 async function capterPartage() {
   const controller = window.CaptureController && new CaptureController()
-  controller?.setFocusBehavior('no-focus-change') // rester dans Live, sans passer à l’onglet partagé
+  controller?.setFocusBehavior('no-focus-change') // rester dans Récital, sans passer à l’onglet partagé
   const flux = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: brut, systemAudio: 'include', selfBrowserSurface: 'exclude', controller })
-  // Le navigateur impose de partager aussi l’image. Live n’en fait rien et la coupe aussitôt.
+  // Le navigateur impose de partager aussi l’image. Récital n’en fait rien et la coupe aussitôt.
   for (const piste of flux.getVideoTracks()) { piste.stop(); flux.removeTrack(piste) }
   if (!flux.getAudioTracks().length) throw Error('le partage ne contient pas de son. Recommencer en cochant le partage du son')
   return flux

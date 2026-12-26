@@ -40,7 +40,7 @@ test('un dossier de src donne un HTML, sans sortie partielle en cas d’échec',
   const cwd = sources(t)
   cpSync(cwd + '/src/temoin', cwd + '/src/autre', { recursive: true })
   assert.equal(run('build', cwd).status, 0)
-  assert.deepEqual(readdirSync(cwd + '/dist'), ['autre.html', 'live.html', 'studio.html', 'temoin.html'])
+  assert.deepEqual(readdirSync(cwd + '/dist'), ['atelier.html', 'autre.html', 'recital.html', 'temoin.html'])
   rmSync(cwd + '/dist', { recursive: true })
   rmSync(cwd + '/src/temoin/check.js')
   assert.equal(run('build', cwd).status, 1)
@@ -59,12 +59,12 @@ test('distribution exacte, refus des altérations et des fichiers en trop', asyn
   await assert.rejects(inspect(dir), /extra/)
 })
 
-test('live.html embarque ses bibliothèques, leurs notices et une politique par empreintes', async () => {
-  const live = (await inspect('dist')).live.toString()
-  for (const nom of ['hydra-synth 1.4.0', 'meyda', '@wllama/wllama', '@codemirror/view', 'fflate']) assert(live.includes(nom), nom)
-  const politique = live.match(/Content-Security-Policy" content="([^"]*)/)[1]
+test('recital.html embarque ses bibliothèques, leurs notices et une politique par empreintes', async () => {
+  const recital = (await inspect('dist')).recital.toString()
+  for (const nom of ['hydra-synth 1.4.0', 'meyda', '@wllama/wllama', '@codemirror/view', 'fflate']) assert(recital.includes(nom), nom)
+  const politique = recital.match(/Content-Security-Policy" content="([^"]*)/)[1]
   const scripts = politique.match(/script-src ([^;]*)/)[1]
   assert.equal(scripts.match(/'sha256-/g).length, 2)
   assert(!scripts.includes('unsafe-inline'))
-  assert(!live.includes('{{'))
+  assert(!recital.includes('{{'))
 })

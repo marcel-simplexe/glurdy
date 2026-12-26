@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { avecVers } from '../src/live/texte.js'
-import { motifs } from '../src/live/standard.js'
+import { avecVers } from '../src/recital/texte.js'
+import { motifs } from '../src/recital/standard.js'
 
 const connus = [...motifs.map(m => ({ nom: m.nom, parametres: [], corps: m.code })),
   { nom: 'houle', parametres: [{ nom: 'h', min: 0, max: 2 }], corps: 'src(o1).scale(h).out()' },

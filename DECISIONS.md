@@ -9,8 +9,9 @@ Elles priment sur tous les documents antérieurs.
 | Choix | Raison | Ce qui ferait changer d’avis |
 |---|---|---|
 | Glurdy est hors Cadastre. | Non communiquée. | Une décision contraire du créateur du logiciel. |
-| Trois HTML : Studio prépare, Live joue et projette, Archives relit et monte. Aucun passage de l’un à l’autre pendant un set. | Chaque fichier reste simple, et le set ne dépend que de Live. | Un besoin de scène qui exige Studio ou Archives en plein jeu. |
-| Deux fichiers d’échange versionnés : instrument `.glurdy`, de Studio vers Live ; session `.zip`, de Live vers Archives, qui contient l’instrument de départ et de fin. Live n’enregistre pas d’instrument à part. | Les trois HTML peuvent évoluer séparément. Un motif trouvé en jouant ne se perd pas, et l’instrument de départ reste intact. | Un échange nécessaire dans un autre sens. |
+| Trois HTML : Atelier prépare, Récital joue et projette, Écho relit et monte. Aucun passage de l’un à l’autre pendant un set. | Chaque fichier reste simple, et le set ne dépend que de Récital. | Un besoin de scène qui exige Atelier ou Écho en plein jeu. |
+| Leurs noms à l’écran : glurdy/atelier, glurdy/récital et glurdy/écho, en petit en bas à droite et dans l’onglet, jamais dans la projection. En anglais : atelier, recital, echo. Les fichiers portent ces noms sans accent. Ils s’appelaient Studio, Live et Archives, noms qui restent dans [archive/](archive/README.md) et dans l’historique. | Des mots courants, liés à la musique et à la poésie, les mêmes dans les deux langues. | Un nom mal compris par les artistes. |
+| Deux fichiers d’échange versionnés : instrument `.glurdy`, d’Atelier vers Récital ; session `.zip`, de Récital vers Écho, qui contient l’instrument de départ et de fin. Récital n’enregistre pas d’instrument à part. | Les trois HTML peuvent évoluer séparément. Un motif trouvé en jouant ne se perd pas, et l’instrument de départ reste intact. | Un échange nécessaire dans un autre sens. |
 | Hydra et les bibliothèques sont dans les HTML, qui s’ouvrent hors ligne. | Pouvoir jouer sans réseau ni installation. | Un fichier trop lourd pour s’ouvrir confortablement. |
 | Licence GNU AGPL, version 3 ou ultérieure. La variante a été choisie par délégation du créateur du logiciel. | Hydra, embarqué, est sous AGPL version 3. « Ou ultérieure » évite un blocage si une dépendance change de version. | Le remplacement d’Hydra, ou la volonté de figer les conditions actuelles. |
 | Moteur d’interprétation au choix : navigateur, machine ou distant. On joue aussi sans modèle. | Les postes, les budgets et les exigences de confidentialité diffèrent. | Un moteur inutilisable sur scène, ou trop coûteux à maintenir. |
@@ -18,26 +19,26 @@ Elles priment sur tous les documents antérieurs.
 | La clé API reste en mémoire, jamais dans un fichier. | Un instrument ou une session se transmet, une clé non. | Aucun cas identifié. |
 | En distant, Glurdy annonce ce qui est envoyé et à qui. | Le poème et les notes sont privés. | Aucun cas identifié. |
 | Le modèle n’écrit que des appels à une liste fermée : fonctions Hydra autorisées et motifs de l’artiste, avec nom, réglages bornés et description. Toute sortie est vérifiée avant exécution. | Une sortie de modèle n’est pas digne de confiance. | Une liste trop pauvre pour des motifs intéressants. On l’élargirait, sans lever la vérification. |
-| Les fonctions visuelles d’Hydra sont autorisées au modèle, avec `out()` et dans des [bornes fixées](src/live/bornes.js). `sum()` est écartée. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie. | Ne pas appauvrir les motifs par avance. `sum()` ne fonctionne pas dans `hydra-synth` 1.4.0. Les autres exclusions évitent d’introduire du code, du réseau ou une capture. | Des images illisibles ou trop sages : on ajuste les bornes. |
+| Les fonctions visuelles d’Hydra sont autorisées au modèle, avec `out()` et dans des [bornes fixées](src/recital/bornes.js). `sum()` est écartée. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie. | Ne pas appauvrir les motifs par avance. `sum()` ne fonctionne pas dans `hydra-synth` 1.4.0. Les autres exclusions évitent d’introduire du code, du réseau ou une capture. | Des images illisibles ou trop sages : on ajuste les bornes. |
 | L’artiste peut faire entrer son vers dans l’image en le jouant. Le texte est pris dans l’image et transformé par le motif, dans la police du code. | Le vers devient matière, et rien n’est montré au public sans être demandé. | Des vers trop peu lisibles en jeu. |
-| Le langage et la grammaire de l’artiste se créent dans Studio, jamais dans Live. Pour enrichir un instrument à partir d’un set, l’artiste rejouera la trace dans Archives et y retrouvera ce qu’il veut ajouter. | Live ne sert qu’à jouer. | Un besoin de scène que Studio et Archives ne couvrent pas. |
+| Le langage et la grammaire de l’artiste se créent dans Atelier, jamais dans Récital. Pour enrichir un instrument à partir d’un set, l’artiste rejouera la trace dans Écho et y retrouvera ce qu’il veut ajouter. | Récital ne sert qu’à jouer. | Un besoin de scène qu’Atelier et Écho ne couvrent pas. |
 | L’artiste choisit la source sous « son » : une entrée audio, ou le son d’un onglet ou de l’ordinateur si le navigateur le permet. | Un son pris directement est plus net qu’un micro dans la salle. | Un choix trop long en jeu. |
 | À l’ouverture d’une source, un réglage sans code vaut pour toute la scène. Le lien entre le son et une image précise s’écrit toujours dans le motif. | La force du son dépend de la source, pas du poème. | Un réglage qui gêne le jeu. |
-| Archives n’est pas développé pour l’instant. | Décision du créateur du logiciel. | Sa décision contraire. |
-| Glurdy n’ajoute aucune fonction à Hydra. `vers()` et `son()`, d’abord ajoutées, sont retirées. L’artiste peut composer ses propres fonctions dans Studio. Tout script Hydra fonctionne tel quel. | Un seul langage à connaître, et un code qui se partage avec Hydra. | Une décision contraire du créateur du logiciel. |
+| Écho n’est pas développé pour l’instant. | Décision du créateur du logiciel. | Sa décision contraire. |
+| Glurdy n’ajoute aucune fonction à Hydra. `vers()` et `son()`, d’abord ajoutées, sont retirées. L’artiste peut composer ses propres fonctions dans Atelier. Tout script Hydra fonctionne tel quel. | Un seul langage à connaître, et un code qui se partage avec Hydra. | Une décision contraire du créateur du logiciel. |
 | Le modèle peut écrire un motif lié au son, sous la même vérification que les autres. | Le son traverse l’image. | Des motifs sonores incontrôlables en jeu. |
 | L’artiste peut prendre à la main une valeur pilotée par le son, puis la lui rendre. **Essentiel**, selon le créateur du logiciel. | L’artiste reste l’interprète, y compris face à la musique. | Aucun cas identifié. |
-| L’instrument standard contient une scène et huit motifs nommés : marée, nuit, brume, orage, braise, verre, souffle, mémoire ([code](src/live/standard.js)). La scène vit dans `o1`, le motif la transforme vers `o0`. Un motif remplace le précédent. | Jouer dès l’ouverture. La scène continue sous le motif. | Un besoin fréquent de cumuler les motifs. |
-| La simplicité et l’immédiateté sont un [principe d’interface](VISION.md#principes-stables), pour Live comme pour Studio. Live a une interface à la Hydra : vers, motif, jouer. | L’écran est un lieu de jeu. | Aucun cas identifié. |
+| L’instrument standard contient une scène et huit motifs nommés : marée, nuit, brume, orage, braise, verre, souffle, mémoire ([code](src/recital/standard.js)). La scène vit dans `o1`, le motif la transforme vers `o0`. Un motif remplace le précédent. | Jouer dès l’ouverture. La scène continue sous le motif. | Un besoin fréquent de cumuler les motifs. |
+| La simplicité et l’immédiateté sont un [principe d’interface](VISION.md#principes-stables), pour Récital comme pour Atelier. Récital a une interface à la Hydra : vers, motif, jouer. | L’écran est un lieu de jeu. | Aucun cas identifié. |
 | Les règles de développement habituelles du créateur du logiciel pour ses outils HTML ne s’appliquent pas à Glurdy. | Glurdy répond à d’autres contraintes. | Une décision contraire du créateur du logiciel. |
-| Dans Studio, chaque artiste crée sa propre grammaire autour des fonctions d’Hydra. Le vocabulaire d’Hydra reste entier. Un [lexique de départ](src/live/lexique.js) dit ce que chaque fonction évoque, et l’artiste le réécrit. | Le sens d’un motif appartient à qui le joue. | Aucun cas identifié. |
-| Les mots de l’écran disent l’intention poétique. Un seul chemin et un seul mot pour ce qui se joue : le vers est traduit en motif, le motif joué va dans l’écran « motif ». Les mots : vers, motif, jouer, lexique, souffleur, trace. L’aide et le choix du souffleur disent qu’il s’agit d’un modèle de langage, et Live annonce toujours ce qui part et à qui. | Prolonger le livecoding vers l’écriture générative, sans vocabulaire technique ni masquer l’IA. | Un mot mal compris par les artistes. |
-| Un vers écrit en langage naturel est traduit en code par le souffleur, qui peut employer les motifs composés dans Studio. L’artiste modifie le code avant de le jouer. Aucun mot ne déclenche un motif automatiquement : les correspondances entre mots et motifs sont retirées. | Le langage naturel n’a d’intérêt que pour ce que le modèle interprète. Une troisième écriture, ni vers ni code, compliquait l’instrument. | Un jeu sans modèle qui manquerait de propositions. |
-| Les motifs et le lexique s’écrivent seulement dans Studio. Live s’en sert et les transporte sans les montrer. | Studio prépare, Live joue. | Un besoin de les retoucher en plein set. |
+| Dans Atelier, chaque artiste crée sa propre grammaire autour des fonctions d’Hydra. Le vocabulaire d’Hydra reste entier. Un [lexique de départ](src/recital/lexique.js) dit ce que chaque fonction évoque, et l’artiste le réécrit. | Le sens d’un motif appartient à qui le joue. | Aucun cas identifié. |
+| Les mots de l’écran disent l’intention poétique. Un seul chemin et un seul mot pour ce qui se joue : le vers est traduit en motif, le motif joué va dans l’écran « motif ». Les mots : vers, motif, jouer, lexique, souffleur, trace. L’aide et le choix du souffleur disent qu’il s’agit d’un modèle de langage, et Récital annonce toujours ce qui part et à qui. | Prolonger le livecoding vers l’écriture générative, sans vocabulaire technique ni masquer l’IA. | Un mot mal compris par les artistes. |
+| Un vers écrit en langage naturel est traduit en code par le souffleur, qui peut employer les motifs composés dans Atelier. L’artiste modifie le code avant de le jouer. Aucun mot ne déclenche un motif automatiquement : les correspondances entre mots et motifs sont retirées. | Le langage naturel n’a d’intérêt que pour ce que le modèle interprète. Une troisième écriture, ni vers ni code, compliquait l’instrument. | Un jeu sans modèle qui manquerait de propositions. |
+| Les motifs et le lexique s’écrivent seulement dans Atelier. Récital s’en sert et les transporte sans les montrer. | Atelier prépare, Récital joue. | Un besoin de les retoucher en plein set. |
 | Le code de l’artiste reste libre. Une proposition qu’il modifie devient son code et n’est plus limitée à la liste fermée. | Glurdy prolonge la pratique d’Hydra. | Aucun cas identifié. |
 | Un vers propose, l’artiste choisit, corrige et joue. Rien ne part tout seul. | L’artiste reste l’interprète. | Aucun cas identifié. |
 
-### Premier live.html
+### Premier recital.html
 
 Il contient : vers, propositions, Jouer, code direct, fenêtre de projection, réaction au son, prendre et rendre une valeur pilotée par le son, journal de session exportable. Rien d’autre n’est promis. Il s’ouvre sur un instrument standard intégré, jusqu’à l’ouverture d’un autre.
 
@@ -45,18 +46,18 @@ Il contient : vers, propositions, Jouer, code direct, fenêtre de projection, r�
 
 Pris pendant la construction, sans avis du créateur du logiciel. Ils se changent facilement.
 
-| Sujet | Choix fait dans Live 0.1.0 |
+| Sujet | Choix fait dans Récital 0.1.0 |
 |---|---|
 | Durée et son écrits par le modèle | `[a, b].fast(vitesse).smooth()` et `a0(force, départ)` à `a3`, écritures natives d’Hydra. Répond provisoirement à la question 4. |
 | Prendre et rendre | Glisser sur la valeur affichée, ou les flèches du clavier. Retour au son en 1,5 seconde. Répond provisoirement à la question 5. |
 | Réglage du son | Sensibilité, silence, douceur, sur les valeurs à glisser déjà connues, avec quatre barres pour `a0` à `a3`. Retenu par source tant que la page est ouverte, absent de l’instrument et de la trace. |
-| Propositions | Jusqu’à quatre, affichées une par une. Sans souffleur, Live propose d’en choisir un. |
+| Propositions | Jusqu’à quatre, affichées une par une. Sans souffleur, Récital propose d’en choisir un. |
 | Envoi au modèle | Entrée soumet le vers. Partent : ce vers, le nom, la phrase et les réglages de tous les motifs, le lexique et la liste des fonctions. Ne partent pas : le code des motifs, le reste du poème. En distant, le destinataire reste affiché dans « souffleur ». |
-| Studio | Trois textes sur l’image : scène de départ, motifs, lexique. Chacun s’essaie avec Ctrl + Entrée. Sur une ligne du lexique, Studio montre ce que fait la fonction. |
-| Lexique | Live emploie celui de l’instrument ouvert, ou celui de départ. Il oriente le modèle sans changer ce qui lui est permis. |
+| Atelier | Trois textes sur l’image : scène de départ, motifs, lexique. Chacun s’essaie avec Ctrl + Entrée. Sur une ligne du lexique, Atelier montre ce que fait la fonction. |
+| Lexique | Récital emploie celui de l’instrument ouvert, ou celui de départ. Il oriente le modèle sans changer ce qui lui est permis. |
 | Changer de moteur | Possible à tout moment. En cas de panne, le code et les motifs joués par leur nom continuent. |
 | Modifier un motif | « modifier » ouvre la proposition dans l’écran « motif » sans la jouer. |
-| Nommer un motif | Dans Studio seulement. Live n’a pas de bouton pour cela : chercher un nom interrompt le jeu, et la trace conserve les propositions et le code joué. |
+| Nommer un motif | Dans Atelier seulement. Récital n’a pas de bouton pour cela : chercher un nom interrompt le jeu, et la trace conserve les propositions et le code joué. |
 | Motif joué | Il remplace le précédent dans le code, sous la ligne `// motif`. |
 | Moteur du navigateur | Qwen2.5-Coder 1.5B par `@wllama/wllama` 4.1.0, sur la carte graphique si le navigateur le permet. |
 | Exports | L’instrument et la session sont en clair. |
@@ -85,7 +86,7 @@ Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les
 
 ### Avec le code existant
 
-4. La page témoin et sa politique de sécurité interdisent toute connexion, et la fabrication refuse toute adresse web dans les sources. C’est juste pour le témoin. Live permet des connexions sécurisées, puisque l’artiste choisit son service et ses bibliothèques. Le contrôle des sources demeure, et `verify` compte les requêtes.
+4. La page témoin et sa politique de sécurité interdisent toute connexion, et la fabrication refuse toute adresse web dans les sources. C’est juste pour le témoin. Récital permet des connexions sécurisées, puisque l’artiste choisit son service et ses bibliothèques. Le contrôle des sources demeure, et `verify` compte les requêtes.
 5. *Levée* : la fabrication embarque Hydra, les bibliothèques et leurs notices.
 6. Le [banc de lecture](essais/lecture/README.md) met les poids dans un HTML de 847 Mo et ne laisse au modèle que l’ordre de deux gestes. Il ne préfigure ni le chargement ni la génération décidés.
 7. Les gestes de ce banc durent dans le temps, et les anciens documents écrivaient `vj.to({ angle: 0.4 }, 8)`. La durée s’écrit maintenant avec Hydra seul.
@@ -96,14 +97,14 @@ Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les
 Lecture technique, pas un avis juridique.
 
 9. **Hydra.** Le paquet déclare « AGPL » sans préciser la version, et joint le texte de la version 3. Il ne dit pas si une version ultérieure est permise. Par prudence, un HTML qui contient Hydra se distribue sous la version 3.
-10. **Distribution.** Fournir un HTML qui contient Hydra oblige à donner accès au code source correspondant et aux notices. Live les porte sous « aide », avec l’adresse du dépôt.
+10. **Distribution.** Fournir un HTML qui contient Hydra oblige à donner accès au code source correspondant et aux notices. Récital les porte sous « aide », avec l’adresse du dépôt.
 11. **Bibliothèques des bancs.** Three.js, wllama et les dépendances d’Hydra sont sous MIT ou ISC, le découpeur de texte de Hugging Face sous Apache 2.0. Aucune incompatibilité connue avec l’AGPL-3.0.
 12. **Modèles.** Qwen2.5-Coder 0.5B et 1.5B sont sous Apache 2.0. **La version 3B est sous licence de recherche Qwen**, qui exclut l’usage commercial sans accord : avis, ne pas la proposer par défaut. Les poids restent sous leur propre licence, puisqu’ils ne sont pas dans les HTML.
 13. **E5.** Le modèle d’origine est sous MIT, mais la conversion utilisée dans le banc ne déclare aucune licence.
 
 ## Questions ouvertes
 
-Les numéros sont stables : une question tranchée disparaît sans décaler les autres. Les questions 4, 5, 9, 13, 14 et 15 ont une réponse provisoire dans Live, à confirmer en jouant.
+Les numéros sont stables : une question tranchée disparaît sans décaler les autres. Les questions 4, 5, 9, 13, 14 et 15 ont une réponse provisoire dans Récital, à confirmer en jouant.
 
 | N° | Question | Ce que l’on sait | Ce qui permettrait de trancher |
 |---|---|---|---|
@@ -113,10 +114,10 @@ Les numéros sont stables : une question tranchée disparaît sans décaler les 
 | 8 | Le modèle peut-il répondre au sens du vers ? | Non démontré. | Une comparaison à l’aveugle entre propositions du bon vers et d’un autre. |
 | 9 | Combien de propositions ? | Quatre dans l’essai. Leur durée s’additionne si elles sont produites à la suite. | L’attente acceptable en jeu, mesurée. |
 | 10 | L’image reste-t-elle fluide pendant l’interprétation ? Quel seuil retenir ? | Aucune mesure sur un poste de scène. | Des mesures sur le poste de l’artiste, son et projection actifs. |
-| 11 | Quelle vitesse dans le navigateur ? | Lente sur un processeur seul ([mesures](essais/RESULTATS.md#live-010)). Un fichier local n’a pas accès au calcul sur plusieurs fils. | Une mesure avec une vraie carte graphique. |
+| 11 | Quelle vitesse dans le navigateur ? | Lente sur un processeur seul ([mesures](essais/RESULTATS.md#récital-010)). Un fichier local n’a pas accès au calcul sur plusieurs fils. | Une mesure avec une vraie carte graphique. |
 | 12 | Faut-il présélectionner par le sens (E5) les motifs montrés au modèle ? | Tous partent à chaque vers, ce qui pèsera sur un grand répertoire. Un second modèle alourdit l’instrument. | Un répertoire réel devenu trop long pour le petit modèle. |
 | 13 | Le moteur peut-il changer pendant un set ? Que faire s’il tombe en panne ? | L’ancien cadrage le verrouillait. Sans modèle, le jeu continue. | Le choix du créateur du logiciel. |
 | 14 | En distant, faut-il un accord à chaque envoi, ou un accord par set ? Quels services ? | L’annonce est décidée, pas sa forme. | Un essai en situation, et la vérification que chaque service accepte un appel depuis un fichier local. |
 | 15 | Quelle technique d’isolation et quelle fenêtre de projection ? | Un premier essai d’isolation est encourageant, incomplet. | Un prototype avec Three.js, micro et deux écrans. |
 | 16 | Quels navigateurs prendre en charge ? | Seul Chromium 143 a été essayé, sans interface. | Des essais sur les postes visés. |
-| 17 | Que doit produire Archives : poème, PDF, relecture autonome ? | L’ancien cadrage prévoyait les trois. Rien n’est repris d’office. | Le choix du créateur du logiciel, après le premier Live. |
+| 17 | Que doit produire Écho : poème, PDF, relecture autonome ? | L’ancien cadrage prévoyait les trois. Rien n’est repris d’office. | Le choix du créateur du logiciel, après le premier Récital. |

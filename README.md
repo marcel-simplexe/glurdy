@@ -22,19 +22,19 @@ Le mot garde d’autres échos. *Gurdy* désigne en anglais une [manivelle](http
 
 ## État réel
 
-**Un premier `studio.html` prépare un instrument, un premier `live.html` le joue**, en version 0.1.0. Ils ont passé des contrôles automatiques dans un seul navigateur, avec un micro simulé et un rendu sans carte graphique. Ils n’ont encore été ni essayés sur scène, ni jugés par une ou un artiste. Archives n’existe pas.
+**Un premier `atelier.html` prépare un instrument, un premier `recital.html` le joue**, en version 0.1.0. Ils ont passé des contrôles automatiques dans un seul navigateur, avec un micro simulé et un rendu sans carte graphique. Ils n’ont encore été ni essayés sur scène, ni jugés par une ou un artiste. Écho n’existe pas.
 
 Le dépôt contient :
 
-- `live.html`, dont le [contenu est fixé](DECISIONS.md#premier-livehtml) ;
-- `studio.html`, où s’écrivent la scène de départ, les motifs et le lexique ;
+- `recital.html`, dont le [contenu est fixé](DECISIONS.md#premier-recitalhtml) ;
+- `atelier.html`, où s’écrivent la scène de départ, les motifs et le lexique ;
 - une page témoin, qui vérifie la chaîne de fabrication d’un HTML autonome. Ce n’est pas une version de Glurdy ;
 - des [essais](essais/RESULTATS.md) sur le moteur d’image et sur l’interprétation d’un vers ;
 - les documents qui cadrent la suite.
 
 ## Prochaine étape
 
-Essayer Studio et Live sur un vrai poste, avec du son et un second écran, puis corriger. Les [questions ouvertes](DECISIONS.md#questions-ouvertes) listent ce que cet essai peut trancher.
+Essayer Atelier et Récital sur un vrai poste, avec du son et un second écran, puis corriger. Les [questions ouvertes](DECISIONS.md#questions-ouvertes) listent ce que cet essai peut trancher.
 
 ## Usage
 
@@ -44,12 +44,12 @@ Sous Linux x86-64, avec la version de Node indiquée dans `.node-version`, depui
 ./scripts/prepare   # contrôle les sources, installe les outils de test
 ./scripts/build     # fabrique un HTML par dossier de src/
 ./scripts/test      # contrôle la fabrication, le langage, les fichiers et les documents
-./scripts/verify    # joue Studio, Live et la page témoin dans un navigateur
+./scripts/verify    # joue Atelier, Récital et la page témoin dans un navigateur
 ```
 
-**Pour jouer** : ouvrir `dist/live.html` par un double-clic et choisir un « souffleur », le modèle de langage. Écrire un vers comme « La marée monte dans la nuit », puis Entrée : il propose des motifs, à corriger si besoin et à jouer avec Ctrl + Entrée. Sans souffleur, on écrit le code dans « motif ». Le reste est dans « plus », puis « aide ».
+**Pour jouer** : ouvrir `dist/recital.html` par un double-clic et choisir un « souffleur », le modèle de langage. Écrire un vers comme « La marée monte dans la nuit », puis Entrée : il propose des motifs, à corriger si besoin et à jouer avec Ctrl + Entrée. Sans souffleur, on écrit le code dans « motif ». Le reste est dans « plus », puis « aide ».
 
-**Pour préparer** : ouvrir `dist/studio.html`, écrire, essayer avec Ctrl + Entrée, enregistrer, puis ouvrir le fichier `.glurdy` dans Live.
+**Pour préparer** : ouvrir `dist/atelier.html`, écrire, essayer avec Ctrl + Entrée, enregistrer, puis ouvrir le fichier `.glurdy` dans Récital.
 
 L’intégration continue lance les mêmes commandes sur chaque demande de fusion et joint le résultat. Les bancs d’essai lourds se lancent à part, selon leur propre notice.
 

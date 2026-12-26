@@ -1,7 +1,7 @@
 import Hydra from 'hydra-synth'
-import { bornes } from '../../src/live/bornes.js'
+import { bornes } from '../../src/recital/bornes.js'
 import { vers } from './duree.js'
-import { scene, repos, motifs } from '../../src/live/standard.js'
+import { scene, repos, motifs } from '../../src/recital/standard.js'
 
 const el = id => document.getElementById(id)
 const canvas = document.querySelector('canvas')

@@ -9,12 +9,13 @@ button:hover, button[aria-pressed=true], button[aria-current=true] { background:
 header { position: fixed; inset: 1rem 1.25rem auto; display: flex; justify-content: space-between; gap: 1rem; z-index: 2; pointer-events: none }
 nav { display: flex; flex-wrap: wrap; gap: .35rem; pointer-events: auto }
 #suite { position: fixed; top: 3.2rem; right: 1.25rem; z-index: 2; flex-direction: column; align-items: flex-end }
-header, #suite, #voix { transition: opacity .6s }
-.ecrit header, .ecrit #suite { opacity: .15 }
+#nom { position: fixed; right: 1.25rem; bottom: 1rem; z-index: 2; margin: 0; padding: 0 .5rem; color: #ddd; background: rgba(0, 0, 0, .55); pointer-events: none }
+header, #suite, #voix, #nom { transition: opacity .6s }
+.ecrit header, .ecrit #suite, .ecrit #nom { opacity: .15 }
 main > div { position: fixed; inset: 4.2rem 1.25rem 5rem; display: none }
 main > div.vu { display: block }
-.nu main, .nu header, .nu #suite, .nu footer { visibility: hidden }
-footer { position: fixed; inset: auto 1.25rem 1rem; z-index: 2; pointer-events: none }
+.nu main, .nu header, .nu #suite, .nu footer, .nu #nom { visibility: hidden }
+footer { position: fixed; inset: auto 12rem 1rem 1.25rem; z-index: 2; pointer-events: none }
 footer > * { pointer-events: auto }
 #voix { margin: 0; width: fit-content; max-width: 100%; background: rgba(0, 0, 0, .55); padding: 0 .5rem; overflow-wrap: anywhere }
 #voix:empty { display: none }
@@ -33,5 +34,5 @@ footer > * { pointer-events: auto }
 .liaison button { background: none; text-decoration: underline; padding: 0 0 0 .6rem }
 #page { position: fixed; inset: 0; z-index: 3; overflow: auto; background: rgba(0, 0, 0, .9); padding: 2rem 1.25rem; cursor: pointer }
 #page pre { font: inherit; white-space: pre-wrap; margin: 0; max-width: 46rem }
-@media (max-width: 640px) { main > div { inset: 6.4rem .75rem 5rem } header { inset: .75rem .75rem auto } }
-@media (prefers-reduced-motion: reduce) { header, #suite, #voix { transition: none } }
+@media (max-width: 640px) { #nom { display: none } footer { right: 1.25rem } main > div { inset: 6.4rem .75rem 5rem } header { inset: .75rem .75rem auto } }
+@media (prefers-reduced-motion: reduce) { header, #suite, #voix, #nom { transition: none } }

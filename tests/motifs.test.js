@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { unzipSync, strFromU8 } from 'fflate'
-import { lireMotifs, ecrireMotifs, nommer, convertirFiches, motifA } from '../src/live/motifs.js'
-import { ecrireInstrument, lireInstrument, ecrireSession } from '../src/live/fichiers.js'
-import { lexique, lireLexique, separer, montrer } from '../src/live/lexique.js'
-import { bornes } from '../src/live/bornes.js'
-import { consigne, grammaire, verifier } from '../src/live/langage.js'
-import { motifs } from '../src/live/standard.js'
+import { lireMotifs, ecrireMotifs, nommer, convertirFiches, motifA } from '../src/recital/motifs.js'
+import { ecrireInstrument, lireInstrument, ecrireSession } from '../src/recital/fichiers.js'
+import { lexique, lireLexique, separer, montrer } from '../src/recital/lexique.js'
+import { bornes } from '../src/recital/bornes.js'
+import { consigne, grammaire, verifier } from '../src/recital/langage.js'
+import { motifs } from '../src/recital/standard.js'
 
 const NOTES = 'Vos notes sont devenues les phrases de vos motifs : le souffleur les lira.'
 
@@ -97,7 +97,7 @@ test('un autre lexique remplace celui de départ', () => {
   assert.deepEqual(separer('mer : x\nosc().out()\n'), { fiches: 'mer : x\nosc().out()\n', lexique: '' })
 })
 
-test('Studio trouve le motif sous le curseur et montre chaque fonction du lexique', () => {
+test('Atelier trouve le motif sous le curseur et montre chaque fonction du lexique', () => {
   const texte = 'motif mer : note\nosc().out()\n\nmotif houle(h 0..2, v -1..1) : x\nosc(h).out(o0)\n'
   assert.equal(motifA(texte, 1), 'mer()')
   assert.equal(motifA(texte, 5), 'houle(1, 0)')

@@ -1,16 +1,16 @@
-// Contrôle de studio.html, puis de son instrument ouvert dans live.html.
+// Contrôle d’atelier.html, puis de son instrument ouvert dans recital.html.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
-import { lexique, montrer } from '../src/live/lexique.js'
-import { OPTIONS, attendre, coller } from './verify-live.js'
+import { lexique, montrer } from '../src/recital/lexique.js'
+import { OPTIONS, attendre, coller } from './verify-recital.js'
 
-export async function verifierStudio(built, root, executablePath) {
+export async function verifierAtelier(built, root, executablePath) {
   const browser = await chromium.launch({ executablePath, args: OPTIONS })
   const erreurs = []
   const ouvrir = async nom => {
-    const file = root + '/' + nom + ' pour studio.html'
+    const file = root + '/' + nom + ' pour atelier.html'
     writeFileSync(file, built[nom])
     const page = await browser.newPage({ viewport: { width: 640, height: 360 } })
     page.setDefaultTimeout(8000)
@@ -21,7 +21,8 @@ export async function verifierStudio(built, root, executablePath) {
     return page
   }
   try {
-    const page = await ouvrir('studio')
+    const page = await ouvrir('atelier')
+    assert.equal(await page.locator('#nom').textContent(), 'glurdy/atelier')
     await attendre(page, c => c.some(v => v > 20))
     const texte = m => page.locator('#' + m + ' .cm-content')
     const voix = page.locator('#voix')
@@ -72,28 +73,28 @@ export async function verifierStudio(built, root, executablePath) {
     assert.equal(instrument.version, 6)
     assert.equal(instrument.lexique, 'pixelate : neige')
 
-    // Le même choix de source et le même réglage que dans Live
+    // Le même choix de source et le même réglage que dans Récital
     await page.click('#son')
     await page.locator('#voix').getByText('Fake Audio Input 1').click()
     await page.waitForFunction(() => document.querySelector('#son').getAttribute('aria-pressed') === 'true')
     await page.locator('#reglages').getByText('couper').click()
 
-    // Le même instrument dans Live, puis de retour dans Studio
-    const live = await ouvrir('live')
-    await attendre(live, c => c.some(v => v > 20))
+    // Le même instrument dans Récital, puis de retour dans Atelier
+    const recital = await ouvrir('recital')
+    await attendre(recital, c => c.some(v => v > 20))
     const choisir = async (p, avant) => {
       await avant?.()
       const [choix] = await Promise.all([p.waitForEvent('filechooser'), p.click('#ouvrir')])
       await choix.setFiles(chemin)
       await p.waitForFunction(() => /rien n’est joué/.test(document.querySelector('#voix').textContent))
     }
-    await choisir(live, () => live.click('#plus'))
-    await live.click('#jouer')
-    await attendre(live, c => c[2] > 200 && c[0] < 30)
-    await live.click('[data-mode=code]')
-    await coller(live, 'rouge()')
-    await live.keyboard.press('Control+Enter')
-    await attendre(live, c => c[0] > 200 && c[2] < 30)
+    await choisir(recital, () => recital.click('#plus'))
+    await recital.click('#jouer')
+    await attendre(recital, c => c[2] > 200 && c[0] < 30)
+    await recital.click('[data-mode=code]')
+    await coller(recital, 'rouge()')
+    await recital.keyboard.press('Control+Enter')
+    await attendre(recital, c => c[0] > 200 && c[2] < 30)
     await page.click('[data-mode=motifs]')
     await coller(page, 'motif autre : x\nosc().out()')
     await choisir(page)
@@ -101,7 +102,7 @@ export async function verifierStudio(built, root, executablePath) {
     assert.match(await texte('motifs').textContent(), /tout brûle/)
 
     assert.deepEqual(erreurs, [])
-    console.log('studio.html : contrôle réussi, instrument joué dans live.html')
+    console.log('atelier.html : contrôle réussi, instrument joué dans recital.html')
   } finally {
     await browser.close()
   }

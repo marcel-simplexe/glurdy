@@ -1,6 +1,6 @@
 import { bornes } from './bornes.js'
 
-// Le lexique dit au modèle ce que chaque fonction évoque. Il s’écrit dans Studio ; Live s’en sert sans le montrer.
+// Le lexique dit au modèle ce que chaque fonction évoque. Il s’écrit dans Atelier ; Récital s’en sert sans le montrer.
 //   lexique de la couleur
 //   brightness : jour, éblouissement ; plus bas, nuit
 const TITRE = /^lexique(?:\s[^:]*)?$/

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { regler } from '../src/live/son.js'
+import { regler } from '../src/recital/son.js'
 
 const neutre = { sensibilité: 1, silence: 0, douceur: 0 }
 const son = Array.from({ length: 24 }, (_, i) => i < 6 ? 1 : 0.5) // 6 dans les graves, 3 dans les autres bandes

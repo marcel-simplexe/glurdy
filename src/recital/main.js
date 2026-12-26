@@ -73,7 +73,7 @@ const code = editeurCode($('code'), scene + '\n\n' + MARQUE + '\n' + repos + '\n
   tout: () => { jouer(texteDe(code), { origine: 'code' }) },
   change: ecrit
 })
-// Écrits dans Studio. Live s’en sert sans les montrer.
+// Écrits dans Atelier. Récital s’en sert sans les montrer.
 let motifs = ecrireMotifs(standard), lexique = lexiqueDepart
 const motifsLus = () => lireMotifs(motifs).motifs
 const sens = () => lireLexique(lexique).entrees

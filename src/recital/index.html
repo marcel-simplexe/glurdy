@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <!-- Le cadre de la scène hérite de cette politique : elle doit donc permettre le code de l’artiste
-     et ses bibliothèques. Live se restreint ensuite lui-même, une fois la scène ouverte (main.js). -->
+     et ses bibliothèques. Récital se restreint ensuite lui-même, une fois la scène ouverte (main.js). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src {{empreintes}} 'unsafe-eval' blob: https:; worker-src blob:; style-src 'unsafe-inline'; img-src https: http: data: blob:; media-src https: http: data: blob:; font-src https: data:; connect-src https: http://localhost:* http://127.0.0.1:* data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>glurdy {{version}}</title>
+<title>glurdy/récital {{version}}</title>
 <style>{{style}}</style>
 </head>
 <body>
@@ -34,13 +34,14 @@
   <div id="vers"></div>
   <div id="code"></div>
 </main>
+<p id="nom">glurdy/récital</p>
 <footer>
   <div id="liaisons" aria-label="Valeurs portées par le son"></div>
   <p id="voix" role="status"></p>
   <input id="ligne" hidden autocomplete="off" spellcheck="false">
 </footer>
 <article id="page" hidden tabindex="-1">
-<pre>glurdy {{version}}
+<pre>glurdy/récital {{version}}
 
 vers
   Entrée          le souffleur traduit le vers en motifs
@@ -56,7 +57,7 @@ motif
   Tout le code. La proposition jouée ou à modifier s’y inscrit
   sous « // motif ».
   Le langage d’Hydra, libre, avec JavaScript.
-  Un motif de Studio se joue par son nom : marée()
+  Un motif d’Atelier se joue par son nom : marée()
   Ctrl + Entrée           joue la ligne
   Alt + Entrée            joue le bloc
   Ctrl + Maj + Entrée     joue tout, comme ▶ jouer
@@ -67,7 +68,7 @@ partout
 
 souffleur
   Un modèle de langage. Il propose des motifs, avec les fonctions
-  d’Hydra ou les vôtres, et n’en joue aucun. Sans lui, on écrit le code. À distance, Live dit ce qui part et à qui.
+  d’Hydra ou les vôtres, et n’en joue aucun. Sans lui, on écrit le code. À distance, Récital dit ce qui part et à qui.
 
 son
   « son » propose les sources : micro, carte son, et dans Chrome

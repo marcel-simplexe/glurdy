@@ -1,4 +1,4 @@
-// Ce que Live et Studio ont en commun dans la page : la voix, les fichiers, l’aide.
+// Ce que Récital et Atelier ont en commun dans la page : la voix, les fichiers, l’aide.
 import { lireInstrument } from './fichiers.js'
 
 export const $ = id => document.getElementById(id)
