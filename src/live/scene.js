@@ -136,7 +136,7 @@ function demarrer(canal) {
     attente = setTimeout(() => innerWidth && hydra.setResolution(innerWidth, innerHeight), 150)
   })
 
-  let dernier = performance.now(), annonce = 0, images = 0, compte = dernier
+  let dernier = performance.now(), montrees = 0, images = 0, compte = dernier
   function image(t) {
     a.tick()
     hydra.tick(Math.min(100, Math.max(0, t - dernier)))
@@ -148,15 +148,14 @@ function demarrer(canal) {
         bitmap => canal.postMessage({ t: 'image', bitmap }, [bitmap]),
         () => { libre = true })
     }
-    if (t - annonce > 80) {
-      annonce = t
-      const actives = []
-      for (const [cle, l] of liaisons) {
-        if (performance.now() - l.vue > 1500 && l.vue) liaisons.delete(cle)
-        else if (l.sonore) actives.push({ cle, nom: l.nom, valeur: l.valeur, prise: l.prise !== null })
-      }
-      canal.postMessage({ t: 'liaisons', liste: actives.slice(0, 8) })
+    // À chaque image : un affichage plus lent manquerait les coups brefs.
+    const actives = []
+    for (const [cle, l] of liaisons) {
+      if (l.vue && performance.now() - l.vue > 1500) liaisons.delete(cle)
+      else if (l.sonore) actives.push({ cle, nom: l.nom, valeur: l.valeur, prise: l.prise !== null })
     }
+    if (actives.length || montrees) canal.postMessage({ t: 'liaisons', liste: actives.slice(0, 8) })
+    montrees = actives.length
     if (t - compte > 1000) {
       canal.postMessage({ t: 'cadence', parSeconde: Math.round(images * 1000 / (t - compte)) })
       images = 0

@@ -159,15 +159,19 @@ export function grammaire(fonctions = []) {
 }
 
 // La forme courte tait les réglages : elle sert avec la grammaire, qui les impose déjà.
-export function consigne(fonctions = [], courte = false) {
+export function consigne(fonctions = [], courte = false, lexique = []) {
   const p = ({ nom, min, max }) => nom + ' ' + min + '..' + max
-  const decrire = nom => courte ? nom : nom + '(' + [...(bornes[nom].entree ? ['image'] : []), ...bornes[nom].args.map(p)].join(', ') + ')'
+  const sens = nom => lexique.filter(e => e.nom === nom).map(e => e.precision + ' : ' + e.sens).join(' |')
+  const decrire = nom => (courte ? nom : nom + '(' + [...(bornes[nom].entree ? ['image'] : []), ...bornes[nom].args.map(p)].join(', ') + ')') + sens(nom)
+  const temps = ['vers', 'son'].filter(sens).map(nom => nom + sens(nom))
   return [
     'Tu traduis un vers en un geste visuel, écrit en Hydra. Réponds par une seule ligne de code, sans commentaire.',
     'La scène en cours est src(o1). Transforme-la, ou crée une image. Termine par .out(o0).',
     'Un nombre peut durer : vers(départ, arrivée, secondes). Il peut suivre le son : son(bande 0..3, min, max).',
     'Exemples. « tout se brise » : src(o1).kaleid(7).modulate(voronoi(8), 0.1).out(o0) « la lumière baisse » : src(o1).brightness(vers(0, -0.4, 6)).out(o0)',
-    'N’emploie que ces fonctions : ' + Object.keys(bornes).map(decrire).join(' ') + '.',
+    ...(lexique.length ? ['Cherche d’abord ce que le vers évoque, puis choisis les fonctions qui l’évoquent.'] : []),
+    'N’emploie que ces fonctions' + (lexique.length ? ', avec ce qu’elles évoquent pour l’artiste :\n' : ' : ') +
+      [...Object.keys(bornes).map(decrire), ...temps].join(lexique.length ? '\n' : ' '),
     ...(fonctions.length ? ['Tu peux aussi appeler seule une de ces fonctions : ' +
       fonctions.map(f => f.nom + '(' + f.parametres.map(p).join(', ') + ') ' + f.description).join(' ; ') + '.'] : [])
   ].join('\n')

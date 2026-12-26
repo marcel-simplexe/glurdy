@@ -59,6 +59,19 @@ Un fichier de plus d’un gigaoctet [y tient aussi](#live-010). Restent à véri
 - **Le sens reste faible.** Pour « la nuit ralentit », sept essais ont donné trois gestes différents. Deux recopient la fiche « nuit » en y ajoutant un effet, un reprend un exemple de la consigne. Aucun ne parle de lenteur.
 - La consigne complète demandait 74 s de lecture. Elle est réduite pour ce moteur, dont la grammaire impose déjà les réglages.
 
+### Le lexique avec le petit modèle
+
+Même poste, même modèle, cinq vers inventés, deux gestes par vers, sans puis avec le [lexique de départ](../src/live/lexique.js), sans fiches. Hors de Live, avec sa consigne et sa grammaire. **Dix gestes par cas : trop peu pour conclure.**
+
+| | Sans lexique | Avec lexique |
+|---|---|---|
+| Consigne | 276 jetons, 52 s | 899 jetons, 149 s |
+| Gestes qui reprennent `kaleid` et `voronoi`, l’exemple de la consigne | 6 sur 10 | 3 sur 10 |
+| Fonctions employées dans la chaîne | 4 | 5 |
+| Gestes refusés par la vérification | 1 | 1 |
+
+Le petit modèle copie un peu moins, mais suit rarement le lexique. « Un cœur bat sous la neige » n’a pas donné `modulateScale : respirer, cœur`, ni « la foule crie d’un coup » `repeat : foule`. La mise en route est trois fois plus longue sur processeur. Aucun modèle plus grand n’a été essayé.
+
 Non essayés : le téléchargement complet par Live, la carte graphique, Ollama, LM Studio et un service distant réels, Firefox, Edge et Safari, un vrai micro, deux écrans, la fluidité.
 
 ## Bancs conservés

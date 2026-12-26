@@ -10,9 +10,11 @@ export function ouvrirSon(envoyer) {
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
       const contexte = new AudioContext()
       await contexte.resume()
-      const meyda = Meyda.createMeydaAnalyzer({ audioContext: contexte,
-        source: contexte.createMediaStreamSource(flux), featureExtractors: ['loudness'] })
-      const ici = actif = { flux, contexte }
+      // Référence gardée par précaution contre le nettoyage de mémoire du navigateur.
+      const source = contexte.createMediaStreamSource(flux)
+      const meyda = Meyda.createMeydaAnalyzer({ audioContext: contexte, source,
+        featureExtractors: ['loudness'] })
+      const ici = actif = { flux, contexte, source, meyda }
       const lire = () => {
         if (actif !== ici) return
         const mesure = meyda.get()

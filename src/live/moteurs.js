@@ -11,10 +11,10 @@ export const POIDS = {
 const CACHE = 'glurdy-poids'
 const TEMPERATURE = 0.9, JETONS = 120
 
-export function preparer({ vers, fiches, fonctions, courte }) {
+export function preparer({ vers, fiches, fonctions, courte, lexique }) {
   const liens = fiches.map(f => '« ' + f.mot + ' » : ' + f.code).join('\n')
   return [
-    { role: 'system', content: consigne(fonctions, courte) },
+    { role: 'system', content: consigne(fonctions, courte, lexique) },
     { role: 'user', content: (liens ? 'Associations de l’artiste, à prolonger sans les recopier :\n' + liens + '\n\n' : '') + 'Vers : ' + vers }
   ]
 }
@@ -53,7 +53,7 @@ async function adresseWasm() {
   })
 }
 
-export async function moteurNavigateur(etat) {
+export async function moteurNavigateur(etat, { fonctions, lexique }) {
   const reponse = await (await caches.open(CACHE)).match(POIDS.url)
   if (!reponse) throw Error('poids absents')
   etat('chargement du modèle…')
@@ -63,7 +63,7 @@ export async function moteurNavigateur(etat) {
   await w.loadModel([await reponse.blob()], { n_ctx: 2048 })
   const demander = (messages, reste) => w.createChatCompletion({ messages, temperature: TEMPERATURE, max_tokens: JETONS, cache_prompt: true, ...reste })
   etat('mise en route du modèle…')
-  await demander(preparer({ vers: '', fiches: [], fonctions: [], courte: true }), { max_tokens: 1 })
+  await demander(preparer({ vers: '', fiches: [], fonctions, lexique, courte: true }), { max_tokens: 1 })
   return {
     nom: POIDS.nom + ' dans le navigateur', distant: null, courte: true,
     async ecrire(messages, fonctions, signal) {

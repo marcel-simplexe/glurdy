@@ -42,9 +42,12 @@ export async function verifierLive(html, root, executablePath) {
     const dit = motif => page.waitForFunction(m => new RegExp(m).test(document.querySelector('#voix').textContent), motif)
     const joue = async (code, touches = 'Control+Shift+Enter') => {
       await page.click('[data-mode=code]')
-      await page.waitForTimeout(100)
       await page.keyboard.press('Control+a')
-      await page.keyboard.insertText(code)
+      await page.evaluate(texte => {
+        const clipboardData = new DataTransfer()
+        clipboardData.setData('text/plain', texte)
+        document.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }))
+      }, code)
       assert.equal((await page.locator('#code .cm-line').allTextContents()).join('\n'), code, 'saisie')
       await page.keyboard.press(touches)
     }
@@ -115,7 +118,7 @@ export async function verifierLive(html, root, executablePath) {
     const valeur = page.locator('.liaison')
     await valeur.waitFor()
     await page.click('#son')
-    await page.waitForFunction(() => parseFloat(document.querySelector('.liaison').getAttribute('aria-valuenow')) > 0.2, null, { timeout: 25000 })
+    await page.waitForFunction(() => parseFloat(document.querySelector('.liaison').getAttribute('aria-valuenow')) > 0.2)
     const boite = await valeur.boundingBox()
     await page.mouse.move(boite.x + 20, boite.y + 10)
     await page.mouse.down()
@@ -161,7 +164,9 @@ export async function verifierLive(html, root, executablePath) {
     const demandes = recues.filter(r => r.corps)
     assert.equal(demandes.length, 6)
     assert.equal(demandes[0].cle, 'Bearer ' + CLE)
-    assert(demandes[0].corps.includes('Une braise') && !demandes[0].corps.includes('Brouillon') && !demandes[0].corps.includes('verre'))
+    const [regle, demande] = JSON.parse(demandes[0].corps).messages.map(m => m.content)
+    assert(demande.includes('Une braise') && !/Brouillon|verre/.test(demande) && !regle.includes('Brouillon'))
+    assert(regle.includes('oubli, ruine'), 'lexique absent de la demande')
     const textes = await propositions.allTextContents()
     assert(!textes.some(x => /fetch|99/.test(x)), 'proposition refusée affichée')
 
@@ -188,11 +193,19 @@ export async function verifierLive(html, root, executablePath) {
     await dit('rien n’est joué')
     await image(c => c[0] > 200 && c[1] < 30)
 
+    // Un instrument de version 1 reçoit le lexique de départ
+    const ancien = root + '/ancien.glurdy'
+    writeFileSync(ancien, JSON.stringify({ format: 'glurdy-instrument', version: 1, code: 'osc().out()', fiches: 'mer : v1\nosc().out()', moteur: 'aucun' }))
+    await page.click('#plus')
+    const [choixAncien] = await Promise.all([page.waitForEvent('filechooser'), page.click('#ouvrir')])
+    await choixAncien.setFiles(ancien)
+    await page.waitForFunction(() => /mer : v1[\s\S]*lexique des sources/.test(document.querySelector('#fiches .cm-content').textContent))
+
     // Panne : le jeu continue
     await new Promise(ok => { service.closeAllConnections(); service.close(ok) })
     await page.click('[data-mode=vibe]')
     await page.keyboard.press('Control+End')
-    await page.keyboard.type('Encore une marée')
+    await page.keyboard.type('Encore la mer')
     await page.keyboard.press('Enter')
     await dit('Le jeu continue')
     assert.equal(await propositions.count(), 1)

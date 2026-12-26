@@ -88,7 +88,16 @@ Dans le texte des fiches, l’artiste l’écrit ainsi, puis met son code en des
 fonction houle(hauteur 0..2) : Soulève la surface de l’eau.
 ```
 
-**La demande** réunit le vers, les fiches utiles, les contextes autorisés et la liste fermée : fonctions visuelles d’Hydra, fonction de durée et fonctions déclarées.
+**Le lexique** dit au modèle ce que chaque fonction évoque pour l’artiste. Il s’écrit dans le même texte que les fiches :
+
+```text
+lexique de la couleur
+brightness : jour, éblouissement ; plus bas, nuit
+```
+
+Une fonction sans entrée reste permise, sans indication de sens. Le lexique fait partie de l’instrument et part avec chaque demande.
+
+**La demande** réunit le vers, les fiches utiles, le lexique, les contextes autorisés et la liste fermée : fonctions visuelles d’Hydra, fonction de durée et fonctions déclarées.
 
 **La proposition** est un texte fait uniquement d’appels à cette liste, par exemple :
 
@@ -138,18 +147,18 @@ La projection est une seconde fenêtre qui reçoit une copie de l’image.
 Les deux fichiers portent un nom de format et un numéro de version entier, lus avant tout le reste :
 
 ```json
-{ "format": "glurdy-instrument", "version": 1 }
+{ "format": "glurdy-instrument", "version": 2 }
 ```
 
 ```json
 { "format": "glurdy-session", "version": 1 }
 ```
 
-Les champs de la version 1 sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
+L’instrument est en version 2 depuis l’ajout du lexique : un instrument de version 1 reçoit à l’ouverture le lexique de départ. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
 
 | | Instrument `.glurdy` | Session `.zip` |
 |---|---|---|
-| Contenu | code, fiches et fonctions déclarées, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
+| Contenu | code, fiches, fonctions déclarées et lexique, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
 | Jamais dedans | clé API, poids de modèle | clé API, poids de modèle |
 | Nature | transmissible, en clair | privé, contient tous les textes, en clair |
 

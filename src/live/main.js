@@ -1,6 +1,7 @@
 import codeScene from 'glurdy:scene'
 import version from 'glurdy:version'
 import { scene, repos, fiches as standard } from './standard.js'
+import { lexique } from './lexique.js'
 import { bornes } from './bornes.js'
 import { verifier } from './langage.js'
 import { lireFiches, ecrireFiches, trouver } from './fiches.js'
@@ -119,7 +120,7 @@ const code = editeurCode($('code'), scene + '\n\n' + MARQUE + '\n' + repos + '\n
   tout: () => { jouer(texteDe(code), { origine: 'code' }) },
   change: ecrit
 })
-const fiches = editeurFiches($('fiches'), ecrireFiches(standard), ecrit)
+const fiches = editeurFiches($('fiches'), ecrireFiches(standard) + '\n' + lexique, ecrit)
 const poeme = editeurPoeme($('vibe'), { soumettre, jouer: jouerChoisie, choisir, change: ecrit })
 let mode
 function passer(vers) {
@@ -174,13 +175,13 @@ async function soumettre(vers) {
     if (!reconnues.length) proposer(ici, 'à écrire', repos)
     return
   }
-  const messages = moteurs.preparer({ vers, fiches: reconnues, fonctions: lu.fonctions, courte: moteur.courte })
+  const messages = moteurs.preparer({ vers, fiches: reconnues, fonctions: lu.fonctions, lexique: lu.lexique, courte: moteur.courte })
   const utilise = moteur
   noter('demande', { moteur: utilise.nom, envoye: messages })
   let recues = 0, refusees = 0
   try {
     for (let essai = 0; essai < ESSAIS && recues < PROPOSITIONS; essai++) {
-      dire(utilise.distant ? 'envoyé à ' + utilise.distant + ' : ce vers et ' + reconnues.length + ' fiche(s)' : 'le modèle cherche, ' + recues + ' sur ' + PROPOSITIONS, { reste: true })
+      dire(utilise.distant ? 'envoyé à ' + utilise.distant + ' : ce vers, ' + reconnues.length + ' fiche(s) et le lexique' : 'le modèle cherche, ' + recues + ' sur ' + PROPOSITIONS, { reste: true })
       const texte = await utilise.ecrire(messages, lu.fonctions, ici.arret.signal)
       if (serie !== ici) return
       try {
@@ -383,7 +384,7 @@ async function choisirNavigateur() {
   }
   ouverture = true
   try {
-    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true })), 'navigateur')
+    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), lireFiches(texteDe(fiches))), 'navigateur')
     dire('le modèle est prêt')
   } catch (e) {
     dire('modèle du navigateur : ' + e.message, { erreur: true })
@@ -431,7 +432,7 @@ async function choisirHttp(quelle, connue) {
   const prendre = nom => {
     adopter(moteurs.moteurHttp(adresse, nom, cle), quelle)
     dire(moteur.distant
-      ? 'À chaque Entrée, le vers, les fiches reconnues et la liste des fonctions partent vers ' + moteur.distant + '. Rien d’autre du poème.'
+      ? 'À chaque Entrée, le vers, les fiches reconnues, le lexique et la liste des fonctions partent vers ' + moteur.distant + '. Rien d’autre du poème.'
       : 'le modèle est prêt, sur cette machine', { reste: !!moteur.distant })
   }
   if (modeles.length && modeles.length <= 12) return dire('quel modèle ? ·', { choix: modeles.map(m => [m, () => prendre(m)]) })
@@ -464,7 +465,8 @@ async function ouvrir(fichier) {
     if (fichier.size > TAILLE_MAX) throw Error('fichier trop lourd')
     const lu = lireInstrument(await fichier.text())
     remplacer(code, lu.code)
-    remplacer(fiches, lu.fiches)
+    // Avant la version 2, un instrument n’avait pas de lexique : il reçoit celui de départ.
+    remplacer(fiches, lu.version < 2 ? lu.fiches.trimEnd() + '\n\n' + lexique : lu.fiches)
     instrumentDepart = instrument()
     noter('instrument', { nom: fichier.name })
     passer('code')
