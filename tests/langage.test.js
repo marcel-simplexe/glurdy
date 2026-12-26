@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { verifier, grammaire, consigne } from '../src/live/langage.js'
-import { fiches } from '../src/live/standard.js'
+import { gestes } from '../src/live/standard.js'
 
 const houle = [{ nom: 'houle', parametres: [{ nom: 'hauteur', min: 0, max: 2 }], description: 'Soulève.', corps: '' }]
 
 test('les gestes de l’instrument standard et les formes permises passent', () => {
-  for (const { code } of fiches) verifier(code)
+  for (const { code } of gestes) verifier(code)
   verifier('src(o1).rotate(son(0, -1, 1)).out(o0)')
   verifier('osc(10, -.1).modulate(noise(3).rotate(1), 0.2)\n  .out();')
   verifier('src(o1).add(o0, 0.5).out(o0)')

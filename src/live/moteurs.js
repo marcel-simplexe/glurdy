@@ -11,11 +11,10 @@ export const POIDS = {
 const CACHE = 'glurdy-poids'
 const TEMPERATURE = 0.9, JETONS = 120
 
-export function preparer({ vers, fiches, fonctions, courte, lexique }) {
-  const liens = fiches.map(f => '« ' + f.mot + ' » : ' + f.code).join('\n')
+export function preparer({ vers, fonctions, courte, lexique }) {
   return [
     { role: 'system', content: consigne(fonctions, courte, lexique) },
-    { role: 'user', content: (liens ? 'Associations de l’artiste, à prolonger sans les recopier :\n' + liens + '\n\n' : '') + 'Vers : ' + vers }
+    { role: 'user', content: 'Vers : ' + vers }
   ]
 }
 const nettoyer = texte => texte.replace(/```\w*/g, '').trim()
@@ -60,10 +59,10 @@ export async function moteurNavigateur(etat, { fonctions, lexique }) {
   const muet = () => {}
   const w = new Wllama({ default: await adresseWasm() }, { suppressNativeLog: true, logger: { debug: muet, log: muet, warn: muet, error: console.error } })
   w.setCompat(null)
-  await w.loadModel([await reponse.blob()], { n_ctx: 2048 })
+  await w.loadModel([await reponse.blob()], { n_ctx: 4096 })
   const demander = (messages, reste) => w.createChatCompletion({ messages, temperature: TEMPERATURE, max_tokens: JETONS, cache_prompt: true, ...reste })
   etat('mise en route du souffleur…')
-  await demander(preparer({ vers: '', fiches: [], fonctions, lexique, courte: true }), { max_tokens: 1 })
+  await demander(preparer({ vers: '', fonctions, lexique, courte: true }), { max_tokens: 1 })
   return {
     nom: POIDS.nom + ' dans le navigateur', distant: null, courte: true,
     async ecrire(messages, fonctions, signal) {

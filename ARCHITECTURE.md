@@ -6,7 +6,7 @@ Ce document décrit la cible. `studio.html` et `live.html` existent en première
 
 | Fichier | Rôle | Reçoit | Produit |
 |---|---|---|---|
-| `studio.html` | Préparer : lexique, correspondances, fonctions déclarées, scripts, matières | un instrument `.glurdy` | un instrument `.glurdy` |
+| `studio.html` | Préparer : scène de départ, gestes, lexique | un instrument `.glurdy` | un instrument `.glurdy` |
 | `live.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip`, et un instrument `.glurdy` si l’artiste enregistre ses changements |
 | `archives.html` | Relire et monter le poème | une session `.zip` | |
 
@@ -23,8 +23,9 @@ La fabrication assemble chaque dossier de `src/` en un HTML du même nom dans `d
 ## Dans live.html
 
 ```text
-   correspondances ─────────┐
-                            ▼
+gestes de l’artiste, lexique
+        │
+        ▼
 vers ──▶ demande ──▶ moteur d’interprétation ──▶ vérification ──▶ propositions
                                                                        │
                                               l’artiste choisit, corrige, joue
@@ -35,13 +36,13 @@ son ─────────────────────────�
                                                                  journal
 ```
 
-**L’écran** : l’image occupe tout, le texte s’écrit dessus. Deux modes, *vers* pour le poème et *geste* pour le code Hydra, et une action, *jouer*. Les correspondances se modifient comme un texte. Le reste tient en quelques mots qui s’effacent pendant l’écriture. À l’écran, le modèle s’appelle *souffleur* et la session *trace*. Dans le code et les fichiers, les correspondances gardent le nom `fiches`.
+**L’écran** : l’image occupe tout, le texte s’écrit dessus. Deux modes, *vers* pour le poème et *geste* pour le code Hydra, et une action, *jouer*. Les gestes et le lexique viennent de Studio, Live ne les montre pas. Le reste tient en quelques mots qui s’effacent pendant l’écriture. À l’écran, le modèle s’appelle *souffleur* et la session *trace*.
 
 Sans fichier `.glurdy`, Live s’ouvre sur un instrument standard intégré.
 
 La scène ne dépend jamais du moteur d’interprétation. Elle démarre, réagit au son et accepte le code direct sans lui. Une interprétation lente ou en échec laisse l’image, le curseur et la saisie intacts.
 
-La fenêtre de projection ne reçoit que l’image et les textes que l’artiste a choisi de montrer. Propositions en attente, correspondances, brouillons et réglages restent sur l’écran privé.
+La fenêtre de projection ne reçoit que l’image et les textes que l’artiste a choisi de montrer. Propositions en attente, brouillons et réglages restent sur l’écran privé.
 
 ## Les moteurs d’interprétation
 
@@ -68,25 +69,14 @@ Tous remplissent le même contrat *(proposé)* : recevoir une demande, rendre z�
 
 ## Du vers à la proposition
 
-**La correspondance** est une association écrite par l’artiste entre une expression et un geste. Elle peut porter une note. Une note n’est transmise au modèle que si l’artiste l’a autorisée.
-
-**La fonction déclarée** donne au modèle un accès borné à du code de l’artiste, par exemple une scène Three.js. Le corps de la fonction reste chez l’artiste. Le modèle n’en connaît que la déclaration :
-
-```json
-{
-  "nom": "houle",
-  "description": "Soulève la surface de l’eau",
-  "parametres": [
-    { "nom": "hauteur", "min": 0, "max": 2 }
-  ]
-}
-```
-
-Dans le texte des correspondances, l’artiste l’écrit ainsi, puis met son code en dessous :
+**Le geste** est composé par l’artiste dans Studio, avec les fonctions d’Hydra ou tout autre code, par exemple une scène Three.js. Il a un nom, une phrase qui dit ce qu’il évoque, des réglages bornés s’il en faut, et son code en dessous :
 
 ```text
-fonction houle(hauteur 0..2) : Soulève la surface de l’eau.
+geste houle(hauteur 0..2) : Soulève la surface de l’eau.
+src(o1).modulate(noise(hauteur), 0.2).out(o0)
 ```
+
+Il se joue par son nom, `houle(1.5)`. Le modèle connaît le nom, la phrase et les bornes. Il peut appeler le geste, seul et tel quel. Le code du geste n’entre jamais dans la demande. `fonction` est accepté à la place de `geste`.
 
 **Le lexique** dit au modèle ce que chaque fonction évoque pour l’artiste. Il s’écrit dans Studio, comme un texte :
 
@@ -97,7 +87,7 @@ brightness : jour, éblouissement ; plus bas, nuit
 
 Une fonction sans entrée reste permise, sans indication de sens. Le lexique fait partie de l’instrument et part avec chaque demande.
 
-**La demande** réunit le vers, les correspondances utiles, le lexique, les contextes autorisés et la liste fermée : fonctions visuelles d’Hydra, fonction de durée et fonctions déclarées.
+**La demande** réunit le vers, le lexique et la liste fermée : fonctions visuelles d’Hydra, durée, son et gestes de l’artiste.
 
 **La proposition** est un texte fait uniquement d’appels à cette liste, par exemple :
 
@@ -148,22 +138,22 @@ La projection est une seconde fenêtre qui reçoit une copie de l’image.
 Les deux fichiers portent un nom de format et un numéro de version entier, lus avant tout le reste :
 
 ```json
-{ "format": "glurdy-instrument", "version": 3 }
+{ "format": "glurdy-instrument", "version": 4 }
 ```
 
 ```json
-{ "format": "glurdy-session", "version": 1 }
+{ "format": "glurdy-session", "version": 2 }
 ```
 
-L’instrument est en version 3, où le lexique a son propre champ. À l’ouverture, un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé aux correspondances, en est séparé. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
+L’instrument est en version 4. Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des gestes, la note devenant la phrase, et Live ou Studio l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session de version 2, le journal dit `geste` quand un geste est gardé, et non plus `fiche`. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
 
 | | Instrument `.glurdy` | Session `.zip` |
 |---|---|---|
-| Contenu | code, correspondances, fonctions déclarées et lexique, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
+| Contenu | scène et code, gestes et lexique, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
 | Jamais dedans | clé API, poids de modèle | clé API, poids de modèle |
 | Nature | transmissible, en clair | privé, contient tous les textes, en clair |
 
-**Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, modification d’une correspondance. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Archives relit ces décisions sans interroger de modèle.
+**Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, geste gardé. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Archives relit ces décisions sans interroger de modèle.
 
 ## La dépendance à Hydra
 

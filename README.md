@@ -27,7 +27,7 @@ Le mot garde d’autres échos. *Gurdy* désigne en anglais une [manivelle](http
 Le dépôt contient :
 
 - `live.html`, dont le [contenu est fixé](DECISIONS.md#premier-livehtml) ;
-- `studio.html`, où s’écrivent la scène de départ, les correspondances et le lexique ;
+- `studio.html`, où s’écrivent la scène de départ, les gestes et le lexique ;
 - une page témoin, qui vérifie la chaîne de fabrication d’un HTML autonome. Ce n’est pas une version de Glurdy ;
 - des [essais](essais/RESULTATS.md) sur le moteur d’image et sur l’interprétation d’un vers ;
 - les documents qui cadrent la suite.
@@ -47,7 +47,7 @@ Sous Linux x86-64, avec la version de Node indiquée dans `.node-version`, depui
 ./scripts/verify    # joue Studio, Live et la page témoin dans un navigateur
 ```
 
-**Pour jouer** : ouvrir `dist/live.html` par un double-clic, écrire un vers comme « La marée monte dans la nuit », puis Entrée et Ctrl + Entrée. Le reste est dans « plus », puis « aide ».
+**Pour jouer** : ouvrir `dist/live.html` par un double-clic et choisir un « souffleur », le modèle de langage. Écrire un vers comme « La marée monte dans la nuit », puis Entrée : il propose des gestes, à corriger si besoin et à jouer avec Ctrl + Entrée. Sans souffleur, on écrit le code dans « geste ». Le reste est dans « plus », puis « aide ».
 
 **Pour préparer** : ouvrir `dist/studio.html`, écrire, essayer avec Ctrl + Entrée, enregistrer, puis ouvrir le fichier `.glurdy` dans Live.
 

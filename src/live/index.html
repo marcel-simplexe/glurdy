@@ -19,14 +19,13 @@
     <button id="jouer" title="Ctrl + Entrée">▶ jouer</button>
   </nav>
   <nav aria-label="Scène">
+    <button id="modele">souffleur</button>
     <button id="son" aria-pressed="false">son</button>
     <button id="projection" aria-pressed="false">projection</button>
     <button id="plus" aria-expanded="false">plus</button>
   </nav>
 </header>
 <nav id="suite" aria-label="Plus" hidden>
-  <button data-mode="fiches">correspondances</button>
-  <button id="modele">souffleur</button>
   <button id="ouvrir">ouvrir</button>
   <button id="enregistrer">enregistrer</button>
   <button id="session">garder la trace</button>
@@ -35,7 +34,6 @@
 <main>
   <div id="vers"></div>
   <div id="code"></div>
-  <div id="fiches"></div>
 </main>
 <footer>
   <div id="liaisons" aria-label="Valeurs portées par le son"></div>
@@ -46,14 +44,15 @@
 <pre>glurdy {{version}}
 
 vers
-  Entrée          propose des gestes pour le vers
+  Entrée          le souffleur traduit le vers en gestes
   Ctrl + ↑ ↓      choisit une proposition
   Ctrl + Entrée   joue la proposition choisie
   Une proposition se corrige en écrivant dedans.
-  « garder » en fait une correspondance entre un mot et un geste.
+  « garder » lui donne un nom, pour le rejouer.
 
 geste
   Le langage d’Hydra, libre, avec JavaScript.
+  Un geste de Studio se joue par son nom : marée()
   Ctrl + Entrée           joue la ligne
   Alt + Entrée            joue le bloc
   Ctrl + Maj + Entrée     joue tout, comme ▶ jouer
@@ -63,8 +62,8 @@ partout
   Ctrl + Maj + H      cache ou montre le texte
 
 souffleur
-  Un modèle de langage, facultatif. Il propose des gestes,
-  il n’en joue aucun. À distance, Live dit ce qui part et à qui.
+  Un modèle de langage. Il propose des gestes, avec les fonctions
+  d’Hydra ou les vôtres, et n’en joue aucun. Sans lui, on écrit le code. À distance, Live dit ce qui part et à qui.
 
 son
   a.fft[0] à a.fft[3], comme dans Hydra

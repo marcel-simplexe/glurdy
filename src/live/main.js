@@ -1,15 +1,15 @@
 import version from 'glurdy:version'
-import { scene, repos, fiches as standard } from './standard.js'
+import { scene, repos, gestes as standard } from './standard.js'
 import { lexique as lexiqueDepart, lireLexique } from './lexique.js'
 import { bornes } from './bornes.js'
 import { verifier } from './langage.js'
-import { lireFiches, ecrireFiches, trouver } from './fiches.js'
+import { lireGestes, ecrireGestes, nommer } from './gestes.js'
 import { ecrireInstrument, ecrireSession } from './fichiers.js'
 import { ouvrirScene } from './cadre.js'
 import { $, dire, bouton, ecrit, sauver, date, accueillirInstruments } from './page.js'
 import { ouvrirSon } from './son.js'
 import * as moteurs from './moteurs.js'
-import { editeurPoeme, editeurCode, editeurTexte, editeurGeste, texteDe, remplacer } from './ecriture.js'
+import { editeurPoeme, editeurCode, editeurGeste, texteDe, remplacer } from './ecriture.js'
 
 const PROPOSITIONS = 4, ESSAIS = 7
 const MARQUE = '// geste'
@@ -58,7 +58,7 @@ const { envoyer, jouer: jouerScene } = ouvrirScene($('scene'), {
 
 async function jouer(code, { origine, vers, ajuste }) {
   if (!code.trim()) return false
-  const { ok, erreur } = await jouerScene(code, lireFiches(texteDe(fiches)).fonctions)
+  const { ok, erreur } = await jouerScene(code, gestesLus())
   noter('jouer', { origine, vers, modifiee: ajuste, code, reussi: ok, erreur })
   if (!ok) dire(erreur, { erreur: true })
   else if ($('voix').className === 'erreur') dire('')
@@ -72,25 +72,22 @@ const code = editeurCode($('code'), scene + '\n\n' + MARQUE + '\n' + repos + '\n
   tout: () => { jouer(texteDe(code), { origine: 'code' }) },
   change: ecrit
 })
-const fiches = editeurTexte($('fiches'), ecrireFiches(standard), { nom: 'Correspondances', change: ecrit })
-let lexique = lexiqueDepart // écrit dans Studio, jamais montré ici
+// Écrits dans Studio. Live s’en sert sans les montrer.
+let gestes = ecrireGestes(standard), lexique = lexiqueDepart
+const gestesLus = () => lireGestes(gestes).gestes
 const sens = () => lireLexique(lexique).entrees
 const poeme = editeurPoeme($('vers'), { soumettre, jouer: jouerChoisie, choisir, change: ecrit })
 let mode
 function passer(vers) {
-  if (mode === 'fiches' && vers !== 'fiches') {
-    const { erreurs } = lireFiches(texteDe(fiches))
-    if (erreurs.length) dire(erreurs[0], { erreur: true })
-  }
   mode = vers
-  for (const m of ['vers', 'code', 'fiches']) $(m).classList.toggle('vu', m === vers)
+  for (const m of ['vers', 'code']) $(m).classList.toggle('vu', m === vers)
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-current', b.dataset.mode === vers))
-  const vue = { vers: poeme.vue, code, fiches }[vers]
+  const vue = { vers: poeme.vue, code }[vers]
   vue.requestMeasure()
   vue.focus()
 }
 document.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => { deplier(false); passer(b.dataset.mode) } })
-$('jouer').onclick = () => mode === 'vers' ? jouerChoisie() : mode === 'code' ? jouer(texteDe(code), { origine: 'code' }) : passer('vers')
+$('jouer').onclick = () => mode === 'vers' ? jouerChoisie() : jouer(texteDe(code), { origine: 'code' })
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     e.preventDefault()
@@ -122,24 +119,19 @@ async function soumettre(vers) {
   vider()
   const ici = serie = { vers, liste: [], choisie: 0, arret: new AbortController() }
   noter('vers', { vers })
-  const lu = lireFiches(texteDe(fiches))
-  const reconnues = trouver(vers, lu.fiches)
-  reconnues.forEach(f => proposer(ici, f.mot, f.code))
-  if (!moteur) {
-    if (!reconnues.length) proposer(ici, 'à écrire', repos)
-    return
-  }
-  const messages = moteurs.preparer({ vers, fiches: reconnues, fonctions: lu.fonctions, lexique: sens(), courte: moteur.courte })
+  if (!moteur) return dire('un souffleur est nécessaire pour traduire ce vers ·', { choix: [['choisir', choisirSouffleur]] })
+  const fonctions = gestesLus()
+  const messages = moteurs.preparer({ vers, fonctions, lexique: sens(), courte: moteur.courte })
   const utilise = moteur
   noter('demande', { moteur: utilise.nom, envoye: messages })
   let recues = 0, refusees = 0
   try {
     for (let essai = 0; essai < ESSAIS && recues < PROPOSITIONS; essai++) {
-      dire(utilise.distant ? 'envoyé à ' + utilise.distant + ' : ce vers, ' + reconnues.length + ' correspondance(s) et le lexique' : 'le souffleur cherche, ' + recues + ' sur ' + PROPOSITIONS, { reste: true })
-      const texte = await utilise.ecrire(messages, lu.fonctions, ici.arret.signal)
+      dire(utilise.distant ? 'envoyé à ' + utilise.distant + ' : ce vers, vos gestes et le lexique' : 'le souffleur cherche, ' + recues + ' sur ' + PROPOSITIONS, { reste: true })
+      const texte = await utilise.ecrire(messages, fonctions, ici.arret.signal)
       if (serie !== ici) return
       try {
-        verifier(texte, lu.fonctions)
+        verifier(texte, fonctions)
         if (ici.liste.some(p => p.origine === texte)) { noter('doublon', { code: texte }); continue }
         proposer(ici, 'modèle', texte)
         recues++
@@ -148,11 +140,9 @@ async function soumettre(vers) {
         noter('refus', { code: texte, raison: e.message })
       }
     }
-    if (!ici.liste.length) proposer(ici, 'à écrire', repos)
     dire(recues ? '' : refusees ? 'aucun geste valable (' + refusees + ' refusés)' : 'le souffleur n’a rien trouvé de neuf')
   } catch (e) {
     if (serie !== ici) return
-    if (!ici.liste.length) proposer(ici, 'à écrire', repos)
     noter('erreur', { message: e.message })
     dire('souffleur : ' + e.message + '. Le jeu continue sans lui.', { erreur: true })
   }
@@ -167,7 +157,7 @@ function proposer(ici, source, origine) {
   dom.append(nom, texte)
   const p = { dom, source, origine }
   p.vue = editeurGeste(texte, origine, { jouer: jouerChoisie, choisir, change: () => { ecrit(); poeme.mesurer() } })
-  dom.append(bouton('jouer', jouerChoisie), bouton('garder', () => garderFiche(ici.vers, texteDe(p.vue))))
+  dom.append(bouton('jouer', jouerChoisie), bouton('garder', () => garder(ici.vers, texteDe(p.vue))))
   dom.addEventListener('focusin', () => selectionner(ici, ici.liste.indexOf(p)))
   dom.addEventListener('mousedown', () => selectionner(ici, ici.liste.indexOf(p)))
   ici.liste.push(p)
@@ -194,13 +184,14 @@ async function jouerChoisie() {
   const geste = texteDe(p.vue)
   if (await jouer(geste, { origine: p.source, vers: serie.vers, ajuste: geste !== p.origine })) reporter(geste)
 }
-function garderFiche(vers, geste) {
-  const avant = texteDe(fiches).trimEnd()
-  const debutMot = avant.length + (avant ? 2 : 0)
-  passer('fiches')
-  remplacer(fiches, avant + (avant ? '\n\n' : '') + 'mot : ' + vers + '\n' + geste.trim() + '\n', { anchor: debutMot, head: debutMot + 3 })
-  noter('fiche', { vers, code: geste })
-  dire('donner un mot à cette correspondance')
+// Le vers qui a donné ce geste devient la phrase qui le décrit.
+async function garder(vers, corps) {
+  const mots = await demander('nom de ce geste. Le vers sera sa phrase, que le souffleur lira')
+  if (!mots) return
+  const nom = nommer(mots, gestesLus().map(g => g.nom))
+  gestes = gestes.trimEnd() + '\n\ngeste ' + nom + ' : ' + vers + '\n' + corps.trim() + '\n'
+  noter('geste', { nom, vers, code: corps })
+  dire(nom + '() est gardé. « plus », puis « enregistrer » pour le retrouver dans Studio')
 }
 
 // ——— Son, prendre et rendre
@@ -319,10 +310,11 @@ function adopter(nouveau, quelle) {
   noter('modele', { moteur: nouveau?.nom ?? 'aucun' })
   $('modele').textContent = nouveau?.distant ? 'souffleur → ' + nouveau.distant : 'souffleur'
 }
-$('modele').onclick = () => {
+$('modele').onclick = choisirSouffleur
+function choisirSouffleur() {
   deplier(false)
   dire('souffleur, un modèle de langage : ' + (moteur?.nom ?? 'aucun') + ' ·', { choix: [
-    ['aucun', () => { adopter(null, 'aucun'); dire('sans souffleur, les correspondances répondent') }],
+    ['aucun', () => { adopter(null, 'aucun'); dire('sans souffleur, on joue en écrivant le code') }],
     ['navigateur', choisirNavigateur],
     ['Ollama', () => choisirHttp('machine', 'http://localhost:11434/v1')],
     ['LM Studio', () => choisirHttp('machine', 'http://localhost:1234/v1')],
@@ -338,7 +330,7 @@ async function choisirNavigateur() {
   }
   ouverture = true
   try {
-    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), { fonctions: lireFiches(texteDe(fiches)).fonctions, lexique: sens() }), 'navigateur')
+    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), { fonctions: gestesLus(), lexique: sens() }), 'navigateur')
     dire('le souffleur est prêt')
   } catch (e) {
     dire('souffleur du navigateur : ' + e.message, { erreur: true })
@@ -386,7 +378,7 @@ async function choisirHttp(quelle, connue) {
   const prendre = nom => {
     adopter(moteurs.moteurHttp(adresse, nom, cle), quelle)
     dire(moteur.distant
-      ? 'À chaque Entrée, le vers, les correspondances reconnues, le lexique et la liste des fonctions partent vers ' + moteur.distant + '. Rien d’autre du poème.'
+      ? 'À chaque Entrée, le vers, le nom et la phrase de vos gestes, le lexique et la liste des fonctions partent vers ' + moteur.distant + '. Rien d’autre du poème.'
       : 'le souffleur est prêt, sur cette machine', { reste: !!moteur.distant })
   }
   if (modeles.length && modeles.length <= 12) return dire('quel modèle ? ·', { choix: modeles.map(m => [m, () => prendre(m)]) })
@@ -396,7 +388,7 @@ async function choisirHttp(quelle, connue) {
 }
 
 // ——— Fichiers
-const instrument = () => ecrireInstrument({ code: texteDe(code), fiches: texteDe(fiches), lexique, moteur: sorte })
+const instrument = () => ecrireInstrument({ code: texteDe(code), gestes, lexique, moteur: sorte })
 let instrumentDepart = instrument()
 $('enregistrer').onclick = () => { deplier(false); sauver('instrument-' + date() + '.glurdy', instrument(), 'application/json') }
 $('session').onclick = () => {
@@ -407,8 +399,7 @@ $('session').onclick = () => {
 }
 accueillirInstruments((lu, nom) => {
   remplacer(code, lu.code)
-  remplacer(fiches, lu.fiches)
-  lexique = lu.lexique
+  ;({ gestes, lexique } = lu)
   instrumentDepart = instrument()
   noter('instrument', { nom })
   deplier(false)

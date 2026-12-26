@@ -1,7 +1,7 @@
 import Hydra from 'hydra-synth'
 import { bornes } from '../../src/live/bornes.js'
 import { vers } from '../../src/live/duree.js'
-import { scene, repos, fiches } from '../../src/live/standard.js'
+import { scene, repos, gestes } from '../../src/live/standard.js'
 
 const el = id => document.getElementById(id)
 const canvas = document.querySelector('canvas')
@@ -26,13 +26,13 @@ jouer(scene)
 jouer(repos)
 
 const etat = texte => { el('etat').textContent = texte }
-const boutons = fiches.map(fiche => {
+const boutons = gestes.map(geste => {
   const b = document.createElement('button')
-  b.textContent = fiche.mot
+  b.textContent = geste.nom
   b.onclick = () => {
     boutons.forEach(x => x.setAttribute('aria-pressed', x === b))
-    el('note').textContent = fiche.note
-    el('code').value = fiche.code
+    el('note').textContent = geste.description
+    el('code').value = geste.code
     etat('Geste prêt.')
   }
   el('mots').append(b)
@@ -96,7 +96,7 @@ function image(t) {
   dernier = t
   requestAnimationFrame(image)
 }
-window.essai = { bornes, appel, jouer, scene, repos, fiches,
+window.essai = { bornes, appel, jouer, scene, repos, gestes,
   avancer: ms => hydra.tick(ms),
   pixels: () => hydra.regl.read({ framebuffer: hydra.synth.o0.getCurrent(), x: 0, y: 0, width: canvas.width, height: canvas.height }) }
 if (location.hash !== '#mesure') requestAnimationFrame(image)

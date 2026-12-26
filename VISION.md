@@ -22,7 +22,7 @@ La question décisive est celle de l’écriture : **le texte garde-t-il une lib
 
 **Deux œuvres d’égale importance.** L’œuvre visuelle et l’œuvre littéraire peuvent naître du même set. Le montage du poème après coup ne modifie pas la trace de ce qui a été joué.
 
-**Les correspondances appartiennent à l’artiste.** Il construit son répertoire d’associations entre mots et gestes, avec ses singularités et ses contradictions. Ses choix explicites passent avant toute proximité calculée par une machine. Le modèle sert ce répertoire, il ne l’uniformise pas.
+**Les gestes appartiennent à l’artiste.** Il compose son répertoire et dit ce que chaque geste évoque, avec ses singularités et ses contradictions. Le modèle sert ce répertoire, il ne l’uniformise pas.
 
 **Le code reste libre.** L’artiste conserve le langage d’Hydra, JavaScript, ses fonctions, ses shaders et ses bibliothèques. Les limites imposées au modèle ne s’appliquent pas à lui.
 
@@ -35,7 +35,7 @@ La question décisive est celle de l’écriture : **le texte garde-t-il une lib
 ## Ce qui mettrait la promesse en défaut
 
 - Les artistes reviennent au code aux moments décisifs : le double geste, écrire puis jouer, coûterait trop cher.
-- Les propositions du modèle n’apportent rien de plus que les correspondances de l’artiste : le modèle ne se justifierait pas.
+- Les propositions du modèle n’apportent rien de plus que les gestes de l’artiste, joués par leur nom : le modèle ne se justifierait pas.
 - Les vers sont écrits pour se faire comprendre de la machine, et aucun ne mérite d’être repris le lendemain : la promesse poétique resterait à construire.
 
-Une façon de l’éprouver consiste à comparer, avec des artistes familiers d’Hydra et sur une même matière sonore, le code direct, le jeu avec les correspondances seules et le jeu avec un modèle, puis à leur demander le lendemain quels vers ils gardent.
+Une façon de l’éprouver consiste à comparer, avec des artistes familiers d’Hydra et sur une même matière sonore, le code direct, le jeu avec ses gestes nommés et le jeu avec un modèle, puis à leur demander le lendemain quels vers ils gardent.
