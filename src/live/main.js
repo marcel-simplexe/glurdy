@@ -1,7 +1,7 @@
 import codeScene from 'glurdy:scene'
 import version from 'glurdy:version'
 import { scene, repos, fiches as standard } from './standard.js'
-import { lexique } from './lexique.js'
+import { lexique as lexiqueDepart, lireLexique } from './lexique.js'
 import { bornes } from './bornes.js'
 import { verifier } from './langage.js'
 import { lireFiches, ecrireFiches, trouver } from './fiches.js'
@@ -120,7 +120,9 @@ const code = editeurCode($('code'), scene + '\n\n' + MARQUE + '\n' + repos + '\n
   tout: () => { jouer(texteDe(code), { origine: 'code' }) },
   change: ecrit
 })
-const fiches = editeurFiches($('fiches'), ecrireFiches(standard) + '\n' + lexique, ecrit)
+const fiches = editeurFiches($('fiches'), ecrireFiches(standard), ecrit)
+let lexique = lexiqueDepart // écrit dans Studio, jamais montré ici
+const sens = () => lireLexique(lexique).entrees
 const poeme = editeurPoeme($('vibe'), { soumettre, jouer: jouerChoisie, choisir, change: ecrit })
 let mode
 function passer(vers) {
@@ -175,7 +177,7 @@ async function soumettre(vers) {
     if (!reconnues.length) proposer(ici, 'à écrire', repos)
     return
   }
-  const messages = moteurs.preparer({ vers, fiches: reconnues, fonctions: lu.fonctions, lexique: lu.lexique, courte: moteur.courte })
+  const messages = moteurs.preparer({ vers, fiches: reconnues, fonctions: lu.fonctions, lexique: sens(), courte: moteur.courte })
   const utilise = moteur
   noter('demande', { moteur: utilise.nom, envoye: messages })
   let recues = 0, refusees = 0
@@ -384,7 +386,7 @@ async function choisirNavigateur() {
   }
   ouverture = true
   try {
-    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), lireFiches(texteDe(fiches))), 'navigateur')
+    adopter(await moteurs.moteurNavigateur(e => dire(e, { reste: true }), { fonctions: lireFiches(texteDe(fiches)).fonctions, lexique: sens() }), 'navigateur')
     dire('le modèle est prêt')
   } catch (e) {
     dire('modèle du navigateur : ' + e.message, { erreur: true })
@@ -442,7 +444,7 @@ async function choisirHttp(quelle, connue) {
 }
 
 // ——— Fichiers
-const instrument = () => ecrireInstrument({ code: texteDe(code), fiches: texteDe(fiches), moteur: sorte })
+const instrument = () => ecrireInstrument({ code: texteDe(code), fiches: texteDe(fiches), lexique, moteur: sorte })
 let instrumentDepart = instrument()
 function sauver(nom, contenu, type) {
   const url = URL.createObjectURL(new Blob([contenu], { type }))
@@ -465,8 +467,8 @@ async function ouvrir(fichier) {
     if (fichier.size > TAILLE_MAX) throw Error('fichier trop lourd')
     const lu = lireInstrument(await fichier.text())
     remplacer(code, lu.code)
-    // Avant la version 2, un instrument n’avait pas de lexique : il reçoit celui de départ.
-    remplacer(fiches, lu.version < 2 ? lu.fiches.trimEnd() + '\n\n' + lexique : lu.fiches)
+    remplacer(fiches, lu.fiches)
+    lexique = lu.lexique
     instrumentDepart = instrument()
     noter('instrument', { nom: fichier.name })
     passer('code')

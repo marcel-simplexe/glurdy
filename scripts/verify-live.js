@@ -193,13 +193,19 @@ export async function verifierLive(html, root, executablePath) {
     await dit('rien n’est joué')
     await image(c => c[0] > 200 && c[1] < 30)
 
-    // Un instrument de version 1 reçoit le lexique de départ
+    // Le lexique voyage dans l’instrument sans se montrer ; celui d’un instrument de version 2 est conservé
+    assert(JSON.parse(texteInstrument).lexique.includes('oubli, ruine'))
     const ancien = root + '/ancien.glurdy'
-    writeFileSync(ancien, JSON.stringify({ format: 'glurdy-instrument', version: 1, code: 'osc().out()', fiches: 'mer : v1\nosc().out()', moteur: 'aucun' }))
+    writeFileSync(ancien, JSON.stringify({ format: 'glurdy-instrument', version: 2, code: 'osc().out()',
+      fiches: 'mer : v2\nosc().out()\n\nlexique à moi\npixelate : neige ancienne\n', moteur: 'aucun' }))
     await page.click('#plus')
     const [choixAncien] = await Promise.all([page.waitForEvent('filechooser'), page.click('#ouvrir')])
     await choixAncien.setFiles(ancien)
-    await page.waitForFunction(() => /mer : v1[\s\S]*lexique des sources/.test(document.querySelector('#fiches .cm-content').textContent))
+    await page.waitForFunction(() => /mer : v2/.test(document.querySelector('#fiches .cm-content').textContent))
+    assert(!/lexique|neige/.test(await page.locator('#fiches .cm-content').textContent()))
+    await page.click('#plus')
+    const [reecrit] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
+    assert(JSON.parse(readFileSync(await reecrit.path(), 'utf8')).lexique.includes('neige ancienne'))
 
     // Panne : le jeu continue
     await new Promise(ok => { service.closeAllConnections(); service.close(ok) })

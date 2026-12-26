@@ -26,6 +26,7 @@ Elles priment sur tous les documents antérieurs.
 | Live a une interface à la Hydra : l’image et l’écriture d’abord, une interface simple vibe / code / exécution, sans formulaire ni élément administratif. | L’écran est un lieu de jeu. | Aucun cas identifié. |
 | Les règles de développement habituelles du créateur du logiciel pour ses outils HTML ne s’appliquent pas à Glurdy. | Glurdy répond à d’autres contraintes. | Une décision contraire du créateur du logiciel. |
 | Dans Studio, chaque artiste crée sa propre grammaire autour des fonctions d’Hydra. Le vocabulaire d’Hydra reste entier. Un [lexique de départ](src/live/lexique.js) dit ce que chaque fonction évoque, et l’artiste le réécrit. | Le sens d’un geste appartient à qui le joue. | Aucun cas identifié. |
+| Le lexique s’écrit seulement dans Studio. Live s’en sert et le transporte sans le montrer. Les fiches restent modifiables dans Live. | Studio prépare, Live joue. | Un besoin de retoucher le lexique en plein set. |
 | Le code de l’artiste reste libre. Une proposition qu’il modifie devient son code et n’est plus limitée à la liste fermée. | Glurdy prolonge la pratique d’Hydra. | Aucun cas identifié. |
 | Un vers propose, l’artiste choisit, corrige et joue. Rien ne part tout seul. | L’artiste reste l’interprète. | Aucun cas identifié. |
 
@@ -43,7 +44,7 @@ Pris pendant la construction, sans avis du créateur du logiciel. Ils se changen
 | Prendre et rendre | Glisser sur la valeur affichée, ou les flèches du clavier. Retour au son en 1,5 seconde. Répond provisoirement à la question 5. |
 | Propositions | Les fiches dont le mot est dans le vers, puis jusqu’à quatre gestes du modèle, affichés un par un. |
 | Envoi au modèle | Entrée soumet le vers. Partent : ce vers, le mot et le code des fiches reconnues, le lexique et la liste des fonctions. Ne partent pas : les notes, le reste du poème. En distant, le destinataire reste affiché dans « modèle ». |
-| Lexique | Il s’écrit sous les fiches et voyage dans l’instrument. Tant que Studio n’existe pas, il se modifie dans Live. Il oriente le modèle sans changer ce qui lui est permis. |
+| Lexique | Tant que Studio n’existe pas, Live emploie celui de départ, ou celui de l’instrument ouvert. Il oriente le modèle sans changer ce qui lui est permis. |
 | Changer de moteur | Possible à tout moment. En cas de panne, les fiches et le code continuent. |
 | Geste joué | Il remplace le précédent dans le code, sous la ligne `// geste`. |
 | Moteur du navigateur | Qwen2.5-Coder 1.5B par `@wllama/wllama` 4.1.0, sur la carte graphique si le navigateur le permet. |

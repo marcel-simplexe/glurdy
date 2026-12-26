@@ -4,32 +4,16 @@
 // Une fonction de l’artiste se déclare de la même façon :
 //   fonction houle(hauteur 0..2) : Soulève la surface de l’eau.
 //   ...son code JavaScript
-// Le lexique dit au modèle ce que chaque fonction évoque, jusqu’à la prochaine ligne vide :
-//   lexique de la couleur
-//   brightness : jour, éblouissement ; plus bas, nuit
 import { bornes } from './bornes.js'
 
 const FONCTION = /^fonction\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)\s*:\s*(.*)$/
 const FICHE = /^([^\s():;=.{}?][^():;=.{}?]*?)\s+:(?:\s+(.*))?$/
-const LEXIQUE = /^lexique(?:\s[^:]*)?$/
-const ENTREE = /^([A-Za-z_$][\w$]*)([^:]*?)\s+:\s+(.+)$/
 const RESERVES = ['src', 'out', 'vers', 'son', 'o0', 'o1', 'o2', 'o3', ...Object.keys(bornes)]
-const DICIBLES = new Set(['vers', 'son', ...Object.keys(bornes)])
 
 export function lireFiches(texte) {
-  const fiches = [], fonctions = [], lexique = [], erreurs = []
+  const fiches = [], fonctions = [], erreurs = []
   let bloc = null, vide = true
   for (const ligne of texte.replaceAll('\r\n', '\n').split('\n')) {
-    if (vide && LEXIQUE.test(ligne.trim())) { bloc = 'lexique'; vide = false; continue }
-    if (bloc === 'lexique') {
-      const e = ligne.trim().match(ENTREE)
-      if (!ligne.trim()) bloc = null
-      else if (!e) erreurs.push('lexique : écrire « fonction : ce qu’elle évoque »')
-      else if (!DICIBLES.has(e[1])) erreurs.push('lexique : fonction inconnue, ' + e[1])
-      else lexique.push({ nom: e[1], precision: e[2], sens: e[3] })
-      vide = !ligne.trim()
-      continue
-    }
     const f = vide && ligne.match(FONCTION), c = vide && !f && ligne.match(FICHE)
     if (f) {
       const parametres = f[2].split(',').map(s => s.trim()).filter(Boolean).map(s => {
@@ -51,7 +35,6 @@ export function lireFiches(texte) {
   return {
     fiches: fiches.map(({ mot, note, corps }) => ({ mot, note, code: corps.trim() })).filter(f => f.code),
     fonctions: fonctions.map(f => ({ ...f, corps: f.corps.trim() })).filter(f => f.corps && !RESERVES.includes(f.nom)),
-    lexique,
     erreurs
   }
 }

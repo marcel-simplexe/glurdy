@@ -6,7 +6,7 @@ Ce document décrit la cible. `live.html` existe en première version, Studio et
 
 | Fichier | Rôle | Reçoit | Produit |
 |---|---|---|---|
-| `studio.html` | Préparer : fiches, fonctions déclarées, scripts, matières | un instrument `.glurdy` | un instrument `.glurdy` |
+| `studio.html` | Préparer : lexique, fiches, fonctions déclarées, scripts, matières | un instrument `.glurdy` | un instrument `.glurdy` |
 | `live.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip`, et un instrument `.glurdy` si l’artiste enregistre ses changements |
 | `archives.html` | Relire et monter le poème | une session `.zip` | |
 
@@ -88,7 +88,7 @@ Dans le texte des fiches, l’artiste l’écrit ainsi, puis met son code en des
 fonction houle(hauteur 0..2) : Soulève la surface de l’eau.
 ```
 
-**Le lexique** dit au modèle ce que chaque fonction évoque pour l’artiste. Il s’écrit dans le même texte que les fiches :
+**Le lexique** dit au modèle ce que chaque fonction évoque pour l’artiste. Il s’écrit dans Studio, comme un texte :
 
 ```text
 lexique de la couleur
@@ -147,14 +147,14 @@ La projection est une seconde fenêtre qui reçoit une copie de l’image.
 Les deux fichiers portent un nom de format et un numéro de version entier, lus avant tout le reste :
 
 ```json
-{ "format": "glurdy-instrument", "version": 2 }
+{ "format": "glurdy-instrument", "version": 3 }
 ```
 
 ```json
 { "format": "glurdy-session", "version": 1 }
 ```
 
-L’instrument est en version 2 depuis l’ajout du lexique : un instrument de version 1 reçoit à l’ouverture le lexique de départ. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
+L’instrument est en version 3, où le lexique a son propre champ. À l’ouverture, un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé aux fiches, en est séparé. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
 
 | | Instrument `.glurdy` | Session `.zip` |
 |---|---|---|

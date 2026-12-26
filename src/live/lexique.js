@@ -1,3 +1,37 @@
+import { bornes } from './bornes.js'
+
+// Le lexique dit au modèle ce que chaque fonction évoque. Il s’écrit dans Studio ; Live s’en sert sans le montrer.
+//   lexique de la couleur
+//   brightness : jour, éblouissement ; plus bas, nuit
+const TITRE = /^lexique(?:\s[^:]*)?$/
+const ENTREE = /^([A-Za-z_$][\w$]*)([^:]*?)\s+:\s+(.+)$/
+const CONNUES = new Set(['vers', 'son', ...Object.keys(bornes)])
+
+export function lireLexique(texte) {
+  const entrees = [], erreurs = []
+  for (const ligne of texte.split(/\r?\n/).map(l => l.trim())) {
+    if (!ligne || TITRE.test(ligne)) continue
+    const e = ligne.match(ENTREE)
+    if (!e) erreurs.push('lexique : écrire « fonction : ce qu’elle évoque »')
+    else if (!CONNUES.has(e[1])) erreurs.push('lexique : fonction inconnue, ' + e[1])
+    else entrees.push({ nom: e[1], precision: e[2], sens: e[3] })
+  }
+  return { entrees, erreurs }
+}
+
+// Dans un instrument de version 2, le lexique était mêlé aux fiches, en blocs titrés.
+export function separer(texte) {
+  const fiches = [], lexique = []
+  let dedans = false, vide = true
+  for (const ligne of texte.replaceAll('\r\n', '\n').split('\n')) {
+    if (vide) dedans = TITRE.test(ligne.trim()) || dedans && !ligne.trim()
+    ;(dedans ? lexique : fiches).push(ligne)
+    vide = !ligne.trim()
+  }
+  const propre = l => l.join('\n').trim() && l.join('\n').trim() + '\n'
+  return { fiches: propre(fiches), lexique: propre(lexique) }
+}
+
 // Lexique de départ : ce que chaque fonction évoque. Une proposition, que chaque artiste réécrit.
 export const lexique = `lexique des sources
 noise : brume, fumée, nuages, matière vivante
