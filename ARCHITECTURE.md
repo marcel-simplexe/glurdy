@@ -44,6 +44,8 @@ La scène ne dépend jamais du moteur d’interprétation. Elle démarre, réagi
 
 La fenêtre de projection ne reçoit que l’image et les textes que l’artiste a choisi de montrer. Propositions en attente, brouillons et réglages restent sur l’écran privé.
 
+**Le vers dans l’image** s’obtient avec « jouer avec le vers », à chaque fois que l’artiste le demande. La scène reçoit alors ce vers, et lui seul, le dessine sur une toile et la dépose dans `s3`, une source d’Hydra. Live ajoute `.layer(src(s3))` après l’image de départ du motif, qui transforme donc le texte avec elle. Un motif appelé par son nom est remplacé par son code. Le résultat s’inscrit dans « motif », où l’artiste peut déplacer ou retirer ce morceau. Jouer un motif sans le vers le fait disparaître.
+
 ## Les moteurs d’interprétation
 
 L’artiste en choisit un, ou aucun.
@@ -125,7 +127,7 @@ Il reste libre : JavaScript, `setFunction()`, shaders, bibliothèques. Il ne pas
 
 Cette liberté impose une séparation. Du code ouvert dans la même page que l’interface pourrait lire la clé API, les notes privées et le journal. La scène doit donc s’exécuter dans un contexte isolé, sans accès implicite aux données privées. Un essai avec une `iframe` en bac à sable a bien bloqué une lecture directe, sans qualifier l’isolation complète ([détail](essais/moteur/README.md)). Live retient ce mécanisme :
 
-- la scène est une `iframe` en bac à sable, d’origine distincte, qui ne reçoit que du code à jouer, des mesures de son, la souris, les images captées à sa demande et les touches frappées dans l’éditeur du motif. Elle ne reçoit jamais les touches du poème ni de la clé ;
+- la scène est une `iframe` en bac à sable, d’origine distincte, qui ne reçoit que du code à jouer, des mesures de son, la souris, les images captées à sa demande et les touches frappées dans l’éditeur du motif. Elle reçoit un vers seulement quand l’artiste le joue dans l’image. Elle ne reçoit jamais les touches du poème ni de la clé ;
 - le micro reste dans Live. Le navigateur refuse la caméra et l’écran à un cadre isolé : la page les ouvre quand le code joué les demande, avec l’accord du navigateur, et passe les images à la scène ([captures.js](src/live/captures.js)) ;
 - ce cadre n’a pas de stockage : `localStorage` y échoue. Les images et vidéos enregistrées par `screencap()` et `vidRecorder` se téléchargent ;
 - le cadre hérite de la politique de sécurité de la page, qui doit donc permettre du code libre. Une fois la scène ouverte, Live s’interdit à lui-même toute évaluation de texte ;

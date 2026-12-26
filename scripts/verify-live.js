@@ -229,6 +229,43 @@ export async function verifierLive(html, root, executablePath) {
     assert.match(await page.locator('#code .cm-content').textContent(), /\/\/ motifsolid\(0, 0, 1\)/)
     await page.click('[data-mode=vers]')
 
+    // Le vers entre dans l’image seulement si on le demande, projection comprise, et en sort au motif suivant
+    const blancs = async () => page.evaluate(async b64 => {
+      const image = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))]))
+      const c = new OffscreenCanvas(image.width, image.height).getContext('2d')
+      c.drawImage(image, 0, 0)
+      const { data } = c.getImageData(100, 100, 440, 160)
+      let n = 0
+      for (let i = 0; i < data.length; i += 4) if (data[i] > 200) n++
+      return n
+    }, (await page.screenshot({ style: 'main, header, footer { opacity: 0 !important }' })).toString('base64'))
+    const jusqua = async oui => {
+      for (let i = 0; i < 40; i++) { if (oui(await blancs())) return; await page.waitForTimeout(100) }
+      assert.fail('le vers dans l’image : ' + await blancs() + ' points blancs')
+    }
+    assert.equal(await blancs(), 0)
+    await page.keyboard.press('Control+Shift+Enter')
+    await jusqua(n => n > 300)
+    assert.match(await page.locator('#code .cm-content').textContent(), /solid\(0, 0, 1\)\.layer\(src\(s3\)\)\.out\(o0\)/)
+    await propositions.nth(2).getByText('jouer', { exact: true }).click()
+    await jusqua(n => n === 0)
+    await propositions.nth(2).getByText('jouer avec le vers').click()
+    await jusqua(n => n > 300)
+
+    // « modifier » ouvre la proposition dans motif sans la jouer ; un motif nommé y montre son code
+    await page.click('[data-mode=vers]')
+    await propositions.nth(2).locator('.cm-content').fill('braise()')
+    await page.keyboard.press('Alt+Enter')
+    await dit('rien n’est joué')
+    assert.match(await page.locator('#code.vu .cm-content').textContent(), /\/\/ motifsrc\(o1\)\.saturate\(0\)/)
+    await page.waitForTimeout(300)
+    assert(await blancs() > 300, 'la proposition a été jouée')
+    await page.keyboard.type('solid(0, 1, 0).out(o0) // ')
+    await page.keyboard.press('Control+Enter')
+    await image(c => c[1] > 200 && c[2] < 30)
+    assert.notEqual(await voix.getAttribute('class'), 'erreur')
+    await page.click('[data-mode=vers]')
+
     // Motif gardé sous un nom, fichiers sans clé, réouverture sans jouer
     await page.keyboard.press('Control+ArrowDown')
     await propositions.nth(3).getByText('garder').click()

@@ -19,6 +19,8 @@ Elles priment sur tous les documents antérieurs.
 | En distant, Glurdy annonce ce qui est envoyé et à qui. | Le poème et les notes sont privés. | Aucun cas identifié. |
 | Le modèle n’écrit que des appels à une liste fermée : fonctions Hydra autorisées et motifs de l’artiste, avec nom, réglages bornés et description. Toute sortie est vérifiée avant exécution. | Une sortie de modèle n’est pas digne de confiance. | Une liste trop pauvre pour des motifs intéressants. On l’élargirait, sans lever la vérification. |
 | Les fonctions visuelles d’Hydra sont autorisées au modèle, avec `out()` et dans des [bornes fixées](src/live/bornes.js). `sum()` est écartée. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie. | Ne pas appauvrir les motifs par avance. `sum()` ne fonctionne pas dans `hydra-synth` 1.4.0. Les autres exclusions évitent d’introduire du code, du réseau ou une capture. | Des images illisibles ou trop sages : on ajuste les bornes. |
+| L’artiste peut faire entrer son vers dans l’image en le jouant. Le texte est pris dans l’image et transformé par le motif, dans la police du code. | Le vers devient matière, et rien n’est montré au public sans être demandé. | Des vers trop peu lisibles en jeu. |
+| Archives n’est pas développé pour l’instant. | Décision du créateur du logiciel. | Sa décision contraire. |
 | Glurdy n’ajoute aucune fonction à Hydra. `vers()` et `son()`, d’abord ajoutées, sont retirées. L’artiste peut composer ses propres fonctions dans Studio. Tout script Hydra fonctionne tel quel. | Un seul langage à connaître, et un code qui se partage avec Hydra. | Une décision contraire du créateur du logiciel. |
 | Le modèle peut écrire un motif lié au son, sous la même vérification que les autres. | Le son traverse l’image. | Des motifs sonores incontrôlables en jeu. |
 | L’artiste peut prendre à la main une valeur pilotée par le son, puis la lui rendre. **Essentiel**, selon le créateur du logiciel. | L’artiste reste l’interprète, y compris face à la musique. | Aucun cas identifié. |
@@ -49,6 +51,7 @@ Pris pendant la construction, sans avis du créateur du logiciel. Ils se changen
 | Studio | Trois textes sur l’image : scène de départ, motifs, lexique. Chacun s’essaie avec Ctrl + Entrée. Sur une ligne du lexique, Studio montre ce que fait la fonction. |
 | Lexique | Live emploie celui de l’instrument ouvert, ou celui de départ. Il oriente le modèle sans changer ce qui lui est permis. |
 | Changer de moteur | Possible à tout moment. En cas de panne, le code et les motifs joués par leur nom continuent. |
+| Modifier un motif | « modifier » ouvre la proposition dans l’écran « motif » sans la jouer. |
 | Garder un motif | « garder » demande un nom. Le vers devient la phrase du motif, qui entre dans l’instrument, à enregistrer pour le retrouver dans Studio. |
 | Motif joué | Il remplace le précédent dans le code, sous la ligne `// motif`. |
 | Moteur du navigateur | Qwen2.5-Coder 1.5B par `@wllama/wllama` 4.1.0, sur la carte graphique si le navigateur le permet. |
