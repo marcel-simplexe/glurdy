@@ -1,3 +1,5 @@
+> **Archive · ne fait plus foi.** Document conservé pour mémoire depuis le 26 décembre 2026. Références actuelles : [README](../../README.md).
+
 # Glurdy — Cahier des charges pour le développement avec ChatGPT
 
 **Version 1.8 · 21 décembre 2026 · Spécification de développement**
@@ -8,7 +10,7 @@ Cette version remplace la v1.7. Elle introduit la vision artistique dans les con
 
 ### Références du projet
 
-Lire en premier [VISION.md](../VISION.md), à la racine du dépôt. La [note de concept](Glurdy-note-de-concept-v1.8.md) montre comment cette intention se traduit dans le jeu. Le présent cahier fixe les exigences et les critères de recette.
+Lire en premier [VISION.md](../VISION-ancienne.md), à la racine du dépôt. La [note de concept](Glurdy-note-de-concept-v1.8.md) montre comment cette intention se traduit dans le jeu. Le présent cahier fixe les exigences et les critères de recette.
 
 Quand le cahier laisse un choix ouvert, s’appuyer sur la vision pour trancher. Préserver la continuité de l’image, la liberté de saisir puis de rendre les liaisons son → image, le dialogue entre écriture et projection, la maîtrise du déclenchement et l’autonomie du poème. Si une exigence contredit cette vision, décrire le conflit et demander un arbitrage avant de changer le périmètre.
 

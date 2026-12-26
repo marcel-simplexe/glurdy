@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {cards,request,validate,resolve} from '../lecture/plan.js'
+import {cards,request,validate,resolve} from '../essais/lecture/plan.js'
 
 test('D05 · autorisations distinctes, retrait et passage intact',()=>{
   const data={line:'  le ciel  ',context:'JAMAIS503',note:'NOTE707'}

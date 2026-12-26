@@ -1,21 +1,41 @@
-# Glurdy
+# Vision
 
 **Écrire un poème en jouant l’image.**
 
-Glurdy est un instrument de création poétique et audiovisuelle en temps réel. Il permet d’écrire, d’interpréter et de jouer l’image depuis le langage, de construire ses propres correspondances sensibles et de faire émerger, au cours d’une même performance, une œuvre visuelle et une œuvre littéraire.
+Glurdy est un instrument de création poétique et audiovisuelle en temps réel, dans la continuité d’Hydra. Sur scène, l’artiste improvise un texte et des images. Un vers peut devenir un geste visuel. Il peut aussi rester un vers.
 
-Glurdy est un instrument de livecoding visuel et poétique qui s’inscrit dans la continuité d’Hydra.
+Une métaphore peut infléchir un mouvement, une répétition entretenir une boucle, un vers suspendre une transformation. Le son traverse l’image. L’image nourrit à son tour l’écriture. Le public peut assister à cette conversation entre les mots, le code et la matière visuelle.
 
-Sur scène, l’artiste improvise un texte et des images. Chaque vers peut devenir un geste visuel, interprété par un petit modèle de langage embarqué localement, à partir d’un répertoire de fonctions et d’associations poétiques que l’artiste enrichit au fil de sa pratique.
+Glurdy emprunte son nom à la hurdy-gurdy, la vielle à roue. Comme elle, il entretient une matière continue que les doigts de l’interprète viennent transformer. La roue est devenue une boucle de rendu. Le bourdon, une image en mouvement. Le clavier, un lieu d’écriture.
 
-Une métaphore peut infléchir un mouvement, une répétition entretenir une boucle, un vers suspendre une transformation. L’artiste reste libre de modifier le code proposé, de le jouer au moment choisi, de l’écarter ou de programmer directement dans le langage d’Hydra.
+## Le pari
 
-Le son traverse également l’image. L’artiste peut saisir les relations qui les unissent, les infléchir, les suspendre et les rendre au mouvement de la musique.
+Un même vers peut avoir deux vies. Sur scène, il suggère un geste que l’artiste décide de jouer. Après le set, il peut tenir sa place dans un poème, même séparé de l’image.
 
-L’image nourrit à son tour l’écriture. Le public peut assister à cette conversation entre les mots, le code et la matière visuelle.
+La question décisive est celle de l’écriture : **le texte garde-t-il une liberté poétique quand on attend de lui un effet précis, au bon moment ?** Rien ne le démontre encore.
 
-Chaque performance laisse une trace. Les vers, les gestes et les transformations sont conservés dans une archive à partir de laquelle l’artiste peut composer un poème autonome et préparer ses prochaines improvisations.
+## Principes stables
 
-Glurdy emprunte son nom à la hurdy-gurdy, la vielle à roue. Comme elle, il entretient une matière continue que les doigts de l’interprète viennent transformer.
+**L’artiste décide de jouer.** Écrire, demander une interprétation, recevoir une proposition, la corriger et la jouer sont des actes distincts. Une proposition peut être ignorée. Rien ne part tout seul.
 
-La roue est devenue une boucle de rendu. Le bourdon, une image en mouvement. Le clavier, un lieu d’écriture.
+**Le poème n’est pas une commande.** Silences, blancs, répétitions, ambiguïtés et contradictions ont leur place. Glurdy ne corrige ni ne normalise ce que l’artiste écrit. Un vers garde sa valeur sans geste ni code.
+
+**Deux œuvres d’égale importance.** L’œuvre visuelle et l’œuvre littéraire peuvent naître du même set. Le montage du poème après coup ne modifie pas la trace de ce qui a été joué.
+
+**Les correspondances appartiennent à l’artiste.** Il construit son répertoire d’associations entre mots et gestes, avec ses singularités et ses contradictions. Ses choix explicites passent avant toute proximité calculée par une machine. Le modèle sert ce répertoire, il ne l’uniformise pas.
+
+**Le code reste libre.** L’artiste conserve le langage d’Hydra, JavaScript, ses fonctions, ses shaders et ses bibliothèques. Les limites imposées au modèle ne s’appliquent pas à lui.
+
+**Le jeu continue.** L’image, l’écriture et le code direct restent disponibles pendant qu’une interprétation se prépare ou échoue. On peut jouer sans modèle.
+
+**Ce qui est privé le reste.** Conserver un texte, s’en servir pour orienter une interprétation et le montrer au public sont trois autorisations distinctes.
+
+**Les traces sont honnêtes.** La session garde ce qui a été écrit, proposé, corrigé et joué. Une limite de relecture se signale, elle ne se masque pas. Une mesure, une simulation et un jugement artistique ne se confondent pas.
+
+## Ce qui mettrait la promesse en défaut
+
+- Les artistes reviennent au code aux moments décisifs : le double geste, écrire puis jouer, coûterait trop cher.
+- Les propositions du modèle n’apportent rien de plus que les fiches de l’artiste : le modèle ne se justifierait pas.
+- Les vers sont écrits pour se faire comprendre de la machine, et aucun ne mérite d’être repris le lendemain : la promesse poétique resterait à construire.
+
+Une façon de l’éprouver consiste à comparer, avec des artistes familiers d’Hydra et sur une même matière sonore, le code direct, le jeu avec les fiches seules et le jeu avec un modèle, puis à leur demander le lendemain quels vers ils gardent.

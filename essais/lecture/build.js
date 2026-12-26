@@ -36,7 +36,7 @@ if(integrated) {
     const file=readdirSync(path).find(n=>/^licen[cs]e(\..*)?$/i.test(n))
     if(file)notices.push(name+'\n'+text(path+'/'+file))
   }
-  add('<details><summary>Hydra et dépendances · sources disponibles dans dev/mand-02</summary><pre>'+esc(notices.join('\n'))+'</pre></details>')
+  add('<details><summary>Hydra et dépendances · sources dans essais/lecture du dépôt</summary><pre>'+esc(notices.join('\n'))+'</pre></details>')
 }
 add('<details><summary>Notices</summary><pre>'+esc([name,'Qwen2.5 0.5B Instruct ou SmolLM2 135M Instruct selon la variante · Apache 2.0', 'multilingual-e5-small · MIT',text(root+'/Microsoft'),text(root+'/Apache'),text(root+'/llama'),text('node_modules/@wllama/wllama/LICENCE')].join('\n'))+'</pre></details>')
 pack('wasm','node_modules/@wllama/wllama/esm/single-thread/wllama.wasm')

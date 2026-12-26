@@ -1,109 +1,89 @@
 # Décisions et questions ouvertes
 
-Le cahier v1.8 et la vision constituent le cadre initial. Consigner ici les arbitrages ultérieurs en conservant la date, le motif, les solutions examinées, les conséquences, les preuves et les exigences touchées.
+Les **choix** sont ceux du créateur du logiciel. Les colonnes **Raison** et **Ce qui ferait changer d’avis** ont été rédigées à partir du dossier, sans qu’il les ait dictées : elles restent à confirmer.
 
-## Questions à instruire
+## Décisions du 26 décembre 2026
 
-| Question | Première preuve attendue |
-|---|---|
-| Quelle taille permet encore une ouverture et une distribution simples ? | 01.1 et 01.3, mesurer le HTML nu puis avec les poids natifs. |
-| Quels écarts avec Hydra subsistent ? | 01.2, mêmes entrées et dépendances, comparaison documentée. |
-| Quel modèle et quel moteur d’inférence retenir ? | 01.3 et 01.4, licence, inférence réelle hors ligne et mesures sous rendu. |
-| Quelle valeur ajoute la composition par le modèle ? | 01.6 puis passe 4, essai R06 à fiches constantes. |
-| Jusqu’où peut-on rejouer un set ? | 01.5 puis passe 6, comparer les segments avec et sans sources enregistrées. |
-| Quelle licence pour Glurdy ? | Décision de l’auteur, distincte de l’inventaire des licences tierces. |
+Elles priment sur tous les documents antérieurs.
 
-## 2026-12-21 · Session 00
+| Choix | Raison | Ce qui ferait changer d’avis |
+|---|---|---|
+| Glurdy est hors Cadastre. | Non communiquée. | Une décision contraire du créateur du logiciel. |
+| Trois HTML : Studio prépare, Live joue et projette, Archives relit et monte. Aucun passage de l’un à l’autre pendant un set. | Chaque fichier reste simple, et le set ne dépend que de Live. | Un besoin de scène qui exige Studio ou Archives en plein jeu. |
+| Deux fichiers d’échange versionnés : instrument `.glurdy`, de Studio vers Live ; session `.zip`, de Live vers Archives. | Les trois HTML peuvent évoluer séparément. | Un échange nécessaire dans un autre sens. Voir la question 3. |
+| Hydra et les bibliothèques sont dans les HTML, qui s’ouvrent hors ligne. | Pouvoir jouer sans réseau ni installation. | Un fichier trop lourd pour s’ouvrir confortablement. |
+| Licence AGPL-3.0. | Hydra, embarqué, est sous AGPL-3.0. | Le remplacement d’Hydra. |
+| Moteur d’interprétation au choix : navigateur, machine ou distant. On joue aussi sans modèle. | Les postes, les budgets et les exigences de confidentialité diffèrent. | Un moteur inutilisable sur scène, ou trop coûteux à maintenir. |
+| Dans le navigateur, les poids viennent de Hugging Face puis restent en cache. | Garder des HTML légers. | Un cache peu fiable, ou un téléchargement impossible depuis un fichier local. |
+| La clé API reste en mémoire, jamais dans un fichier. | Un instrument ou une session se transmet, une clé non. | Aucun cas identifié. |
+| En distant, Glurdy annonce ce qui est envoyé et à qui. | Le poème et les notes sont privés. | Aucun cas identifié. |
+| Le modèle n’écrit que des appels à une liste fermée : fonctions Hydra autorisées et fonctions déclarées par l’artiste, avec nom, paramètres bornés et description. Toute sortie est vérifiée avant exécution. | Une sortie de modèle n’est pas digne de confiance. | Une liste trop pauvre pour des gestes intéressants. On l’élargirait, sans lever la vérification. |
+| Le code de l’artiste reste libre. | Glurdy prolonge la pratique d’Hydra. | Aucun cas identifié. |
+| Un vers propose, l’artiste choisit, corrige et joue. Rien ne part tout seul. | L’artiste reste l’interprète. | Aucun cas identifié. |
 
-Pour DEP01 à DEP04, Node 24.22.3 suffit à assembler trois sources en ordre fixe sans regroupeur ni dépendance applicative. Le verrou npm fixe les outils du test navigateur. Chromium système bloque les URL locales dans le cloud et le CDN Playwright a refusé Firefox (403). Le binaire Chromium de test issu du registre npm permet une vérification Linux reproductible. Voir [les mesures](DEVELOPPEMENT.md#session-00). Réexaminer ce choix lors de l’intégration des ressources natives.
+### Premier live.html
 
-### Audit du cadrage
+Il contient : vers, propositions, Jouer, code direct, édition des fiches, fenêtre de projection, réaction au son, journal de session exportable. Rien d’autre n’est promis.
 
-Le § 2 inclut le socle DEP en passe 1, SESSION-00 en avance la préparation. Les quatre commandes existent dès maintenant. Les critères sur le modèle, le PDF et les versions qualifiées restent ouverts. Aucun conflit bloquant relevé avec la vision. Le fichier LICENSE figurant dans l’arborescence cible attend la décision de l’auteur.
+## Décisions antérieures conservées
 
-| Risque prioritaire | Mesure et décision |
-|---|---|
-| Restrictions locales et limites de distribution (U01, REF02, DEP04) | En 01.1 relever taille, délai d’ouverture et erreurs par navigateur hors réseau. En 01.3 comparer le fichier avec poids aux limites du canal avant choix du modèle. |
-| Écarts visuels (P01, REF01) | En 01.2 comparer les images à entrées et horloges égales, consigner les écarts avant extension du corpus. |
-| Blocage du rendu et droits des poids (REF03–04) | En 01.3 vérifier redistribution et première réponse sans cache. En 01.4 comparer mémoire, délais et images perdues avec et sans inférence avant de fixer les profils. |
-| Relecture incomplète et vie privée (D01, J01) | En 01.5 comparer événements et sorties avec et sans médias. Identifier les segments non reproductibles. En passe 5 vérifier les refus d’accès avant export. |
-| Perte de maîtrise du geste (G01–08, R06) | En 01.6 observer curseur, délai et déclenchement explicite, puis comparer à fiches constantes en passe 4 avec l’artiste. |
+Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les précédentes. Leur instruction complète est dans les [anciennes décisions](archive/DECISIONS-anciennes.md).
 
-## Registre des consultations
+| Choix | Raison | Ce qui ferait changer d’avis |
+|---|---|---|
+| Employer `hydra-synth` 1.4.0 instrumenté de l’extérieur, sans modifier ses sources (ARB-006). | Images identiques sur la scène d’essai, liberté de code préservée, retour facile. | Une fonction qui exige un état interne inaccessible. |
+| Isoler les scripts de l’artiste sans en exclure une famille, et sans accès implicite aux données privées (ARB-002). | Liberté de code et vie privée à la fois. | Un script important impossible à isoler. |
+| Un vers jamais soumis ne sert de contexte à une autre demande qu’avec une autorisation propre (ARB-003). | Écrire n’est pas consentir à l’usage du texte. | Aucun cas identifié. |
+| Quand l’artiste projette le code, le dernier code joué s’affiche sans confirmation à chaque fois (ARB-004). | Ne pas interrompre le jeu. | Une fuite constatée de commentaire ou d’adresse privée. |
 
-Appliquer [DIALOGUE.md](DIALOGUE.md) et le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md), § 2. Avant attribution, consulter les entrées ouvertes, closes et provisoires. Incrémenter le plus grand numéro connu par catégorie ARB, QST, ALT, ALR ou VAL. Les exemples ne comptent pas. Conserver les lettres et les réserves. Relier toute nouvelle consultation qui change substantiellement les options.
+**Ne s’appliquent plus** : le fichier unique `glurdy.html`, ses trois espaces reliés en mémoire, le modèle local obligatoire embarqué dans le HTML, le module et la sélection échangés entre espaces, l’autorité des deux cahiers, les 57 sessions, les mandats et les niveaux d’autonomie.
 
-À l’ouverture, noter identifiant, date, question, options, exigences, doctrine, statut, travail suspendu, travaux indépendants et lien vers la preuve. À la clôture, ajouter réponse exacte du créateur, justification exprimée, portée, durée, conséquences documentaires et techniques, preuve attendue et conditions de réexamen. Une recommandation ne vaut pas décision. Conserver l’historique.
+## Contradictions relevées
 
-### Consultations ouvertes
+### Entre les décisions elles-mêmes
 
-Aucun arbitrage ouvert.
+1. **« Hors ligne » et moteur du navigateur.** Le HTML s’ouvre hors ligne, mais ce moteur demande un premier téléchargement, environ 1,1 Go pour Qwen2.5-Coder 1.5B. Hors ligne sans cache, on joue sans modèle.
+2. **Fiches modifiées dans Live.** Live édite des fiches, mais l’instrument ne va que de Studio vers Live. Rien ne ramène ces changements dans Studio. Voir la question 3.
+3. **Clé en mémoire et code libre.** Sans isolation, le code de l’artiste ou une bibliothèque chargée pourrait lire la clé. L’isolation devient nécessaire dès le moteur distant.
 
-Les questions techniques du début du journal restent à instruire. Leurs numéros de session renvoient au découpage initial.
+### Avec le code existant
 
-### Décisions du 23 décembre 2026
+4. La page témoin et sa politique de sécurité interdisent toute connexion, et la fabrication refuse toute adresse web dans les sources. C’est juste pour le témoin. Live devra autoriser des destinations précises, sans supprimer le contrôle.
+5. La fabrication n’assemble que trois fichiers par page. Elle ne sait pas encore embarquer Hydra ni ses notices de licence.
+6. Le [banc de lecture](essais/lecture/README.md) met les poids dans un HTML de 847 Mo et ne laisse au modèle que l’ordre de deux gestes. Il ne préfigure ni le chargement ni la génération décidés.
+7. Les gestes de ce banc durent dans le temps, et les anciens documents écrivaient `vj.to({ angle: 0.4 }, 8)`. Une liste limitée à Hydra et aux fonctions déclarées n’offre pas cette durée d’emblée. Voir la question 5.
+8. Le meilleur essai de génération repose sur une grammaire GBNF. Ollama, LM Studio et les services distants n’offrent pas forcément cette contrainte. Son résultat ne vaut pas pour eux.
 
-Réponses explicites du créateur sans réserve ni justification supplémentaire communiquée. Les motifs de vigilance ci-dessous décrivent les enjeux techniques. Les choix ARB-001 à ARB-004 sont des règles générales jusqu’à décision explicite contraire. Tout écart, y compris une régression ou une restriction probable, rouvre la consultation. Les preuves produit restent à obtenir.
+### Avec les licences
 
-#### ARB-001 · Autorité documentaire
+Lecture technique, pas un avis juridique.
 
-- Question · Quels éléments du cahier engagent le comportement ? § 2.1, DEP03, F08, P05, DOCT-01/06/09.
-- A sépare garanties et moyens prescrits. B rend toute prescription reprise fonctionnellement normative.
-- **ARB-001 : A** · Le cahier fonctionnel définit l’usage et la recette. Conserver les moyens prescrits dans la référence technique v1.8, sans abandon implicite. Vérifier le classement avec F08 (LaTeX et composition 10/12), P05 et DEP02, et réexaminer avant toute substitution.
+9. **Hydra.** Le paquet déclare « AGPL » sans préciser la version, et joint le texte de la version 3. Il ne dit pas si une version ultérieure est permise.
+10. **Distribution.** Fournir un HTML qui contient Hydra oblige à donner accès au code source correspondant et aux notices. Le premier `live.html` devra les porter.
+11. **Bibliothèques des bancs.** Three.js, wllama et les dépendances d’Hydra sont sous MIT ou ISC, le découpeur de texte de Hugging Face sous Apache 2.0. Aucune incompatibilité connue avec l’AGPL-3.0.
+12. **Modèles.** Qwen2.5-Coder 0.5B et 1.5B sont sous Apache 2.0. **La version 3B est sous licence de recherche Qwen**, qui exclut l’usage commercial sans accord : avis, ne pas la proposer par défaut. Les poids restent sous leur propre licence, puisqu’ils ne sont pas dans les HTML.
+13. **E5.** Le modèle d’origine est sous MIT, mais la conversion utilisée dans le banc ne déclare aucune licence.
 
-#### ARB-002 · Compatibilité Hydra
+## Questions ouvertes
 
-- Question · Faut-il exclure les scripts qui dépendent du document hôte ? P01, I03–I04, D03, H03, DOCT-01/02/08.
-- A conserve l’objectif intégral sous isolation. B exclut cette famille.
-- **ARB-002 : A** · Maintenir P01 et l’isolation, sans accès privé implicite. Comparer à conditions égales fonction personnelle, shader et canevas externe, avec témoins de confidentialité. Soumettre toute incompatibilité résiduelle au créateur.
+Les questions 1 à 6 pèsent sur la construction du premier `live.html`.
 
-#### ARB-003 · Contexte d’un vers jamais soumis
-
-- Question · Une autorisation distincte suffit-elle ? V05–V06, D02, D05, BIB06, DOCT-04/05/08.
-- A autorise le contexte sur consentement spécifique. B exige aussi une soumission antérieure.
-- **ARB-003 : A** · Distinguer contexte, interprétation et diffusion. Vérifier l’absence du témoin avant accord, sa présence autorisée puis son exclusion dès la demande suivant le retrait. Contrôler aussi les extraits réutilisés, le module et l’export.
-
-#### ARB-004 · Projection du code
-
-- Question · Le choix du mode complet suffit-il ? PJ01–PJ03, L01, I03, REC01/03, F03, DOCT-03/08/09.
-- A conserve la projection immédiate du dernier succès. B ajoute une autorisation par fragment.
-- **ARB-004 : A** · Conserver PJ03 et REC03 sans confirmation supplémentaire. Signaler le risque des commentaires et URL. Avec un témoin fictif, comparer le code exact, le passage sans code, le noir, les erreurs et la réapparition du dernier succès au retour en mode complet.
-
-#### ARB-005 · Étude du moteur
-
-- Question · Faut-il garder une cible unique ? P01, P05, J03, H01–H03, § 5.18, DOCT-01/02/09.
-- A garde le moteur propre comme cible unique. B compare trois voies avant choix.
-- **ARB-005 : B** · Mandat limité à une étude ultérieure. Comparer instrumentation de la référence, adaptation et moteur propre compatible. Sur un témoin intact, comparer temps, pixels, erreurs, ouverture, isolation, mémoire et trois restaurations. Examiner licences et maintenance. Revenir au créateur avec les résultats avant choix. Aucune architecture définitivement retenue.
-
-#### VAL-001 · Passage à la phase B
-
-Le créateur a répondu « Oui » à la validation de la phase A et à l’autorisation d’exécuter B selon le périmètre initial. Mandat ponctuel pour l’harmonisation, les contrôles et la demande de fusion documentaire (DEP03–04, DOCT-09). Vérifier la CI. Aucun mandat de fusion, de phase C, de développement fonctionnel ou de release.
-
-#### VAL-002 · Passage à la phase C
-
-Le 23 décembre 2026, réponse « oui » du créateur à la validation de B et à l’étude C avant adoption. La proposition de 57 sessions a été produite hors dépôt. Cette étape est close.
-
-#### VAL-003 · Adoption avec ajustements
-
-Le 23 décembre 2026, le créateur valide les sept passes, les 57 sessions comme cadre révisable et les cinq étapes de la matrice. Il autorise leur intégration documentaire sur branche dédiée et une demande de fusion. Vérifier [les fiches](docs/SESSIONS.md), [les engagements](docs/MATRICE.md) et [les correspondances historiques](docs/CORRESPONDANCE.md).
-
-- P01/P05, DOCT-01/02 · 02.1 devient « Couvrir le langage Hydra ». Préserver les comportements existants sans extension graphique native en phase 1.
-- G07, L07, PJ01–03, DOCT-03/04/06/08 · Approfondir l’ergonomie et la singularité visuelle dans chaque passe manipulable, sans ajouter de seuil ni de fonction.
-- ARB-005, J03, H01–03, DOCT-01/02/03/08/09 · Après 01.3, présenter les trois voies et obtenir une décision explicite avant toute architecture graphique durable. La consultation sera ouverte avec les preuves disponibles. Les études indépendantes peuvent continuer dans leur périmètre autorisé.
-- DEP03, DOCT-09 · Regroupements possibles dans le mandat explicite, en préservant identifiants, dépendances, résultats et preuves. Aucun démarrage automatique.
-
-Les numéros du journal de 00 et des questions initiales restent ceux de l’ancien plan. Le présent cadre s’applique jusqu’à révision explicite. L’intégration n’autorise ni fusion, ni lancement de 01.1, ni release.
-
-## VAL-004 · Organisation des mandats · 23 décembre 2026
-
-Le créateur valide VAL-003 et institue AUT-1 à AUT-3. Les [14 regroupements](ROADMAP.md) couvrent une fois les 57 fiches. Vérifier la suite ordonnée des identifiants à chaque révision. Les règles de [décision](AGENTS.md) et de reprise restent indépendantes du nombre de conversations. Seul MAND-01 est confié en AUT-2, avec arrêt pour arbitrage après 01.3 et sans fusion fonctionnelle.
-
-### ARB-006 · Moteur graphique · 23 décembre 2026 · clos
-
-Quelle voie retenir après ARB-005 B ? A instrumenter Hydra, B adapter ses sources, C développer un moteur compatible, ou différer. P01/P05, I03/I04, S03, J03, H01–03, D03, DOCT-01/02/03/08/09. Voir [preuves, coûts et réserves](lab/README.md). Conserver le témoin et contrôler scripts, refus et reprises sur un second profil après arbitrage.
-
-**ARB-006 : A** · Le créateur retient l’instrumentation d’hydra-synth 1.4.0, sans réserve exprimée. Garder la référence intacte. Une adaptation des sources ou un moteur propre nécessiterait un nouvel arbitrage. La couverture Hydra, la fidélité des reprises et les conditions de licence restent à vérifier.
-
-### MAND-02 · 23 décembre 2026 · portée
-
-Le créateur valide MAND-01 dans ses limites expérimentales, confirme ARB-006 A et autorise la fusion de la nº 5, puis 01.4 à 01.6 en AUT-2. Qwen, E5, WASM et le conditionnement du [prototype](lecture/README.md) sont des choix d’essai réversibles. Aucune adoption durable de modèle, modification des exigences ou autorisation de diffusion. La validation ne couvre ni les essais personnels ni la fusion de MAND-02.
+| N° | Question | Ce que l’on sait | Ce qui permettrait de trancher |
+|---|---|---|---|
+| 1 | Quelle variante de l’AGPL : « version 3 seulement » ou « version 3 ou ultérieure » ? | Le texte joint est le même. Hydra ne tranche pas pour lui-même. | Le choix du créateur du logiciel, puis sa mention dans `package.json` et les sources. |
+| 2 | Par quoi commence Live, tant que Studio n’existe pas ? | Live reçoit normalement un `.glurdy`. | Choisir entre un instrument vide, un exemple intégré, ou les deux. |
+| 3 | Que deviennent les fiches modifiées pendant un set ? Archives peut-il nourrir un prochain instrument ? | Aucun échange n’est décidé vers Studio. | Choisir entre un export `.glurdy` depuis Live, une lecture de la session par Studio, ou la perte assumée. |
+| 4 | Quelles fonctions Hydra autoriser au modèle, avec quelles bornes ? Peut-il écrire une fonction liée au son, comme `() => a.fft[0]` ? | Les bornes sont décidées pour les fonctions déclarées seulement. | Une première liste, éprouvée à l’image. |
+| 5 | Comment exprimer un geste qui dure ? Prendre et rendre une valeur pilotée par le son reste-t-il voulu ? | L’ancien cadrage le prévoyait. Le premier Live ne le mentionne pas. | Le choix du créateur du logiciel. |
+| 6 | Quand l’artiste corrige une proposition, son texte devient-il du code libre ? | Avis : oui, puisque c’est alors son code. | Le choix du créateur du logiciel. |
+| 7 | Quel est le meilleur modèle ? | Qwen2.5-Coder 1.5B est le meilleur des [réglages essayés](essais/RESULTATS.md). | Un essai commun à plusieurs modèles, jugé par le créateur du logiciel. |
+| 8 | Le modèle peut-il répondre au sens du vers ? | Non démontré. | Une comparaison à l’aveugle entre propositions du bon vers et d’un autre. |
+| 9 | Combien de propositions ? | Quatre dans l’essai. Leur durée s’additionne si elles sont produites à la suite. | L’attente acceptable en jeu, mesurée. |
+| 10 | L’image reste-t-elle fluide pendant l’interprétation ? Quel seuil retenir ? | Aucune mesure sur un poste de scène. | Des mesures sur le poste de l’artiste, son et projection actifs. |
+| 11 | Quelle vitesse dans le navigateur ? | Non mesurée. Un fichier local n’a pas accès au calcul sur plusieurs fils. | Une mesure sur processeur et sur carte graphique. |
+| 12 | Garde-t-on la recherche de fiches par le sens (E5) ? | Elle fonctionne sur deux fiches. Elle ajoute un second modèle. | Une comparaison avec la recherche par mots, sur un vrai répertoire. |
+| 13 | Le moteur peut-il changer pendant un set ? Que faire s’il tombe en panne ? | L’ancien cadrage le verrouillait. Sans modèle, le jeu continue. | Le choix du créateur du logiciel. |
+| 14 | En distant, faut-il un accord à chaque envoi, ou un accord par set ? Quels services ? | L’annonce est décidée, pas sa forme. | Un essai en situation, et la vérification que chaque service accepte un appel depuis un fichier local. |
+| 15 | Quelle technique d’isolation et quelle fenêtre de projection ? | Un premier essai d’isolation est encourageant, incomplet. | Un prototype avec Three.js, micro et deux écrans. |
+| 16 | Quels navigateurs prendre en charge ? | Seul Chromium 143 a été essayé, sans interface. | Des essais sur les postes visés. |
+| 17 | Que doit produire Archives : poème, PDF, relecture autonome ? | L’ancien cadrage prévoyait les trois. Rien n’est repris d’office. | Le choix du créateur du logiciel, après le premier Live. |

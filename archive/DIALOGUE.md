@@ -1,8 +1,10 @@
+> **Archive · ne fait plus foi.** Document conservé pour mémoire depuis le 26 décembre 2026. Références actuelles : [README](../README.md).
+
 # Glurdy — Dialogue entre le créateur du logiciel et Codex
 
 **Codex travaille en profondeur et dialogue avec concision.** Chaque question doit permettre au créateur du logiciel de comprendre l’enjeu, de situer la décision et d’y répondre sans perdre le fil de sa réflexion.
 
-Ce document règle les échanges dans le fil de développement. Le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md), en particulier ses § 1 et 2, fixe les principes et les cas d’arbitrage. [AGENTS.md](AGENTS.md) encadre les interventions. [DECISIONS.md](DECISIONS.md) conserve les décisions et les questions ouvertes.
+Ce document règle les échanges dans le fil de développement. Le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md), en particulier ses § 1 et 2, fixe les principes et les cas d’arbitrage. [AGENTS.md](AGENTS-ancien.md) encadre les interventions. [DECISIONS.md](DECISIONS-anciennes.md) conserve les décisions et les questions ouvertes.
 
 ## Rôles
 

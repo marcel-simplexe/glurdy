@@ -1,4 +1,4 @@
-import {open} from '../lab/hydra.js'
+import {open} from '../moteur/hydra.js'
 import {cards,validate,normalize} from './plan.js'
 import {search} from './neighbors.js'
 import {read} from './read.js'

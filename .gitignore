@@ -8,5 +8,4 @@
 *.safetensors
 *.onnx
 *.bin
-/lab/node_modules/
-/lecture/node_modules/
+/essais/*/node_modules/

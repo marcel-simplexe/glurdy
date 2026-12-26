@@ -19,6 +19,6 @@ jobs:
       - run: ./scripts/verify
       - uses: actions/upload-artifact@v4
         with:
-          name: glurdy-dev-${{ github.sha }}
-          path: dist/glurdy.html
+          name: glurdy-html-${{ github.sha }}
+          path: dist/*.html
           if-no-files-found: error

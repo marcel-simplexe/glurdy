@@ -1,3 +1,5 @@
+> **Archive · ne fait plus foi.** Document conservé pour mémoire depuis le 26 décembre 2026. Références actuelles : [README](../../README.md).
+
 # Glurdy — Cahier des charges fonctionnel consolidé
 
 **Version 1.9 · 22 décembre 2026 · Référence fonctionnelle pour le développement**
@@ -62,7 +64,7 @@ Le créateur du logiciel arbitre les choix de conception et de développement. D
 
 ### 2.1. Lire ensemble les références
 
-**Précisions du 23 décembre 2026.** Les [arbitrages du créateur](../DECISIONS.md) ARB-001 à ARB-005 s’appliquent aux deux cahiers. Suivre [DIALOGUE.md](../DIALOGUE.md) pour les consultations.
+**Précisions du 23 décembre 2026.** Les [arbitrages du créateur](../DECISIONS-anciennes.md) ARB-001 à ARB-005 s’appliquent aux deux cahiers. Suivre [DIALOGUE.md](../DIALOGUE.md) pour les consultations.
 
 **ARB-001.** Distinguer les garanties fonctionnelles des moyens prescrits, même lorsqu’un paragraphe réunit les deux. Les moyens imposés restent obligatoires jusqu’à décision contraire. Par exemple, F08 conserve la présentation du PDF et la fabrication en LaTeX. La [référence technique v1.8](Glurdy-Cahier-developpement-v1.8.md) reste applicable pour ces moyens, les sorties des sept passes, la fabrication et les contrôles. Ses anciennes consignes de lancement et d’autorité se lisent selon le présent § 2.
 

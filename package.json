@@ -1,6 +1,7 @@
 {
   "name": "glurdy",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "devDependencies": {
     "@sparticuz/chromium": "143.0.4",

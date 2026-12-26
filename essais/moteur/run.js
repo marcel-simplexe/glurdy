@@ -12,7 +12,7 @@ mkdirSync(dir,{recursive:true})
 const url = file => pathToFileURL(dir+'/'+file).href
 const save = (file,data) => writeFileSync(dir+'/'+file,data)
 const ways = ['R','A','B','C']
-const three = await build({stdin:{contents:"import * as THREE from 'three'; window.THREE=THREE",resolveDir:resolve('lab')},bundle:true,minify:true,write:false})
+const three = await build({stdin:{contents:"import * as THREE from 'three'; window.THREE=THREE",resolveDir:resolve('essais/moteur')},bundle:true,minify:true,write:false})
 const library='data:text/javascript;base64,'+Buffer.from(three.outputFiles[0].contents).toString('base64')
 // B transforme la copie en mémoire seulement. Arrêt en cas de changement amont.
 const patch = {name:'output-trace',setup(b) {
@@ -24,8 +24,8 @@ const patch = {name:'output-trace',setup(b) {
   })
 }}
 for (const way of ways) {
-  const {outputFiles:[bundle]} = await build({entryPoints:['lab/scene.js'],
-    plugins:way==='B'?[patch]:[], alias:{engine:resolve(way==='C'?'lab/own.js':'lab/hydra.js')}, bundle:true, write:false,
+  const {outputFiles:[bundle]} = await build({entryPoints:['essais/moteur/scene.js'],
+    plugins:way==='B'?[patch]:[], alias:{engine:resolve(way==='C'?'essais/moteur/own.js':'essais/moteur/hydra.js')}, bundle:true, write:false,
     define:{global:'window',WAY:JSON.stringify(way)}, minify:true})
   const scene = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' data:; style-src 'unsafe-inline'">
     <style>body{background:#19191e;color:white;font:18px monospace}canvas{width:90vw;image-rendering:pixelated}button{padding:1em}</style>

@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import { mkdirSync, writeFileSync, renameSync } from 'node:fs'
-import { render, inspect } from './compile.js'
+import { pages, render, inspect } from './compile.js'
 
-const html = render()
+const built = pages().map(page => [page, render(page)])
 mkdirSync('dist', { recursive: true })
-writeFileSync('dist/glurdy.tmp', html, { flag: 'wx' })
-renameSync('dist/glurdy.tmp', 'dist/glurdy.html')
+for (const [page, html] of built) {
+  writeFileSync('dist/' + page + '.tmp', html, { flag: 'wx' })
+  renameSync('dist/' + page + '.tmp', 'dist/' + page + '.html')
+}
 inspect('dist')

@@ -1,6 +1,8 @@
+> **Archive · ne fait plus foi.** Document conservé pour mémoire depuis le 26 décembre 2026. Références actuelles : [README](../README.md).
+
 # Matrice de suivi
 
-Source des libellés et des comportements, le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md). Pour DEP01 à DEP04, conserver les procédures du [§ 5.26 technique](docs/Glurdy-Cahier-developpement-v1.8.md). Les neuf principes DOCT guident la lecture sans ajouter neuf exigences. Consulter [les décisions](DECISIONS.md) pour les précisions et contrôles futurs. Les 131 rubriques de niveau 4 et les huit scénarios de niveau 3 sont suivis séparément. La passe indique le premier rattachement proposé, conservé après contrôle des rattachements en session 00. Une référence documentaire peut être examinée sans être un test fonctionnel. Pour chaque preuve, fournir un lien vers un test, une mesure ou une entrée du journal.
+Source des libellés et des comportements, le [cahier fonctionnel v1.9](docs/Glurdy-Cahier-fonctionnel-v1.9.md). Pour DEP01 à DEP04, conserver les procédures du [§ 5.26 technique](docs/Glurdy-Cahier-developpement-v1.8.md). Les neuf principes DOCT guident la lecture sans ajouter neuf exigences. Consulter [les décisions](DECISIONS-anciennes.md) pour les précisions et contrôles futurs. Les 131 rubriques de niveau 4 et les huit scénarios de niveau 3 sont suivis séparément. La passe indique le premier rattachement proposé, conservé après contrôle des rattachements en session 00. Une référence documentaire peut être examinée sans être un test fonctionnel. Pour chaque preuve, fournir un lien vers un test, une mesure ou une entrée du journal.
 
 La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par engagement. Les états et liens ci-dessous restent le suivi des résultats acquis. Le premier rattachement historique peut différer de la première exploration du plan actif.
 
@@ -17,7 +19,7 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | A02 | Studio, préparation et bibliothèque | 2 | À examiner | — |
 | A03 | Archives, relecture et édition | 2 | À examiner | — |
 | A04 | Passer d’un espace à l’autre | 2 | À examiner | — |
-| A05 | Vérifier le premier lancement | 2 | Étude partielle | [01.1](DEVELOPPEMENT.md) · [01.5](lecture/README.md) |
+| A05 | Vérifier le premier lancement | 2 | Étude partielle | [01.1](DEVELOPPEMENT.md) · [01.5](../essais/lecture/README.md) |
 | A06 | Distinguer répétition, session et navigation | 2 | À examiner | — |
 | A07 | Préserver un état commun sans confondre les versions | 2 | À examiner | — |
 | A08 | Faire durer la scène au-delà de la vue | 2 | À examiner | — |
@@ -35,12 +37,12 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | L07 | Rendre les commandes lisibles | 2 | À examiner | — |
 | I01 | Alimenter la session | 2 | À examiner | — |
 | I02 | Passer du dépôt à l’image | 2 | À examiner | — |
-| I03 | Accepter une dépendance imprévue | 2 | Étude partielle | [01.3](lab/README.md) |
-| I04 | Isoler le mode Libre | 2 | Étude partielle | [01.3](lab/README.md) |
+| I03 | Accepter une dépendance imprévue | 2 | Étude partielle | [01.3](../essais/moteur/README.md) |
+| I04 | Isoler le mode Libre | 2 | Étude partielle | [01.3](../essais/moteur/README.md) |
 | I05 | Distinguer analyse et diffusion | 2 | À examiner | — |
 | S01 | Décrire la liaison | 3 | À examiner | — |
 | S02 | Calculer dans un ordre défini | 3 | À examiner | — |
-| S03 | Préserver le script collé | 3 | Étude partielle | [01.3](lab/README.md) |
+| S03 | Préserver le script collé | 3 | Étude partielle | [01.3](../essais/moteur/README.md) |
 | S04 | Exposer quatre commandes | 3 | À examiner | — |
 | S05 | Prendre à la valeur jouée | 3 | À examiner | — |
 | S06 | Rendre à une règle qui bouge | 3 | À examiner | — |
@@ -50,11 +52,11 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | V02 | Régler la liberté d’interprétation | 4 | À examiner | — |
 | V03 | Garder la décision visible | 4 | À examiner | — |
 | V04 | Préserver la voix de l’artiste | 4 | À examiner | — |
-| V05 | Répartir le budget de contexte | 4 | Étude partielle | [01.5](lecture/README.md) |
+| V05 | Répartir le budget de contexte | 4 | Étude partielle | [01.5](../essais/lecture/README.md) |
 | V06 | Rappeler un motif ancien | 4 | À examiner | — |
 | V07 | Séparer les mémoires | 4 | À examiner | — |
-| V08 | Qualifier le modèle embarqué | 4 | Étude partielle | [01.4](lecture/README.md) |
-| V09 | Prévoir l’indisponibilité | 4 | Étude partielle | [01.5](lecture/README.md) |
+| V08 | Qualifier le modèle embarqué | 4 | Étude partielle | [01.4](../essais/lecture/README.md) |
+| V09 | Prévoir l’indisponibilité | 4 | Étude partielle | [01.5](../essais/lecture/README.md) |
 | ST01 | Rassembler A1 | 5 | À examiner | — |
 | ST02 | Contrôler la portabilité | 5 | À examiner | — |
 | ST03 | Appliquer une préparation avant le set | 5 | À examiner | — |
@@ -63,8 +65,8 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | M02 | Avertir avant tout changement | 5 | À examiner | — |
 | M03 | Produire un seul fichier .glurdy | 5 | À examiner | — |
 | M04 | Verrouiller la session et tracer | 5 | À examiner | — |
-| BIB01 | Garder une seule zone de notes | 5 | Étude partielle | [01.6](lecture/README.md) |
-| N03 | Indexer uniquement ce qui est autorisé | 5 | Étude partielle | [01.6](lecture/README.md) |
+| BIB01 | Garder une seule zone de notes | 5 | Étude partielle | [01.6](../essais/lecture/README.md) |
+| N03 | Indexer uniquement ce qui est autorisé | 5 | Étude partielle | [01.6](../essais/lecture/README.md) |
 | BIB04 | Répondre et expliquer | 5 | À examiner | — |
 | BIB06 | Distinguer conservation, usage et diffusion | 5 | À examiner | — |
 | C08.1 | Valider le manifeste | 5 | À examiner | — |
@@ -74,17 +76,17 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | C08.5 | Activer une fiche à la fois | 5 | À examiner | — |
 | C08.6 | Transporter le consentement | 5 | À examiner | — |
 | C08.7 | Vérifier sur deux fiches | 5 | À examiner | — |
-| R01 | Consulter le dictionnaire d’auteur | 5 | Étude partielle | [01.6](lecture/README.md) |
+| R01 | Consulter le dictionnaire d’auteur | 5 | Étude partielle | [01.6](../essais/lecture/README.md) |
 | R02 | Chercher dans les modules activés | 5 | À examiner | — |
-| R03 | Traiter les définitions ouvertes | 5 | Étude partielle | [01.6](lecture/README.md) |
-| R04 | Quand rien ne correspond | 5 | Étude partielle | [01.6](lecture/README.md) |
+| R03 | Traiter les définitions ouvertes | 5 | Étude partielle | [01.6](../essais/lecture/README.md) |
+| R04 | Quand rien ne correspond | 5 | Étude partielle | [01.6](../essais/lecture/README.md) |
 | R05 | Résoudre pour une fois ou pour la suite | 5 | À examiner | — |
-| R06 | Isoler la contribution de chaque composant | 5 | Étude partielle | [01.6](lecture/README.md) |
+| R06 | Isoler la contribution de chaque composant | 5 | Étude partielle | [01.6](../essais/lecture/README.md) |
 | D01 | Séparer les accès | 5 | À examiner | — |
-| D02 | Limiter le contexte du modèle | 5 | Étude partielle | [01.5](lecture/README.md) |
-| D03 | Contrôler l’exécution | 5 | Étude partielle | [01.3](lab/README.md) · [01.5](lecture/README.md) |
-| D04 | Tracer l’origine exacte | 5 | Étude partielle | [01.6](lecture/README.md) |
-| D05 | Tester le cloisonnement | 5 | Étude partielle | [01.5](lecture/README.md) |
+| D02 | Limiter le contexte du modèle | 5 | Étude partielle | [01.5](../essais/lecture/README.md) |
+| D03 | Contrôler l’exécution | 5 | Étude partielle | [01.3](../essais/moteur/README.md) · [01.5](../essais/lecture/README.md) |
+| D04 | Tracer l’origine exacte | 5 | Étude partielle | [01.6](../essais/lecture/README.md) |
+| D05 | Tester le cloisonnement | 5 | Étude partielle | [01.5](../essais/lecture/README.md) |
 | X01 | Retrait d’un module actif | 5 | À examiner | — |
 | X02 | Cible disparue ou signature modifiée | 5 | À examiner | — |
 | X03 | Deux modules incompatibles dans un vers | 5 | À examiner | — |
@@ -92,7 +94,7 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | X05 | Archiver et récupérer | 5 | À examiner | — |
 | J01 | Sceller le départ | 3 | À examiner | — |
 | J02 | Ordonner sans ambiguïté | 3 | À examiner | — |
-| J03 | Restaurer un repère | 3 | Étude partielle | [01.3](lab/README.md) |
+| J03 | Restaurer un repère | 3 | Étude partielle | [01.3](../essais/moteur/README.md) |
 | J04 | Lire la frise | 3 | À examiner | — |
 | J05 | Prévenir la perte de données | 3 | À examiner | — |
 | F01 | Préparer le dossier complet | 6 | À examiner | — |
@@ -102,7 +104,7 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | F05 | Structurer heure par heure | 6 | À examiner | — |
 | F06 | Ne perdre ni la demande ni la réponse | 6 | À examiner | — |
 | F07 | Annexer la bibliothèque de l’utilisateur | 6 | À examiner | — |
-| F08 | Composer le PDF d’archive en LaTeX | 6 | Étude partielle | [01.4](lecture/README.md) |
+| F08 | Composer le PDF d’archive en LaTeX | 6 | Étude partielle | [01.4](../essais/lecture/README.md) |
 | AR01 | Trace documentaire | 6 | À examiner | — |
 | AR02 | Relecture visuelle par défaut | 6 | À examiner | — |
 | AR03 | Relecture sonore ou captation en option | 6 | À examiner | — |
@@ -128,17 +130,17 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | REC03 | Distinguer proposition, correction et exécution | 4 | À examiner | — |
 | H01 | Comparer au moteur de référence | 7 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
 | H02 | Comparer des images et le comportement | 7 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
-| H03 | Éprouver les ouvertures | 7 | Étude partielle | [01.3](lab/README.md) |
+| H03 | Éprouver les ouvertures | 7 | Étude partielle | [01.3](../essais/moteur/README.md) |
 | H04 | Mesurer le jeu | 7 | À examiner | — |
 | H05 | Comparer le parcours à Hydra | 7 | À examiner | — |
 | REF01 | Hydra et son éditeur | 1 | Étude partielle | [01.2](DEVELOPPEMENT.md) |
 | REF02 | Origine des fichiers et autorisations | 1 | Étude partielle | [01.1](DEVELOPPEMENT.md) |
-| REF03 | Inférence locale | 1 | Étude partielle | [01.4](lecture/README.md) |
-| REF04 | Décisions encore soumises aux mesures | 1 | Étude partielle | [01.1](DEVELOPPEMENT.md) · [01.4](lecture/README.md) |
+| REF03 | Inférence locale | 1 | Étude partielle | [01.4](../essais/lecture/README.md) |
+| REF04 | Décisions encore soumises aux mesures | 1 | Étude partielle | [01.1](DEVELOPPEMENT.md) · [01.4](../essais/lecture/README.md) |
 | DEP01 | Organiser les sources | 00 | Socle minimal | [Journal 00](DEVELOPPEMENT.md#session-00) |
-| DEP02 | Reconstruire à partir d’une révision précise | 00 | Prototype vérifié | [Journal 00](DEVELOPPEMENT.md#session-00) · [01.4](lecture/README.md) |
+| DEP02 | Reconstruire à partir d’une révision précise | 00 | Prototype vérifié | [Journal 00](DEVELOPPEMENT.md#session-00) · [01.4](../essais/lecture/README.md) |
 | DEP03 | Encadrer les contributions de Codex | 00 | Consignes en place | [Journal 00](DEVELOPPEMENT.md#session-00) |
-| DEP04 | Qualifier et publier une version | 00 | [CI de consolidation réussie](https://github.com/marcel-simplexe/glurdy/actions/runs/50901193769), téléchargement manuel à vérifier | [Journal 00](DEVELOPPEMENT.md#session-00) · [01.4](lecture/README.md) |
+| DEP04 | Qualifier et publier une version | 00 | [CI de consolidation réussie](https://github.com/marcel-simplexe/glurdy/actions/runs/50901193769), téléchargement manuel à vérifier | [Journal 00](DEVELOPPEMENT.md#session-00) · [01.4](../essais/lecture/README.md) |
 
 ## Interaction de référence
 
@@ -153,4 +155,4 @@ La [matrice des 57 sessions](docs/MATRICE.md) indique les travaux futurs par eng
 | G07 | Langage visuel et accessibilité | 4 | À examiner | — |
 | G08 | Test de bout en bout | 4 | À examiner | — |
 
-[Contrôle du recensement](tests/session.test.js) · Les 139 entrées ont un identifiant, un libellé et une passe. Les preuves DEP concernent le prototype. La qualification finale reste en passe 7.
+[Contrôle du recensement](https://github.com/marcel-simplexe/glurdy/blob/avant-refonte/tests/session.test.js) · Les 139 entrées ont un identifiant, un libellé et une passe. Les preuves DEP concernent le prototype. La qualification finale reste en passe 7.
