@@ -20,7 +20,7 @@ async function ouvrir(hash = '', viewport) {
 try {
   const { page, ennuis } = await ouvrir('#mesure')
   const lignes = await page.evaluate(() => {
-    const { bornes, appel, jouer, scene, repos, fiches, avancer, pixels } = window.essai
+    const { bornes, appel, jouer, scene, repos, gestes: standard, avancer, pixels } = window.essai
     const stat = () => {
       const p = pixels(); let s = 0, c = 0, n = 0
       for (let i = 0; i < p.length; i += 4) { const v = (p[i] + p[i + 1] + p[i + 2]) / 3; s += v; c += v * v; n++ }
@@ -37,7 +37,7 @@ try {
       out.push(essayer(nom, appel(nom, milieu)))
       args.forEach((a, i) => { for (const v of [a.min, a.max]) out.push(essayer(nom, appel(nom, milieu.with(i, v)))) })
     }
-    const gestes = fiches.map(f => essayer(f.mot, f.code, 160))
+    const gestes = standard.map(f => essayer(f.nom, f.code, 160))
     // vers : départ exact, milieu, arrivée tenue
     window.lu = []
     const t = v => jouer('const f = vers(0, 0.5, 2); osc(10).rotate(p => { const x = f(p); window.lu.push([p.time, x]); return x }).out(o0)')

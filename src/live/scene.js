@@ -111,9 +111,13 @@ function demarrer(canal) {
     }
     try { return { retour: action(), echec } } finally { Object.assign(console, vraie); if (echec) surveiller.dernier = echec }
   }
+  const Asynchrone = (async () => {}).constructor
   async function jouer({ id, code, fonctions }) {
     try {
-      for (const f of fonctions) window[f.nom] = new Function(...f.parametres.map(p => p.nom), f.corps)
+      for (const f of fonctions) {
+        try { window[f.nom] = new (/\bawait\b/.test(f.corps) ? Asynchrone : Function)(...f.parametres.map(p => p.nom), f.corps) }
+        catch (e) { window[f.nom] = () => { throw Error('geste ' + f.nom + ' : ' + e.message) } } // les autres restent jouables
+      }
       surveiller.dernier = null
       const { retour } = surveiller(() => (0, eval)(/\bawait\b/.test(code) ? '(async () => {' + code + '\n})()' : code))
       if (retour instanceof Promise) await retour

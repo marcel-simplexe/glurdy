@@ -36,7 +36,7 @@ export function montrer(ligne) {
   return (['noise', 'voronoi', 'osc', 'shape', 'gradient', 'solid', 'prev'].includes(e.nom) ? '' : 'src(o1).') + appel + fin
 }
 
-// Dans un instrument de version 2, le lexique était mêlé aux fiches, en blocs titrés.
+// Dans un instrument de version 2, le lexique était mêlé au reste, en blocs titrés.
 export function separer(texte) {
   const fiches = [], lexique = []
   let dedans = false, vide = true

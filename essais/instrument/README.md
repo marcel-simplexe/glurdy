@@ -11,7 +11,7 @@ node essais/instrument/mesure.js   # contrôle la page et les bornes
 
 ## 1 · L’instrument standard
 
-Une scène, un horizon ondulant, et huit fiches : marée, nuit, brume, orage, braise, verre, souffle, mémoire. [Leur code](../../src/live/standard.js). Les mots et les gestes sont inventés pour l’essai.
+Une scène, un horizon ondulant, et huit gestes : marée, nuit, brume, orage, braise, verre, souffle, mémoire. [Leur code](../../src/live/standard.js). Les mots et les gestes sont inventés pour l’essai.
 
 **La règle** : la scène vit dans la sortie `o1` d’Hydra, et chaque geste la transforme vers `o0`, celle que l’on voit. La scène continue donc sous le geste.
 

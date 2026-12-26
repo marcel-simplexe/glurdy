@@ -9,7 +9,7 @@ const connue = nom => Object.hasOwn(bornes, nom)
 
 function lire(texte) {
   const jetons = []
-  const motif = /\s+|([A-Za-z_$][\w$]*)|(\d+(?:\.\d+)?|\.\d+)(?![\w.])|([().,;-])/gy
+  const motif = /\s+|([\p{L}_$][\p{L}\p{N}_$]*)|(\d+(?:\.\d+)?|\.\d+)(?![\w.])|([().,;-])/gyu
   while (motif.lastIndex < texte.length) {
     const debut = motif.lastIndex
     const m = motif.exec(texte)
@@ -172,7 +172,7 @@ export function consigne(fonctions = [], courte = false, lexique = []) {
     ...(lexique.length ? ['Cherche d’abord ce que le vers évoque, puis choisis les fonctions qui l’évoquent.'] : []),
     'N’emploie que ces fonctions' + (lexique.length ? ', avec ce qu’elles évoquent pour l’artiste :\n' : ' : ') +
       [...Object.keys(bornes).map(decrire), ...temps].join(lexique.length ? '\n' : ' '),
-    ...(fonctions.length ? ['Tu peux aussi appeler seule une de ces fonctions : ' +
-      fonctions.map(f => f.nom + '(' + f.parametres.map(p).join(', ') + ') ' + f.description).join(' ; ') + '.'] : [])
+    ...(fonctions.length ? ['L’artiste a aussi composé ses gestes. Si l’un d’eux convient au vers, appelle-le, seul :\n' +
+      fonctions.map(f => f.nom + '(' + f.parametres.map(p).join(', ') + ') : ' + f.description).join('\n')] : [])
   ].join('\n')
 }

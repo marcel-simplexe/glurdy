@@ -1,14 +1,17 @@
 // Formats d’échange. La clé API n’y a aucune place : elle n’est jamais passée à ce module.
 import { lexique as depart, separer } from './lexique.js'
+import { convertirFiches } from './gestes.js'
 import { strFromU8, strToU8, zipSync } from 'fflate'
 
 // Version 1 : sans lexique. Version 2 : lexique mêlé aux fiches. Version 3 : lexique à part.
-export const VERSION = 3
-const VERSION_SESSION = 1
+// Version 4 : les fiches et les fonctions deviennent des gestes.
+export const VERSION = 4
+// Version 2 : le journal dit « geste » pour un geste gardé, et non plus « fiche ».
+const VERSION_SESSION = 2
 const LIMITE = 20 * 1024 * 1024
 
-export const ecrireInstrument = ({ code, fiches, lexique, moteur }) =>
-  JSON.stringify({ format: 'glurdy-instrument', version: VERSION, code, fiches, lexique, moteur }, null, 2) + '\n'
+export const ecrireInstrument = ({ code, gestes, lexique, moteur }) =>
+  JSON.stringify({ format: 'glurdy-instrument', version: VERSION, code, gestes, lexique, moteur }, null, 2) + '\n'
 
 // Ouvrir ne joue rien.
 export function lireInstrument(texte) {
@@ -17,11 +20,13 @@ export function lireInstrument(texte) {
   try { lu = JSON.parse(texte) } catch { throw Error('ce fichier n’est pas un instrument Glurdy') }
   if (lu?.format !== 'glurdy-instrument' || !Number.isInteger(lu.version) || lu.version < 1) throw Error('ce fichier n’est pas un instrument Glurdy')
   if (lu.version > VERSION) throw Error('cet instrument vient d’une version plus récente de Glurdy')
-  if (typeof lu.code !== 'string' || typeof lu.fiches !== 'string') throw Error('instrument incomplet')
+  const ancien = lu.version < 4
+  if (typeof lu.code !== 'string' || typeof (ancien ? lu.fiches : lu.gestes) !== 'string') throw Error('instrument incomplet')
   if (lu.version >= 3 && typeof lu.lexique !== 'string') throw Error('instrument incomplet')
-  const textes = lu.version === 1 ? { fiches: lu.fiches, lexique: depart }
-    : lu.version === 2 ? separer(lu.fiches) : { fiches: lu.fiches, lexique: lu.lexique }
-  return { code: lu.code, ...textes, moteur: typeof lu.moteur === 'string' ? lu.moteur : 'aucun' }
+  const { fiches, lexique } = lu.version === 1 ? { fiches: lu.fiches, lexique: depart }
+    : lu.version === 2 ? separer(lu.fiches) : lu
+  return { code: lu.code, gestes: ancien ? convertirFiches(fiches) : lu.gestes, lexique,
+    moteur: typeof lu.moteur === 'string' ? lu.moteur : 'aucun', ancien }
 }
 
 export function ecrireSession({ debut, instrument, instrumentFinal, poeme, journal }) {

@@ -31,9 +31,9 @@ export async function verifierStudio(built, root, executablePath) {
     await page.click('#jouer')
     await attendre(page, c => c[2] > 200 && c[0] < 30)
 
-    // Fiches : on joue celle du curseur, et une fonction déclarée
+    // Gestes : on joue celui du curseur ; l’un attend, un autre est fautif sans gêner
     await page.keyboard.press('Escape')
-    await coller(page, 'rouge : tout brûle\nsolid(1, 0, 0).out(o0)\n\nfonction verdir(force 0..2) : L’herbe pousse.\nsolid(0, force, 0).out(o0)')
+    await coller(page, 'geste rouge : tout brûle\nawait new Promise(r => setTimeout(r, 20))\nsolid(1, 0, 0).out(o0)\n\ngeste casse : x\nosc((\n\ngeste verdir(force 0..2) : L’herbe pousse.\nsolid(0, force, 0).out(o0)')
     await page.keyboard.press('Control+Enter')
     await attendre(page, c => c[1] > 200 && c[0] < 30)
     await page.keyboard.press('Control+Home')
@@ -69,7 +69,7 @@ export async function verifierStudio(built, root, executablePath) {
     const [fichier] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
     const chemin = await fichier.path()
     const instrument = JSON.parse(readFileSync(chemin, 'utf8'))
-    assert.equal(instrument.version, 3)
+    assert.equal(instrument.version, 4)
     assert.equal(instrument.lexique, 'pixelate : neige')
 
     // Le même instrument dans Live, puis de retour dans Studio
@@ -84,17 +84,15 @@ export async function verifierStudio(built, root, executablePath) {
     await choisir(live, () => live.click('#plus'))
     await live.click('#jouer')
     await attendre(live, c => c[2] > 200 && c[0] < 30)
-    await live.click('[data-mode=vers]')
-    await live.keyboard.type('Tout devient rouge')
-    await live.keyboard.press('Enter')
-    await live.locator('.proposition').waitFor()
+    await live.click('[data-mode=code]')
+    await coller(live, 'rouge()')
     await live.keyboard.press('Control+Enter')
     await attendre(live, c => c[0] > 200 && c[2] < 30)
-    await page.click('[data-mode=fiches]')
-    await coller(page, 'autre : x\nosc().out()')
+    await page.click('[data-mode=gestes]')
+    await coller(page, 'geste autre : x\nosc().out()')
     await choisir(page)
-    await page.click('[data-mode=fiches]')
-    assert.match(await texte('fiches').textContent(), /tout brûle/)
+    await page.click('[data-mode=gestes]')
+    assert.match(await texte('gestes').textContent(), /tout brûle/)
 
     assert.deepEqual(erreurs, [])
     console.log('studio.html : contrôle réussi, instrument joué dans live.html')

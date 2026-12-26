@@ -1,4 +1,4 @@
-// Les trois textes de Live : les vers, le geste, les correspondances. Même allure, même place.
+// Les textes de Live et de Studio. Même allure, même place.
 import { EditorView, WidgetType, Decoration, keymap, drawSelection, placeholder } from '@codemirror/view'
 import { EditorState, StateEffect, StateField, Prec } from '@codemirror/state'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'

@@ -35,8 +35,10 @@ export function accueillirInstruments(ouvrir) {
   const lire = async fichier => {
     try {
       if (fichier.size > TAILLE_MAX) throw Error('fichier trop lourd')
-      ouvrir(lireInstrument(await fichier.text()), fichier.name)
-      dire('instrument ouvert, rien n’est joué')
+      const lu = lireInstrument(await fichier.text())
+      ouvrir(lu, fichier.name)
+      if (lu.ancien) dire('instrument converti, rien n’est joué. Vos notes sont devenues les phrases de vos gestes : le souffleur les lira.', { reste: true })
+      else dire('instrument ouvert, rien n’est joué')
     } catch (e) { dire(e.message, { erreur: true }) }
   }
   $('ouvrir').addEventListener('click', () => {

@@ -15,7 +15,7 @@
 <header>
   <nav aria-label="Écriture">
     <button data-mode="scene-depart" title="Échap passe au texte suivant">scène</button>
-    <button data-mode="fiches" title="Échap passe au texte suivant">correspondances</button>
+    <button data-mode="gestes" title="Échap passe au texte suivant">gestes</button>
     <button data-mode="lexique" title="Échap passe au texte suivant">lexique</button>
     <button id="jouer" title="Ctrl + Entrée">▶ jouer</button>
   </nav>
@@ -28,7 +28,7 @@
 </header>
 <main>
   <div id="scene-depart"></div>
-  <div id="fiches"></div>
+  <div id="gestes"></div>
   <div id="lexique"></div>
 </main>
 <footer><p id="voix" role="status"></p></footer>
@@ -43,18 +43,20 @@ scène
   Alt + Entrée            joue le bloc
   Ctrl + Maj + Entrée     joue tout, comme ▶ jouer
 
-correspondances
-  marée : L’horizon s’incline.
+gestes
+  geste marée : L’horizon s’incline, l’eau monte.
   src(o1).rotate(vers(0, 0.5, 10)).out(o0)
 
-  fonction houle(hauteur 0..2) : Soulève la surface de l’eau.
+  geste houle(hauteur 0..2) : Soulève la surface de l’eau.
   src(o1).modulate(noise(hauteur), 0.2).out(o0)
 
-  Une ligne vide sépare deux correspondances.
-  Ctrl + Entrée joue la correspondance où se trouve le curseur.
+  Le nom se joue : marée() ou houle(1.5).
+  La phrase dit ce que le geste évoque. Le souffleur la lit.
+  Une ligne vide sépare deux gestes.
+  Ctrl + Entrée joue le geste où se trouve le curseur.
 
 lexique
-  Ce que chaque fonction évoque. Dans Live, le souffleur,
+  Ce que chaque fonction d’Hydra évoque. Dans Live, le souffleur,
   un modèle de langage, s’en sert pour lire un vers.
   Ctrl + Entrée montre ce que fait la fonction de la ligne.
 

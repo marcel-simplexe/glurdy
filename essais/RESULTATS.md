@@ -43,6 +43,8 @@ Un fichier de plus d’un gigaoctet [y tient aussi](#live-010). Restent à véri
 
 ## Live 0.1.0
 
+Les essais antérieurs au retrait des [correspondances](../DECISIONS.md) parlent de « fiches » et de « fonctions » : elles sont devenues des gestes.
+
 26 décembre 2026, Chromium 143.0.7499.0 sans interface, Linux x86-64, quatre cœurs, **sans carte graphique** : l’image est dessinée par le processeur, qui fait aussi tourner le modèle. Ces vitesses ne disent rien d’un poste de scène.
 
 **Contrôle automatique** (`scripts/verify`), fichier ouvert par `file://` : vers et propositions, correction, code libre, erreurs, isolation, prise et retour d’une valeur sonore, projection, service distant, exports, réouverture, panne. Le micro est le son de test de Chromium. Le modèle et son service sont simulés par un serveur local.
@@ -75,6 +77,39 @@ Mêmes scripts joués dans `hydra-synth` 1.4.0 seul, puis dans Live. Chromium 14
 | MIDI | non conclu, accès refusé par le navigateur d’essai | non conclu |
 
 Non repris de l’éditeur en ligne d’Hydra, qui les ajoute à `hydra-synth` : l’enveloppe `P5` et l’échange d’images entre navigateurs, `pb` et `initStream`. Les extensions réelles de la communauté n’ont pas été essayées.
+
+### Une scène Three.js comme fonction de l’artiste
+
+Fonction `cube(vitesse 0..3, eclats 0..0.6)`, décrite « Un cube en trois dimensions tourne et se brise en éclats », avec Three.js 0.170.0. Rendu logiciel. Le vrai fichier de Three.js est servi localement à la place de `unpkg.com`.
+
+- Écrite et jouée dans Studio, enregistrée, puis jouée dans Live depuis une correspondance. La scène 3D est conservée d’un geste à l’autre.
+- Souffleur simulé : la déclaration part, le code de la fonction ne part pas, une valeur hors limites est refusée.
+- Sans réseau, le chargement échoue avec un message.
+- Le code placé dans `update` continue de tourner après un autre geste, jusqu’à `hush()` ou un nouvel `update`.
+
+Avec le vrai modèle du navigateur, Qwen2.5-Coder 1.5B, un seul essai par vers :
+
+| Vers | Gestes proposés avec `cube` |
+|---|---|
+| Une boîte tourne et vole en éclats | 2 sur 4 |
+| Le volume se brise lentement | 1 sur 4 |
+| La pluie tombe sur la mer | 0 sur 4 |
+
+Le mot « cube » n’est dans aucun vers. Trois vers ne suffisent pas à conclure. Mise en route : 165 s, puis 28 à 42 s par vers, sur processeur.
+
+### Les gestes de l’artiste repris par le petit modèle
+
+Même poste, même modèle, dans Live, avec les huit gestes de départ et le lexique. Cinq vers inventés, un seul essai chacun. Mise en route : 153 s, puis 41 à 66 s par vers, sur processeur.
+
+| Vers | Geste attendu | Geste repris |
+|---|---|---|
+| La mer se penche vers le large | `marée()` | 1 proposition sur 4 |
+| Le feu couve sous la cendre | `braise()` | 0 sur 4 |
+| Je me souviens de tout | `mémoire()` | 0 sur 4 |
+| Tout se brise dans mes mains | `verre()` | 0 sur 2 |
+| Un oiseau traverse le jour | aucun | 0 sur 4 |
+
+**Le petit modèle reprend rarement les gestes de l’artiste.** Il recopie surtout l’exemple de la consigne, `kaleid(7).modulate(voronoi(8), 0.1)`, présent pour chacun des cinq vers. Trop peu d’essais pour chiffrer davantage. Aucun modèle plus grand n’a été essayé.
 
 ### Le lexique avec le petit modèle
 
