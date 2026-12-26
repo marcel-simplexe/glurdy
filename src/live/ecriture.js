@@ -39,7 +39,7 @@ export function remplacer(vue, texte, selection) {
 }
 
 export function editeurCode(parent, doc, { ligne, bloc, tout, change }) {
-  return creer(parent, doc, [...commun('Geste'), javascript(), couleurs, bracketMatching(),
+  return creer(parent, doc, [...commun('Motif'), javascript(), couleurs, bracketMatching(),
     touches([['Mod-Enter', v => ligne(v.state.doc.lineAt(v.state.selection.main.head).text)],
       ['Alt-Enter', v => bloc(blocCourant(v))], ['Mod-Shift-Enter', tout]])], change)
 }
@@ -99,7 +99,7 @@ export function editeurPoeme(parent, { soumettre, jouer, choisir, change }) {
     ])], change)
   return { vue, zone, fermer: () => vue.dispatch({ effects: placer.of(null) }), mesurer: () => vue.requestMeasure() }
 }
-export function editeurGeste(parent, doc, { jouer, choisir, change }) {
-  return creer(parent, doc, [Prec.high(petite), ...commun('Geste proposé'), javascript(), couleurs,
+export function editeurMotif(parent, doc, { jouer, choisir, change }) {
+  return creer(parent, doc, [Prec.high(petite), ...commun('Motif proposé'), javascript(), couleurs,
     touches([['Mod-Enter', () => { jouer() }], ['Mod-ArrowDown', () => { choisir(1) }], ['Mod-ArrowUp', () => { choisir(-1) }]])], change)
 }

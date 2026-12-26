@@ -31,9 +31,9 @@ export async function verifierStudio(built, root, executablePath) {
     await page.click('#jouer')
     await attendre(page, c => c[2] > 200 && c[0] < 30)
 
-    // Gestes : on joue celui du curseur ; l’un attend, un autre est fautif sans gêner
+    // Motifs : on joue celui du curseur ; l’un attend, un autre est fautif sans gêner
     await page.keyboard.press('Escape')
-    await coller(page, 'geste rouge : tout brûle\nawait new Promise(r => setTimeout(r, 20))\nsolid(1, 0, 0).out(o0)\n\ngeste casse : x\nosc((\n\ngeste verdir(force 0..2) : L’herbe pousse.\nsolid(0, force, 0).out(o0)')
+    await coller(page, 'motif rouge : tout brûle\nawait new Promise(r => setTimeout(r, 20))\nsolid(1, 0, 0).out(o0)\n\nmotif casse : x\nosc((\n\nmotif verdir(force 0..2) : L’herbe pousse.\nsolid(0, force, 0).out(o0)')
     await page.keyboard.press('Control+Enter')
     await attendre(page, c => c[1] > 200 && c[0] < 30)
     await page.keyboard.press('Control+Home')
@@ -45,14 +45,14 @@ export async function verifierStudio(built, root, executablePath) {
     await page.keyboard.press('Control+Home')
     let montrees = 0
     for (const ligne of lexique.trimEnd().split('\n')) {
-      const geste = montrer(ligne)
-      if (geste) {
+      const motif = montrer(ligne)
+      if (motif) {
         await page.keyboard.press('Control+Enter')
         await page.waitForFunction(attendu => {
           const voix = document.querySelector('#voix')
           return voix.className === 'erreur' || voix.textContent === attendu
-        }, geste)
-        assert.equal(await voix.textContent(), geste)
+        }, motif)
+        assert.equal(await voix.textContent(), motif)
         montrees++
       }
       // La fin de ligne, puis un pas : « flèche bas » suivrait les lignes repliées.
@@ -69,7 +69,7 @@ export async function verifierStudio(built, root, executablePath) {
     const [fichier] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
     const chemin = await fichier.path()
     const instrument = JSON.parse(readFileSync(chemin, 'utf8'))
-    assert.equal(instrument.version, 4)
+    assert.equal(instrument.version, 5)
     assert.equal(instrument.lexique, 'pixelate : neige')
 
     // Le même instrument dans Live, puis de retour dans Studio
@@ -88,11 +88,11 @@ export async function verifierStudio(built, root, executablePath) {
     await coller(live, 'rouge()')
     await live.keyboard.press('Control+Enter')
     await attendre(live, c => c[0] > 200 && c[2] < 30)
-    await page.click('[data-mode=gestes]')
-    await coller(page, 'geste autre : x\nosc().out()')
+    await page.click('[data-mode=motifs]')
+    await coller(page, 'motif autre : x\nosc().out()')
     await choisir(page)
-    await page.click('[data-mode=gestes]')
-    assert.match(await texte('gestes').textContent(), /tout brûle/)
+    await page.click('[data-mode=motifs]')
+    assert.match(await texte('motifs').textContent(), /tout brûle/)
 
     assert.deepEqual(erreurs, [])
     console.log('studio.html : contrôle réussi, instrument joué dans live.html')

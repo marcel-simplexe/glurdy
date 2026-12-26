@@ -1,7 +1,7 @@
 import Hydra from 'hydra-synth'
 import { bornes } from '../../src/live/bornes.js'
 import { vers } from '../../src/live/duree.js'
-import { scene, repos, gestes } from '../../src/live/standard.js'
+import { scene, repos, motifs } from '../../src/live/standard.js'
 
 const el = id => document.getElementById(id)
 const canvas = document.querySelector('canvas')
@@ -10,7 +10,7 @@ const hydra = new Hydra({ canvas, width: canvas.width, height: canvas.height, au
   makeGlobal: false, detectAudio: false, enableStreamCapture: false, precision: 'highp' })
 let doux = true
 const portee = { ...hydra.synth, vers: (a, b, s) => vers(a, b, s, !doux) }
-// Hydra garde l’ancienne image et écrit dans la console quand un geste ne compile pas.
+// Hydra garde l’ancienne image et écrit dans la console quand un motif ne compile pas.
 // On relève ce message pour pouvoir le dire à l’écran.
 function jouer(code) {
   const console_ = { log: console.log, warn: console.warn, error: console.error }
@@ -26,14 +26,14 @@ jouer(scene)
 jouer(repos)
 
 const etat = texte => { el('etat').textContent = texte }
-const boutons = gestes.map(geste => {
+const boutons = motifs.map(motif => {
   const b = document.createElement('button')
-  b.textContent = geste.nom
+  b.textContent = motif.nom
   b.onclick = () => {
     boutons.forEach(x => x.setAttribute('aria-pressed', x === b))
-    el('note').textContent = geste.description
-    el('code').value = geste.code
-    etat('Geste prêt.')
+    el('note').textContent = motif.description
+    el('code').value = motif.code
+    etat('Motif prêt.')
   }
   el('mots').append(b)
   return b
@@ -43,7 +43,7 @@ el('jouer').onclick = () => {
   try {
     jouer(el('code').value)
     etat('En jeu.')
-  } catch (e) { etat('Le geste n’a pas été joué : ' + e.message) }
+  } catch (e) { etat('Le motif n’a pas été joué : ' + e.message) }
 }
 el('retour').onclick = () => { jouer(scene); jouer(repos); etat('Retour à la scène.') }
 el('doux').onclick = () => {
@@ -96,7 +96,7 @@ function image(t) {
   dernier = t
   requestAnimationFrame(image)
 }
-window.essai = { bornes, appel, jouer, scene, repos, gestes,
+window.essai = { bornes, appel, jouer, scene, repos, motifs,
   avancer: ms => hydra.tick(ms),
   pixels: () => hydra.regl.read({ framebuffer: hydra.synth.o0.getCurrent(), x: 0, y: 0, width: canvas.width, height: canvas.height }) }
 if (location.hash !== '#mesure') requestAnimationFrame(image)

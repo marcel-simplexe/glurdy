@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { bornes, duree } from '../src/live/bornes.js'
 import { vers } from '../src/live/duree.js'
-import { scene, repos, gestes } from '../src/live/standard.js'
+import { scene, repos, motifs } from '../src/live/standard.js'
 
 // Rejoue un code sans image et relève les appels.
 function appels(code) {
@@ -15,8 +15,8 @@ function appels(code) {
   return vus
 }
 
-test('la scène et les gestes proposés respectent les bornes proposées', () => {
-  for (const code of [scene, repos, ...gestes.map(f => f.code)]) {
+test('la scène et les motifs proposés respectent les bornes proposées', () => {
+  for (const code of [scene, repos, ...motifs.map(f => f.code)]) {
     for (const [nom, args] of appels(code)) {
       if (nom === 'out') continue
       assert.ok(Object.hasOwn(bornes, nom), nom)

@@ -99,7 +99,7 @@ function demarrer(canal) {
   const definir = generateur.setFunction.bind(generateur)
   hydra.synth.setFunction = window.setFunction = obj => { definir(obj); observer(obj.name) }
 
-  // Hydra tait les gestes qui ne compilent pas : on relève son message.
+  // Hydra tait les motifs qui ne compilent pas : on relève son message.
   function surveiller(action) {
     const vraie = { log: console.log, warn: console.warn, error: console.error }
     let echec
@@ -116,12 +116,12 @@ function demarrer(canal) {
     try {
       for (const f of fonctions) {
         try { window[f.nom] = new (/\bawait\b/.test(f.corps) ? Asynchrone : Function)(...f.parametres.map(p => p.nom), f.corps) }
-        catch (e) { window[f.nom] = () => { throw Error('geste ' + f.nom + ' : ' + e.message) } } // les autres restent jouables
+        catch (e) { window[f.nom] = () => { throw Error('motif ' + f.nom + ' : ' + e.message) } } // les autres restent jouables
       }
       surveiller.dernier = null
       const { retour } = surveiller(() => (0, eval)(/\bawait\b/.test(code) ? '(async () => {' + code + '\n})()' : code))
       if (retour instanceof Promise) await retour
-      if (surveiller.dernier) throw Error('ce geste ne compile pas (' + surveiller.dernier.slice(0, 160) + ')')
+      if (surveiller.dernier) throw Error('ce motif ne compile pas (' + surveiller.dernier.slice(0, 160) + ')')
       canal.postMessage({ t: 'resultat', id, ok: true })
     } catch (e) {
       canal.postMessage({ t: 'resultat', id, ok: false, erreur: String(e?.message ?? e).slice(0, 300) })

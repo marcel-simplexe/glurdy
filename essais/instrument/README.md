@@ -11,11 +11,11 @@ node essais/instrument/mesure.js   # contrôle la page et les bornes
 
 ## 1 · L’instrument standard
 
-Une scène, un horizon ondulant, et huit gestes : marée, nuit, brume, orage, braise, verre, souffle, mémoire. [Leur code](../../src/live/standard.js). Les mots et les gestes sont inventés pour l’essai.
+Une scène, un horizon ondulant, et huit motifs : marée, nuit, brume, orage, braise, verre, souffle, mémoire. [Leur code](../../src/live/standard.js). Les mots et les motifs sont inventés pour l’essai.
 
-**La règle** : la scène vit dans la sortie `o1` d’Hydra, et chaque geste la transforme vers `o0`, celle que l’on voit. La scène continue donc sous le geste.
+**La règle** : la scène vit dans la sortie `o1` d’Hydra, et chaque motif la transforme vers `o0`, celle que l’on voit. La scène continue donc sous le motif.
 
-**Sa limite** : un geste remplace le précédent. Jouer « nuit » après « marée » redresse l’horizon d’un coup. Pour cumuler les deux, il faut écrire un geste qui les réunit.
+**Sa limite** : un motif remplace le précédent. Jouer « nuit » après « marée » redresse l’horizon d’un coup. Pour cumuler les deux, il faut écrire un motif qui les réunit.
 
 ## 2 · Les bornes des fonctions Hydra
 
@@ -39,4 +39,4 @@ rotate(vers(0, 0.5, 10))   // de 0 à 0,5 en 10 secondes
 
 ## Ce qui a été mesuré
 
-Chromium 143.0.7499.0 sans interface, rendu logiciel, hors ligne. 241 réglages, chaque argument à son minimum et à son maximum, les autres au milieu : aucune erreur, 15 images unies, toutes issues de `solid()`, `invert(0.5)` et `a()`. Les huit gestes donnent une image non unie après 16 secondes. Les combinaisons de fonctions et la fluidité ne sont pas mesurées. L’intérêt visuel relève de l’artiste.
+Chromium 143.0.7499.0 sans interface, rendu logiciel, hors ligne. 241 réglages, chaque argument à son minimum et à son maximum, les autres au milieu : aucune erreur, 15 images unies, toutes issues de `solid()`, `invert(0.5)` et `a()`. Les huit motifs donnent une image non unie après 16 secondes. Les combinaisons de fonctions et la fluidité ne sont pas mesurées. L’intérêt visuel relève de l’artiste.

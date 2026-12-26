@@ -1,12 +1,12 @@
-// Instrument standard. La scène vit dans o1, le geste la transforme vers o0.
+// Instrument standard. La scène vit dans o1, le motif la transforme vers o0.
 export const scene = `osc(14, 0.04, 0.9)
   .rotate(1.57)
   .modulate(noise(2, 0.12), 0.15)
   .color(0.9, 0.7, 1.1)
   .out(o1)`
 export const repos = 'src(o1).out(o0)'
-// Le nom, ce que le geste évoque, son code.
-export const gestes = [
+// Le nom, ce que le motif évoque, son code.
+export const motifs = [
   { nom: 'marée', description: 'L’horizon s’incline lentement.',
     code: 'src(o1).rotate(vers(0, 0.5, 10)).scale(vers(1, 1.3, 10)).out(o0)' },
   { nom: 'nuit', description: 'La lumière baisse et bleuit, sans s’éteindre.',

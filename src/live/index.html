@@ -15,7 +15,7 @@
 <header>
   <nav aria-label="Écriture">
     <button data-mode="vers" title="Échap passe de l’un à l’autre">vers</button>
-    <button data-mode="code" title="Échap passe de l’un à l’autre">geste</button>
+    <button data-mode="code" title="Échap passe de l’un à l’autre">motif</button>
     <button id="jouer" title="Ctrl + Entrée">▶ jouer</button>
   </nav>
   <nav aria-label="Scène">
@@ -44,25 +44,26 @@
 <pre>glurdy {{version}}
 
 vers
-  Entrée          le souffleur traduit le vers en gestes
+  Entrée          le souffleur traduit le vers en motifs
   Ctrl + ↑ ↓      choisit une proposition
   Ctrl + Entrée   joue la proposition choisie
   Une proposition se corrige en écrivant dedans.
   « garder » lui donne un nom, pour le rejouer.
 
-geste
+motif
+  Tout ce qui joue. La proposition jouée s’y inscrit sous « // motif ».
   Le langage d’Hydra, libre, avec JavaScript.
-  Un geste de Studio se joue par son nom : marée()
+  Un motif de Studio se joue par son nom : marée()
   Ctrl + Entrée           joue la ligne
   Alt + Entrée            joue le bloc
   Ctrl + Maj + Entrée     joue tout, comme ▶ jouer
 
 partout
-  Échap               passe du vers au geste
+  Échap               passe du vers au motif
   Ctrl + Maj + H      cache ou montre le texte
 
 souffleur
-  Un modèle de langage. Il propose des gestes, avec les fonctions
+  Un modèle de langage. Il propose des motifs, avec les fonctions
   d’Hydra ou les vôtres, et n’en joue aucun. Sans lui, on écrit le code. À distance, Live dit ce qui part et à qui.
 
 son
