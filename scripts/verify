@@ -7,10 +7,12 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import binary from '@sparticuz/chromium'
 import { inspect } from './compile.js'
+import { verifierLive } from './verify-live.js'
+import { verifierStudio } from './verify-studio.js'
 
-// Seul le témoin existe. Chaque nouveau HTML demande ici son propre contrôle.
-const built = inspect('dist')
-assert.deepEqual(Object.keys(built), ['temoin'], 'HTML sans contrôle navigateur')
+// Chaque HTML a ici son propre contrôle.
+const built = await inspect('dist')
+assert.deepEqual(Object.keys(built), ['live', 'studio', 'temoin'], 'HTML sans contrôle navigateur')
 const bytes = built.temoin
 console.log(bytes.length, 'octets, SHA-256', createHash('sha256').update(bytes).digest('hex'))
 const root = mkdtempSync(tmpdir() + '/glurdy-')
@@ -19,7 +21,9 @@ try {
   mkdirSync(root + '/isolated')
   const file = root + '/isolated/mouvement seul.html'
   writeFileSync(file, bytes)
-  const browser = await chromium.launch({ executablePath: await binary.executablePath() })
+  const executablePath = await binary.executablePath()
+  await Promise.all([verifierLive(built.live, root, executablePath), verifierStudio(built, root, executablePath)])
+  const browser = await chromium.launch({ executablePath })
   try {
     for (let trial = 1; trial <= 3; trial++) {
     const page = await browser.newPage({ offline: true })

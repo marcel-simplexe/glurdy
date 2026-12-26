@@ -1,6 +1,6 @@
 # Propositions pour le premier Live
 
-**Validées par le créateur du logiciel le 26 décembre 2026**, et inscrites dans [DECISIONS.md](../../DECISIONS.md). La page d’essai permet de les juger à l’œil. Ce dossier reste la référence du code jusqu’à sa reprise dans Live.
+**Validées par le créateur du logiciel le 26 décembre 2026**, et inscrites dans [DECISIONS.md](../../DECISIONS.md). La page d’essai permet de les juger à l’œil. Le code vit désormais dans `src/live/`.
 
 ```sh
 ./scripts/prepare
@@ -11,7 +11,7 @@ node essais/instrument/mesure.js   # contrôle la page et les bornes
 
 ## 1 · L’instrument standard
 
-Une scène, un horizon ondulant, et huit fiches : marée, nuit, brume, orage, braise, verre, souffle, mémoire. [Leur code](standard.js). Les mots et les gestes sont inventés pour l’essai.
+Une scène, un horizon ondulant, et huit fiches : marée, nuit, brume, orage, braise, verre, souffle, mémoire. [Leur code](../../src/live/standard.js). Les mots et les gestes sont inventés pour l’essai.
 
 **La règle** : la scène vit dans la sortie `o1` d’Hydra, et chaque geste la transforme vers `o0`, celle que l’on voit. La scène continue donc sous le geste.
 
@@ -19,7 +19,7 @@ Une scène, un horizon ondulant, et huit fiches : marée, nuit, brume, orage, br
 
 ## 2 · Les bornes des fonctions Hydra
 
-[Une plage par argument](bornes.js), pour 51 fonctions. Elles visent des images lisibles plutôt que tous les extrêmes. Elles ne concernent que le modèle.
+[Une plage par argument](../../src/live/bornes.js), pour 51 fonctions. Elles visent des images lisibles plutôt que tous les extrêmes. Elles ne concernent que le modèle.
 
 - **`sum()` est écartée** : elle ne compile dans aucune des quatre écritures essayées avec `hydra-synth` 1.4.0.
 - `invert(0.5)` donne un gris uni, et `a()` une image presque blanche sur une scène opaque. Elles restent permises.

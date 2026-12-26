@@ -2,10 +2,11 @@
 import { mkdirSync, writeFileSync, renameSync } from 'node:fs'
 import { pages, render, inspect } from './compile.js'
 
-const built = pages().map(page => [page, render(page)])
+const built = []
+for (const page of pages()) built.push([page, await render(page)])
 mkdirSync('dist', { recursive: true })
 for (const [page, html] of built) {
   writeFileSync('dist/' + page + '.tmp', html, { flag: 'wx' })
   renameSync('dist/' + page + '.tmp', 'dist/' + page + '.html')
 }
-inspect('dist')
+await inspect('dist')

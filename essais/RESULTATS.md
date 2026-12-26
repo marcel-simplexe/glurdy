@@ -37,9 +37,44 @@ Résultats communiqués par le créateur du logiciel et consignés le 26 décemb
 | `SharedArrayBuffer`, nécessaire au calcul sur plusieurs fils | absent |
 | Origine annoncée aux serveurs | `null` |
 
-Restent à vérifier : un fichier de plus d’un gigaoctet, l’éviction du cache, Firefox et Safari.
+Un fichier de plus d’un gigaoctet [y tient aussi](#live-010). Restent à vérifier : l’éviction du cache, Firefox et Safari.
 
 **Services testés ou lus avec cette origine `null`.** Hugging Face l’accepte à la première réponse pour le fichier Qwen2.5-Coder 1.5B Q4_K_M, qui pèse 1 117 320 768 octets. La suite du téléchargement depuis le navigateur n’a pas été essayée. Le code source d’Ollama lu ce jour ne la mentionne pas dans ses origines autorisées par défaut : un réglage `OLLAMA_ORIGINS` sera sans doute nécessaire. LM Studio et les services distants n’ont pas été examinés.
+
+## Live 0.1.0
+
+26 décembre 2026, Chromium 143.0.7499.0 sans interface, Linux x86-64, quatre cœurs, **sans carte graphique** : l’image est dessinée par le processeur, qui fait aussi tourner le modèle. Ces vitesses ne disent rien d’un poste de scène.
+
+**Contrôle automatique** (`scripts/verify`), fichier ouvert par `file://` : vers et propositions, correction, code libre, erreurs, isolation, prise et retour d’une valeur sonore, projection, service distant, exports, réouverture, panne. Le micro est le son de test de Chromium. Le modèle et son service sont simulés par un serveur local.
+
+**Vrai modèle dans le navigateur**, Qwen2.5-Coder 1.5B Q4_K_M, un seul fil, poids placés dans le cache par le banc :
+
+| Étape | Durée observée |
+|---|---|
+| Relire les poids en cache et charger le modèle | 4 à 7 s |
+| Mise en route (lecture de la consigne) | 32 à 55 s |
+| Un geste, scène active | environ 16 s, jusqu’à plus de 40 s |
+
+- Un fichier local sait donc garder 1,1 Go et faire tourner le modèle sans serveur.
+- **Le sens reste faible.** Pour « la nuit ralentit », sept essais ont donné trois gestes différents. Deux recopient la fiche « nuit » en y ajoutant un effet, un reprend un exemple de la consigne. Aucun ne parle de lenteur.
+- La consigne complète demandait 74 s de lecture. Elle est réduite pour ce moteur, dont la grammaire impose déjà les réglages.
+
+### Le lexique avec le petit modèle
+
+Même poste, même modèle, cinq vers inventés, deux gestes par vers, sans puis avec le [lexique de départ](../src/live/lexique.js), sans fiches. Hors de Live, avec sa consigne et sa grammaire. **Dix gestes par cas : trop peu pour conclure.**
+
+| | Sans lexique | Avec lexique |
+|---|---|---|
+| Consigne | 276 jetons, 52 s | 899 jetons, 149 s |
+| Gestes qui reprennent `kaleid` et `voronoi`, l’exemple de la consigne | 6 sur 10 | 3 sur 10 |
+| Fonctions employées dans la chaîne | 4 | 5 |
+| Gestes refusés par la vérification | 1 | 1 |
+
+Le petit modèle copie un peu moins, mais suit rarement le lexique. « Un cœur bat sous la neige » n’a pas donné `modulateScale : respirer, cœur`, ni « la foule crie d’un coup » `repeat : foule`. La mise en route est trois fois plus longue sur processeur. Aucun modèle plus grand n’a été essayé.
+
+**Studio**, même poste, micro non essayé dans Studio : les trois textes s’essaient, chaque ligne du lexique de départ se joue sans erreur, et un instrument enregistré dans Studio s’ouvre et se joue dans Live, puis se rouvre dans Studio. Que chaque démonstration fasse bien voir la fonction reste à juger à l’œil.
+
+Non essayés : le téléchargement complet par Live, la carte graphique, Ollama, LM Studio et un service distant réels, Firefox, Edge et Safari, un vrai micro, deux écrans, la fluidité.
 
 ## Bancs conservés
 

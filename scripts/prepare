@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-node --input-type=module -e "import {pages, render} from './scripts/compile.js'; pages().forEach(render)"
+node --input-type=module -e "import {pages, sources} from './scripts/compile.js'; pages().forEach(page => sources(page))"
 test "$(node -v)" = "v$(cat .node-version)" || { echo "Node requis : $(cat .node-version)" >&2; exit 1; }
 npm ci --cache .cache/npm --ignore-scripts --no-audit --no-fund

@@ -1,0 +1,97 @@
+// Contrôle de studio.html, puis de son instrument ouvert dans live.html.
+import { readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import { chromium } from 'playwright-core'
+import assert from 'node:assert/strict'
+import { OPTIONS, attendre, coller } from './verify-live.js'
+
+export async function verifierStudio(built, root, executablePath) {
+  const browser = await chromium.launch({ executablePath, args: OPTIONS })
+  const erreurs = []
+  const ouvrir = async nom => {
+    const file = root + '/' + nom + ' pour studio.html'
+    writeFileSync(file, built[nom])
+    const page = await browser.newPage({ viewport: { width: 640, height: 360 } })
+    page.setDefaultTimeout(8000)
+    page.on('pageerror', e => erreurs.push(e.message))
+    page.on('console', m => { if (m.type() === 'error') erreurs.push(m.text()) })
+    page.on('request', r => { if (/^(https?|wss?):/.test(r.url())) erreurs.push(r.url()) })
+    await page.goto(pathToFileURL(file).href)
+    return page
+  }
+  try {
+    const page = await ouvrir('studio')
+    await attendre(page, c => c.some(v => v > 20))
+    const texte = m => page.locator('#' + m + ' .cm-content')
+    const voix = page.locator('#voix')
+
+    // Scène de départ
+    await coller(page, 'solid(0, 0, 1).out(o1)\nsrc(o1).out(o0)')
+    await page.click('#jouer')
+    await attendre(page, c => c[2] > 200 && c[0] < 30)
+
+    // Fiches : on joue celle du curseur, et une fonction déclarée
+    await page.keyboard.press('Escape')
+    await coller(page, 'rouge : tout brûle\nsolid(1, 0, 0).out(o0)\n\nfonction verdir(force 0..2) : L’herbe pousse.\nsolid(0, force, 0).out(o0)')
+    await page.keyboard.press('Control+Enter')
+    await attendre(page, c => c[1] > 200 && c[0] < 30)
+    await page.keyboard.press('Control+Home')
+    await page.keyboard.press('Control+Enter')
+    await attendre(page, c => c[0] > 200 && c[1] < 30)
+
+    // Lexique : chaque ligne se montre sans erreur
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Control+Home')
+    const lignes = 70
+    const vus = new Set()
+    for (let i = 0; i < lignes; i++) {
+      await page.keyboard.press('Control+Enter')
+      await page.waitForTimeout(30)
+      assert.notEqual(await voix.getAttribute('class'), 'erreur', await voix.textContent())
+      vus.add(await voix.textContent())
+      await page.keyboard.press('ArrowDown')
+    }
+    assert(vus.size >= 55, 'fonctions montrées : ' + vus.size)
+
+    // Une faute se signale, l’enregistrement reste possible
+    await coller(page, 'pixelate : neige\ninconnue : x')
+    await page.keyboard.press('Escape')
+    assert.match(await voix.textContent(), /inconnue/)
+    await page.click('[data-mode=lexique]')
+    await coller(page, 'pixelate : neige')
+    const [fichier] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
+    const chemin = await fichier.path()
+    const instrument = JSON.parse(readFileSync(chemin, 'utf8'))
+    assert.equal(instrument.version, 3)
+    assert.equal(instrument.lexique, 'pixelate : neige')
+
+    // Le même instrument dans Live, puis de retour dans Studio
+    const live = await ouvrir('live')
+    await attendre(live, c => c.some(v => v > 20))
+    const choisir = async (p, avant) => {
+      await avant?.()
+      const [choix] = await Promise.all([p.waitForEvent('filechooser'), p.click('#ouvrir')])
+      await choix.setFiles(chemin)
+      await p.waitForFunction(() => /rien n’est joué/.test(document.querySelector('#voix').textContent))
+    }
+    await choisir(live, () => live.click('#plus'))
+    await live.click('#jouer')
+    await attendre(live, c => c[2] > 200 && c[0] < 30)
+    await live.click('[data-mode=vibe]')
+    await live.keyboard.type('Tout devient rouge')
+    await live.keyboard.press('Enter')
+    await live.locator('.proposition').waitFor()
+    await live.keyboard.press('Control+Enter')
+    await attendre(live, c => c[0] > 200 && c[2] < 30)
+    await page.click('[data-mode=fiches]')
+    await coller(page, 'autre : x\nosc().out()')
+    await choisir(page)
+    await page.click('[data-mode=fiches]')
+    assert.match(await texte('fiches').textContent(), /tout brûle/)
+
+    assert.deepEqual(erreurs, [])
+    console.log('studio.html : contrôle réussi, instrument joué dans live.html')
+  } finally {
+    await browser.close()
+  }
+}

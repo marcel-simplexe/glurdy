@@ -1,10 +1,22 @@
 {
   "name": "glurdy",
+  "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@lezer/highlight": "1.2.5",
     "@sparticuz/chromium": "143.0.4",
+    "@wllama/wllama": "4.1.0",
+    "esbuild": "0.25.12",
+    "fflate": "0.8.4",
+    "hydra-synth": "1.4.0",
+    "meyda": "5.6.3",
     "playwright-core": "1.58.2"
   }
 }

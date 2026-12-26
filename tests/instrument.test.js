@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { bornes, duree } from '../essais/instrument/bornes.js'
-import { vers } from '../essais/instrument/duree.js'
-import { scene, repos, fiches } from '../essais/instrument/standard.js'
+import { bornes, duree } from '../src/live/bornes.js'
+import { vers } from '../src/live/duree.js'
+import { scene, repos, fiches } from '../src/live/standard.js'
 
 // Rejoue un code sans image et relève les appels.
 function appels(code) {

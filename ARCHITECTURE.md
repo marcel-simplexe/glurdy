@@ -1,12 +1,12 @@
 # Architecture
 
-Ce document décrit la cible. Rien de ce qui suit n’est encore construit, sauf la chaîne de fabrication. Les choix viennent de [DECISIONS.md](DECISIONS.md). Ce qui est marqué *(proposé)* est une piste de rédaction, à confirmer en construisant.
+Ce document décrit la cible. `studio.html` et `live.html` existent en première version, Archives reste à construire. Studio ne gère pas encore les matières. Les choix viennent de [DECISIONS.md](DECISIONS.md). Ce qui est marqué *(proposé)* est une piste de rédaction, à confirmer en construisant.
 
 ## Trois fichiers
 
 | Fichier | Rôle | Reçoit | Produit |
 |---|---|---|---|
-| `studio.html` | Préparer : fiches, fonctions déclarées, scripts, matières | un instrument `.glurdy` | un instrument `.glurdy` |
+| `studio.html` | Préparer : lexique, fiches, fonctions déclarées, scripts, matières | un instrument `.glurdy` | un instrument `.glurdy` |
 | `live.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip`, et un instrument `.glurdy` si l’artiste enregistre ses changements |
 | `archives.html` | Relire et monter le poème | une session `.zip` | |
 
@@ -18,7 +18,7 @@ Chaque HTML est autonome : Hydra et les bibliothèques de Glurdy sont dedans, et
 
 Les poids des modèles ne sont pas dans les HTML. Une dépendance que l’artiste charge lui-même, par exemple avec `loadScript(url)`, n’est disponible hors ligne que s’il l’a préparée.
 
-La fabrication assemble chaque dossier de `src/` en un HTML du même nom dans `dist/`. Seul `src/temoin/` existe.
+La fabrication assemble chaque dossier de `src/` en un HTML du même nom dans `dist/`. `src/live/` donne Live, `src/studio/` donne Studio, qui reprend de Live la scène isolée, les éditeurs et les fichiers, `src/temoin/` une page qui vérifie la chaîne. Les notices des bibliothèques sont dans le HTML, sous « aide ».
 
 ## Dans live.html
 
@@ -34,6 +34,8 @@ son ─────────────────────────�
                                                                     ▼
                                                                  journal
 ```
+
+**L’écran** : l’image occupe tout, le texte s’écrit dessus. Deux modes, *vibe* pour le poème et *code* pour Hydra, et une action, Jouer. Les fiches se modifient comme un texte. Le reste tient en quelques mots qui s’effacent pendant l’écriture.
 
 Sans fichier `.glurdy`, Live s’ouvre sur un instrument standard intégré.
 
@@ -80,9 +82,22 @@ Tous remplissent le même contrat *(proposé)* : recevoir une demande, rendre z�
 }
 ```
 
-L’écriture exacte est *(proposée)*. Le nom, les paramètres bornés et la description sont décidés.
+Dans le texte des fiches, l’artiste l’écrit ainsi, puis met son code en dessous :
 
-**La demande** réunit le vers, les fiches utiles, les contextes autorisés et la liste fermée : fonctions visuelles d’Hydra, fonction de durée et fonctions déclarées.
+```text
+fonction houle(hauteur 0..2) : Soulève la surface de l’eau.
+```
+
+**Le lexique** dit au modèle ce que chaque fonction évoque pour l’artiste. Il s’écrit dans Studio, comme un texte :
+
+```text
+lexique de la couleur
+brightness : jour, éblouissement ; plus bas, nuit
+```
+
+Une fonction sans entrée reste permise, sans indication de sens. Le lexique fait partie de l’instrument et part avec chaque demande.
+
+**La demande** réunit le vers, les fiches utiles, le lexique, les contextes autorisés et la liste fermée : fonctions visuelles d’Hydra, fonction de durée et fonctions déclarées.
 
 **La proposition** est un texte fait uniquement d’appels à cette liste, par exemple :
 
@@ -94,7 +109,7 @@ Elle s’affiche près du vers et garde son lien avec lui. Quand l’artiste mod
 
 **La durée** s’appuie sur un mécanisme d’Hydra : une fonction peut remplacer un nombre. Par exemple, `rotate(vers(0, 0.4, 8))` va de 0 à 0,4 en 8 secondes. Les sources d’Hydra ne changent pas.
 
-**Le son** peut piloter une valeur, dans le code de l’artiste comme dans une proposition. L’artiste peut prendre cette valeur à la main, puis la rendre au son. Glurdy doit donc savoir quelles valeurs le son pilote. Le journal note chaque prise et chaque retour.
+**Le son** peut piloter une valeur, dans le code de l’artiste comme dans une proposition. L’artiste peut prendre cette valeur à la main, puis la rendre au son. Live reconnaît ces valeurs parce que leur calcul lit `a.fft`, `a.bins` ou `a.vol`, que le code vienne de `son(bande, min, max)` ou de l’écriture libre d’Hydra. Il les affiche en bas de l’écran : les glisser les prend, « rendre » les ramène au son en 1,5 seconde. Le journal note chaque prise et chaque retour.
 
 **La correction** se fait dans le texte de la proposition. Dès que l’artiste le modifie, c’est son code : la liste fermée ne s’y applique plus. **Jouer** envoie ce texte à la scène.
 
@@ -118,27 +133,34 @@ Cette vérification garantit que le code est permis. Elle ne garantit ni que l�
 
 Il reste libre : JavaScript, `setFunction()`, shaders, bibliothèques. Il ne passe pas par la liste fermée.
 
-Cette liberté impose une séparation. Du code ouvert dans la même page que l’interface pourrait lire la clé API, les notes privées et le journal. La scène doit donc s’exécuter dans un contexte isolé, sans accès implicite aux données privées. Un essai avec une `iframe` en bac à sable a bien bloqué une lecture directe, sans qualifier l’isolation complète ([détail](essais/moteur/README.md)). Le mécanisme final n’est pas choisi.
+Cette liberté impose une séparation. Du code ouvert dans la même page que l’interface pourrait lire la clé API, les notes privées et le journal. La scène doit donc s’exécuter dans un contexte isolé, sans accès implicite aux données privées. Un essai avec une `iframe` en bac à sable a bien bloqué une lecture directe, sans qualifier l’isolation complète ([détail](essais/moteur/README.md)). Live retient ce mécanisme :
+
+- la scène est une `iframe` en bac à sable, d’origine distincte, qui ne reçoit que du code à jouer, des mesures de son et la position de la souris ;
+- le micro reste dans Live. La caméra et la capture d’écran restent accessibles au code de l’artiste, avec l’accord du navigateur ;
+- le cadre hérite de la politique de sécurité de la page, qui doit donc permettre du code libre. Une fois la scène ouverte, Live s’interdit à lui-même toute évaluation de texte ;
+- la scène partage le fil de calcul de Live : **une boucle sans fin dans le code de l’artiste fige tout**.
+
+La projection est une seconde fenêtre qui reçoit une copie de l’image.
 
 ## Les formats
 
 Les deux fichiers portent un nom de format et un numéro de version entier, lus avant tout le reste :
 
 ```json
-{ "format": "glurdy-instrument", "version": 1 }
+{ "format": "glurdy-instrument", "version": 3 }
 ```
 
 ```json
 { "format": "glurdy-session", "version": 1 }
 ```
 
-Les noms de champs sont *(proposés)*. La version 1 sera fixée avec le premier `live.html`. Règles communes *(proposées)* : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
+L’instrument est en version 3, où le lexique a son propre champ. À l’ouverture, un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé aux fiches, en est séparé. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
 
 | | Instrument `.glurdy` | Session `.zip` |
 |---|---|---|
-| Contenu *(proposé)* | fiches, fonctions déclarées et leur code, scripts, matières, moteur souhaité | instrument de départ, journal, poème |
+| Contenu | code, fiches, fonctions déclarées et lexique, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
 | Jamais dedans | clé API, poids de modèle | clé API, poids de modèle |
-| Nature | transmissible | privé par défaut, contient tous les textes |
+| Nature | transmissible, en clair | privé, contient tous les textes, en clair |
 
 **Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, modification d’une fiche. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Archives relit ces décisions sans interroger de modèle.
 

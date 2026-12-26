@@ -6,15 +6,19 @@ Glurdy est un instrument de livecoding visuel et poétique dans la continuité d
 
 ## État réel
 
-**Aucun instrument jouable n’existe encore.** Le dépôt contient :
+**Un premier `studio.html` prépare un instrument, un premier `live.html` le joue**, en version 0.1.0. Ils ont passé des contrôles automatiques dans un seul navigateur, avec un micro simulé et un rendu sans carte graphique. Ils n’ont encore été ni essayés sur scène, ni jugés par une ou un artiste. Archives n’existe pas.
 
+Le dépôt contient :
+
+- `live.html`, dont le [contenu est fixé](DECISIONS.md#premier-livehtml) ;
+- `studio.html`, où s’écrivent la scène de départ, les fiches et le lexique ;
 - une page témoin, qui vérifie la chaîne de fabrication d’un HTML autonome. Ce n’est pas une version de Glurdy ;
 - des [essais](essais/RESULTATS.md) sur le moteur d’image et sur l’interprétation d’un vers ;
 - les documents qui cadrent la suite.
 
 ## Prochaine étape
 
-Construire un premier `live.html`, dont le contenu est fixé dans [DECISIONS.md](DECISIONS.md#premier-livehtml). Les [questions ouvertes](DECISIONS.md#questions-ouvertes) n’empêchent pas de commencer.
+Essayer Studio et Live sur un vrai poste, avec du son et un second écran, puis corriger. Les [questions ouvertes](DECISIONS.md#questions-ouvertes) listent ce que cet essai peut trancher.
 
 ## Usage
 
@@ -23,11 +27,15 @@ Sous Linux x86-64, avec la version de Node indiquée dans `.node-version`, depui
 ```sh
 ./scripts/prepare   # contrôle les sources, installe les outils de test
 ./scripts/build     # fabrique un HTML par dossier de src/
-./scripts/test      # contrôle la fabrication, les documents et l’essai de lecture
-./scripts/verify    # ouvre la page témoin hors ligne et actionne son bouton
+./scripts/test      # contrôle la fabrication, le langage, les fichiers et les documents
+./scripts/verify    # joue Studio, Live et la page témoin dans un navigateur
 ```
 
-La page témoin est produite dans `dist/temoin.html`. L’intégration continue lance les mêmes commandes sur chaque demande de fusion et joint le résultat. Les bancs d’essai lourds se lancent à part, selon leur propre notice.
+**Pour jouer** : ouvrir `dist/live.html` par un double-clic, écrire un vers comme « La marée monte dans la nuit », puis Entrée et Ctrl + Entrée. Le reste est dans « plus », puis « aide ».
+
+**Pour préparer** : ouvrir `dist/studio.html`, écrire, essayer avec Ctrl + Entrée, enregistrer, puis ouvrir le fichier `.glurdy` dans Live.
+
+L’intégration continue lance les mêmes commandes sur chaque demande de fusion et joint le résultat. Les bancs d’essai lourds se lancent à part, selon leur propre notice.
 
 ## Où trouver quoi
 
