@@ -138,7 +138,7 @@ Le petit modèle copie un peu moins, mais suit rarement le lexique. « Un cœur 
 
 **Studio**, même poste, micro non essayé dans Studio : les trois textes s’essaient, chaque ligne du lexique de départ se joue sans erreur, et un instrument enregistré dans Studio s’ouvre et se joue dans Live, puis se rouvre dans Studio. Que chaque démonstration fasse bien voir la fonction reste à juger à l’œil.
 
-Non essayés : le téléchargement complet par Live, la carte graphique, Ollama, LM Studio et un service distant réels, Firefox, Edge et Safari, un vrai micro, deux écrans, la fluidité.
+Non essayés : le téléchargement complet par Live, la carte graphique, Ollama, LM Studio et un service distant réels, Firefox, Edge et Safari, un vrai micro, une carte son, le partage réel du son d’un onglet ou de l’ordinateur, deux écrans, la fluidité.
 
 ## Bancs conservés
 

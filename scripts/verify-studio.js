@@ -72,6 +72,12 @@ export async function verifierStudio(built, root, executablePath) {
     assert.equal(instrument.version, 6)
     assert.equal(instrument.lexique, 'pixelate : neige')
 
+    // Le même choix de source que dans Live
+    await page.click('#son')
+    await page.locator('#voix').getByText('Fake Audio Input 1').click()
+    await page.waitForFunction(() => document.querySelector('#son').getAttribute('aria-pressed') === 'true')
+    await page.click('#son')
+
     // Le même instrument dans Live, puis de retour dans Studio
     const live = await ouvrir('live')
     await attendre(live, c => c.some(v => v > 20))
