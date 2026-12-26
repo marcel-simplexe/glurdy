@@ -6,12 +6,12 @@ Ce document décrit la cible. Rien de ce qui suit n’est encore construit, sauf
 
 | Fichier | Rôle | Reçoit | Produit |
 |---|---|---|---|
-| `studio.html` | Préparer : fiches, fonctions déclarées, scripts, matières | | un instrument `.glurdy` |
-| `live.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip` |
+| `studio.html` | Préparer : fiches, fonctions déclarées, scripts, matières | un instrument `.glurdy` | un instrument `.glurdy` |
+| `live.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip`, et un instrument `.glurdy` si l’artiste enregistre ses changements |
 | `archives.html` | Relire et monter le poème | une session `.zip` | |
 
 ```text
-studio.html ──instrument.glurdy──▶ live.html ──session.zip──▶ archives.html
+studio.html ◀──instrument.glurdy──▶ live.html ──session.zip──▶ archives.html
 ```
 
 Chaque HTML est autonome : Hydra et les bibliothèques de Glurdy sont dedans, et il s’ouvre par double-clic, hors ligne. Les trois ne communiquent que par les fichiers d’échange. Pendant un set, seul `live.html` sert.
@@ -34,6 +34,8 @@ son ─────────────────────────�
                                                                     ▼
                                                                  journal
 ```
+
+Sans fichier `.glurdy`, Live s’ouvre sur un instrument standard intégré.
 
 La scène ne dépend jamais du moteur d’interprétation. Elle démarre, réagit au son et accepte le code direct sans lui. Une interprétation lente ou en échec laisse l’image, le curseur et la saisie intacts.
 
@@ -80,7 +82,7 @@ Tous remplissent le même contrat *(proposé)* : recevoir une demande, rendre z�
 
 L’écriture exacte est *(proposée)*. Le nom, les paramètres bornés et la description sont décidés.
 
-**La demande** réunit le vers, les fiches utiles, les contextes autorisés et la liste fermée : fonctions Hydra autorisées et fonctions déclarées.
+**La demande** réunit le vers, les fiches utiles, les contextes autorisés et la liste fermée : fonctions visuelles d’Hydra, fonction de durée et fonctions déclarées.
 
 **La proposition** est un texte fait uniquement d’appels à cette liste, par exemple :
 
@@ -90,7 +92,9 @@ osc(12, 0.1).rotate(0.4).out(o0)
 
 Elle s’affiche près du vers et garde son lien avec lui. Quand l’artiste modifie le vers, la proposition reste rattachée au texte d’origine *(proposé)*.
 
-**La correction** se fait dans le texte de la proposition. **Jouer** envoie ce texte à la scène.
+**La durée** s’appuie sur un mécanisme d’Hydra : une fonction peut remplacer un nombre. L’écriture serait par exemple `rotate(vers(0.4, 8))`, pour aller jusqu’à 0,4 en 8 secondes *(nom et forme proposés)*. Les sources d’Hydra ne changent pas.
+
+**La correction** se fait dans le texte de la proposition. Dès que l’artiste le modifie, c’est son code : la liste fermée ne s’y applique plus. **Jouer** envoie ce texte à la scène.
 
 ## La vérification du code généré
 
@@ -141,7 +145,7 @@ Les noms de champs sont *(proposés)*. La version 1 sera fixée avec le premier 
 Glurdy embarque `hydra-synth` 1.4.0, sans modifier ses sources. Une enveloppe autour de ses sorties observe le temps et les tampons. C’est la voie retenue après comparaison de [trois moteurs](essais/moteur/README.md).
 
 - **Ce que Glurdy y gagne** : le langage, les scripts et les habitudes des artistes d’Hydra.
-- **Ce que cela impose** : la licence [AGPL-3.0](LICENSE), et une vérification des points d’accroche à chaque changement de version.
+- **Ce que cela impose** : la licence [AGPL](LICENSE), et une vérification des points d’accroche à chaque changement de version.
 - **Ce qui n’est pas établi** : la couverture complète du langage, la reprise exacte d’une scène avec rétroaction, le comportement sur d’autres navigateurs.
 
 Un détail à connaître : `loadScript()` d’Hydra ne signale pas l’échec d’un chargement. Glurdy doit vérifier par lui-même qu’une bibliothèque est présente.

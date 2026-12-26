@@ -43,4 +43,5 @@ test('la licence est le texte de l’AGPL version 3', () => {
   assert.match(text, /GNU AFFERO GENERAL PUBLIC LICENSE\s+Version 3, 19 November 2007/)
   assert.match(text, /13\. Remote Network Interaction/)
   assert.match(text, /END OF TERMS AND CONDITIONS/)
+  assert.equal(JSON.parse(read('package.json')).license, 'AGPL-3.0-or-later')
 })
