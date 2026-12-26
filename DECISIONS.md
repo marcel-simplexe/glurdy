@@ -1,6 +1,6 @@
 # Décisions et questions ouvertes
 
-Les **choix** sont ceux de l’artiste. Les colonnes **Raison** et **Ce qui ferait changer d’avis** ont été rédigées à partir du dossier, sans qu’il les ait dictées : elles restent à confirmer.
+Les **choix** sont ceux du créateur du logiciel. Les colonnes **Raison** et **Ce qui ferait changer d’avis** ont été rédigées à partir du dossier, sans qu’il les ait dictées : elles restent à confirmer.
 
 ## Décisions du 26 décembre 2026
 
@@ -8,7 +8,7 @@ Elles priment sur tous les documents antérieurs.
 
 | Choix | Raison | Ce qui ferait changer d’avis |
 |---|---|---|
-| Glurdy est hors Cadastre. | Non communiquée. | Une décision contraire de l’artiste. |
+| Glurdy est hors Cadastre. | Non communiquée. | Une décision contraire du créateur du logiciel. |
 | Trois HTML : Studio prépare, Live joue et projette, Archives relit et monte. Aucun passage de l’un à l’autre pendant un set. | Chaque fichier reste simple, et le set ne dépend que de Live. | Un besoin de scène qui exige Studio ou Archives en plein jeu. |
 | Deux fichiers d’échange versionnés : instrument `.glurdy`, de Studio vers Live ; session `.zip`, de Live vers Archives. | Les trois HTML peuvent évoluer séparément. | Un échange nécessaire dans un autre sens. Voir la question 3. |
 | Hydra et les bibliothèques sont dans les HTML, qui s’ouvrent hors ligne. | Pouvoir jouer sans réseau ni installation. | Un fichier trop lourd pour s’ouvrir confortablement. |
@@ -27,7 +27,7 @@ Il contient : vers, propositions, Jouer, code direct, édition des fiches, fenê
 
 ## Décisions antérieures conservées
 
-Prises par l’artiste le 23 décembre 2026 et compatibles avec les précédentes. Leur instruction complète est dans les [anciennes décisions](archive/DECISIONS-anciennes.md).
+Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les précédentes. Leur instruction complète est dans les [anciennes décisions](archive/DECISIONS-anciennes.md).
 
 | Choix | Raison | Ce qui ferait changer d’avis |
 |---|---|---|
@@ -70,20 +70,20 @@ Les questions 1 à 6 pèsent sur la construction du premier `live.html`.
 
 | N° | Question | Ce que l’on sait | Ce qui permettrait de trancher |
 |---|---|---|---|
-| 1 | Quelle variante de l’AGPL : « version 3 seulement » ou « version 3 ou ultérieure » ? | Le texte joint est le même. Hydra ne tranche pas pour lui-même. | Le choix de l’artiste, puis sa mention dans `package.json` et les sources. |
+| 1 | Quelle variante de l’AGPL : « version 3 seulement » ou « version 3 ou ultérieure » ? | Le texte joint est le même. Hydra ne tranche pas pour lui-même. | Le choix du créateur du logiciel, puis sa mention dans `package.json` et les sources. |
 | 2 | Par quoi commence Live, tant que Studio n’existe pas ? | Live reçoit normalement un `.glurdy`. | Choisir entre un instrument vide, un exemple intégré, ou les deux. |
 | 3 | Que deviennent les fiches modifiées pendant un set ? Archives peut-il nourrir un prochain instrument ? | Aucun échange n’est décidé vers Studio. | Choisir entre un export `.glurdy` depuis Live, une lecture de la session par Studio, ou la perte assumée. |
 | 4 | Quelles fonctions Hydra autoriser au modèle, avec quelles bornes ? Peut-il écrire une fonction liée au son, comme `() => a.fft[0]` ? | Les bornes sont décidées pour les fonctions déclarées seulement. | Une première liste, éprouvée à l’image. |
-| 5 | Comment exprimer un geste qui dure ? Prendre et rendre une valeur pilotée par le son reste-t-il voulu ? | L’ancien cadrage le prévoyait. Le premier Live ne le mentionne pas. | Le choix de l’artiste. |
-| 6 | Quand l’artiste corrige une proposition, son texte devient-il du code libre ? | Avis : oui, puisque c’est alors son code. | Le choix de l’artiste. |
-| 7 | Quel est le meilleur modèle ? | Qwen2.5-Coder 1.5B est le meilleur des [réglages essayés](essais/RESULTATS.md). | Un essai commun à plusieurs modèles, jugé par l’artiste. |
+| 5 | Comment exprimer un geste qui dure ? Prendre et rendre une valeur pilotée par le son reste-t-il voulu ? | L’ancien cadrage le prévoyait. Le premier Live ne le mentionne pas. | Le choix du créateur du logiciel. |
+| 6 | Quand l’artiste corrige une proposition, son texte devient-il du code libre ? | Avis : oui, puisque c’est alors son code. | Le choix du créateur du logiciel. |
+| 7 | Quel est le meilleur modèle ? | Qwen2.5-Coder 1.5B est le meilleur des [réglages essayés](essais/RESULTATS.md). | Un essai commun à plusieurs modèles, jugé par le créateur du logiciel. |
 | 8 | Le modèle peut-il répondre au sens du vers ? | Non démontré. | Une comparaison à l’aveugle entre propositions du bon vers et d’un autre. |
 | 9 | Combien de propositions ? | Quatre dans l’essai. Leur durée s’additionne si elles sont produites à la suite. | L’attente acceptable en jeu, mesurée. |
 | 10 | L’image reste-t-elle fluide pendant l’interprétation ? Quel seuil retenir ? | Aucune mesure sur un poste de scène. | Des mesures sur le poste de l’artiste, son et projection actifs. |
 | 11 | Quelle vitesse dans le navigateur ? | Non mesurée. Un fichier local n’a pas accès au calcul sur plusieurs fils. | Une mesure sur processeur et sur carte graphique. |
 | 12 | Garde-t-on la recherche de fiches par le sens (E5) ? | Elle fonctionne sur deux fiches. Elle ajoute un second modèle. | Une comparaison avec la recherche par mots, sur un vrai répertoire. |
-| 13 | Le moteur peut-il changer pendant un set ? Que faire s’il tombe en panne ? | L’ancien cadrage le verrouillait. Sans modèle, le jeu continue. | Le choix de l’artiste. |
+| 13 | Le moteur peut-il changer pendant un set ? Que faire s’il tombe en panne ? | L’ancien cadrage le verrouillait. Sans modèle, le jeu continue. | Le choix du créateur du logiciel. |
 | 14 | En distant, faut-il un accord à chaque envoi, ou un accord par set ? Quels services ? | L’annonce est décidée, pas sa forme. | Un essai en situation, et la vérification que chaque service accepte un appel depuis un fichier local. |
 | 15 | Quelle technique d’isolation et quelle fenêtre de projection ? | Un premier essai d’isolation est encourageant, incomplet. | Un prototype avec Three.js, micro et deux écrans. |
 | 16 | Quels navigateurs prendre en charge ? | Seul Chromium 143 a été essayé, sans interface. | Des essais sur les postes visés. |
-| 17 | Que doit produire Archives : poème, PDF, relecture autonome ? | L’ancien cadrage prévoyait les trois. Rien n’est repris d’office. | Le choix de l’artiste, après le premier Live. |
+| 17 | Que doit produire Archives : poème, PDF, relecture autonome ? | L’ancien cadrage prévoyait les trois. Rien n’est repris d’office. | Le choix du créateur du logiciel, après le premier Live. |

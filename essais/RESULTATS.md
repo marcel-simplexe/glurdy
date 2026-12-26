@@ -4,7 +4,7 @@ Une mesure vaut pour ses conditions. Aucune de celles-ci ne vient d’un concert
 
 ## Interpréter un vers par du code Hydra
 
-Résultats communiqués par l’artiste et consignés le 26 décembre 2026. Le banc, les six vers et les sorties brutes ne sont pas dans le dépôt : cet essai n’est pas rejouable d’ici.
+Résultats communiqués par le créateur du logiciel et consignés le 26 décembre 2026. Le banc, les six vers et les sorties brutes ne sont pas dans le dépôt : cet essai n’est pas rejouable d’ici.
 
 **Conditions.** Calcul sur processeur, sortie contrainte par une grammaire GBNF. Modèle de processeur, moteur d’exécution, compression des poids et autres réglages comparés : non précisés.
 

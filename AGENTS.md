@@ -10,7 +10,8 @@ Ces règles valent pour toute personne et tout agent. Écrire en français.
 
 ## Décider
 
-- L’artiste tranche ce qui touche à l’usage, au périmètre, à la vie privée, aux licences, aux coûts et à la dépendance à Hydra. Lui poser une question courte, avec les options, leurs effets et un avis. Le silence ne vaut pas accord.
+- Le **créateur du logiciel** développe Glurdy et tranche ce qui touche à l’usage, au périmètre, à la vie privée, aux licences, aux coûts et à la dépendance à Hydra. Lui poser une question courte, avec les options, leurs effets et un avis. Le silence ne vaut pas accord.
+- Le mot **artiste** désigne la personne qui écrit et joue avec Glurdy. Ne pas confondre les deux rôles.
 - Pendant l’attente, suspendre seulement ce qui dépend de la réponse.
 - Le reste, structure interne, tests, optimisation, se décide sans demander.
 - Une décision prise va dans DECISIONS.md. Une incertitude va dans ses questions ouvertes, jamais dans un texte affirmatif.
