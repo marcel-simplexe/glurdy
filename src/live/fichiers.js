@@ -8,7 +8,7 @@ import { strFromU8, strToU8, zipSync } from 'fflate'
 // Version 6 : seul le vocabulaire d’Hydra ; vers() et son() deviennent des motifs des instruments qui s’en servent.
 export const VERSION = 6
 // Un geste gardé se note « fiche » en version 1, « geste » en version 2, « motif » en version 3.
-const VERSION_SESSION = 3
+const VERSION_SESSION = 4
 const LIMITE = 20 * 1024 * 1024
 
 export const ecrireInstrument = ({ code, motifs, lexique, moteur }) =>

@@ -10,7 +10,7 @@ Elles priment sur tous les documents antérieurs.
 |---|---|---|
 | Glurdy est hors Cadastre. | Non communiquée. | Une décision contraire du créateur du logiciel. |
 | Trois HTML : Studio prépare, Live joue et projette, Archives relit et monte. Aucun passage de l’un à l’autre pendant un set. | Chaque fichier reste simple, et le set ne dépend que de Live. | Un besoin de scène qui exige Studio ou Archives en plein jeu. |
-| Deux fichiers d’échange versionnés : instrument `.glurdy`, de Studio vers Live, et de Live vers Studio quand l’artiste enregistre ses changements ; session `.zip`, de Live vers Archives. | Les trois HTML peuvent évoluer séparément. Un motif trouvé en jouant ne se perd pas, et l’instrument de départ reste intact. | Un échange nécessaire dans un autre sens. Voir la question 3. |
+| Deux fichiers d’échange versionnés : instrument `.glurdy`, de Studio vers Live ; session `.zip`, de Live vers Archives, qui contient l’instrument de départ et de fin. Live n’enregistre pas d’instrument à part. | Les trois HTML peuvent évoluer séparément. Un motif trouvé en jouant ne se perd pas, et l’instrument de départ reste intact. | Un échange nécessaire dans un autre sens. |
 | Hydra et les bibliothèques sont dans les HTML, qui s’ouvrent hors ligne. | Pouvoir jouer sans réseau ni installation. | Un fichier trop lourd pour s’ouvrir confortablement. |
 | Licence GNU AGPL, version 3 ou ultérieure. La variante a été choisie par délégation du créateur du logiciel. | Hydra, embarqué, est sous AGPL version 3. « Ou ultérieure » évite un blocage si une dépendance change de version. | Le remplacement d’Hydra, ou la volonté de figer les conditions actuelles. |
 | Moteur d’interprétation au choix : navigateur, machine ou distant. On joue aussi sans modèle. | Les postes, les budgets et les exigences de confidentialité diffèrent. | Un moteur inutilisable sur scène, ou trop coûteux à maintenir. |
@@ -104,7 +104,6 @@ Les numéros sont stables : une question tranchée disparaît sans décaler les 
 
 | N° | Question | Ce que l’on sait | Ce qui permettrait de trancher |
 |---|---|---|---|
-| 3 | Live doit-il perdre son bouton « enregistrer » (l’instrument) ? | Archives nourrira l’instrument, c’est décidé. Ce bouton est donc en trop, et la trace contient déjà l’instrument de départ et de fin. | Le choix du créateur du logiciel. |
 | 4 | Comment le modèle écrit-il une valeur liée au son ? | L’écriture d’Hydra, `() => a.fft[0]`, est une fonction JavaScript, hors de la liste fermée. Le raccourci d’Hydra `a0(force, départ)` est retenu. Il ne plafonne pas la valeur quand le son est très fort. | Une forme essayée avec du son, puis le choix du créateur du logiciel. |
 | 5 | Comment prendre et rendre : quel geste, et quel retour vers le son, immédiat ou progressif ? | Une fonction JavaScript libre ne laisse pas toujours voir quelle valeur prendre. | Un essai avec du son, puis le choix du créateur du logiciel. |
 | 7 | Quel est le meilleur modèle ? | Qwen2.5-Coder 1.5B est le meilleur des [réglages essayés](essais/RESULTATS.md). | Un essai commun à plusieurs modèles, jugé par le créateur du logiciel. |

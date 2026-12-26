@@ -396,7 +396,6 @@ async function choisirHttp(quelle, connue) {
 // ——— Fichiers
 const instrument = () => ecrireInstrument({ code: texteDe(code), motifs, lexique, moteur: sorte })
 let instrumentDepart = instrument()
-$('enregistrer').onclick = () => { deplier(false); sauver('instrument-' + date() + '.glurdy', instrument(), 'application/json') }
 $('session').onclick = () => {
   deplier(false)
   sauver('trace-' + date() + '.zip', ecrireSession({ debut, instrument: instrumentDepart, instrumentFinal: instrument(), poeme: texteDe(poeme.vue), journal }), 'application/zip')

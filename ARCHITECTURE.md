@@ -7,7 +7,7 @@ Ce document décrit la cible. `studio.html` et `live.html` existent en première
 | Fichier | Rôle | Reçoit | Produit |
 |---|---|---|---|
 | `studio.html` | Préparer : scène de départ, motifs, lexique | un instrument `.glurdy` | un instrument `.glurdy` |
-| `live.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip`, et un instrument `.glurdy` si l’artiste enregistre ses changements |
+| `live.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip` |
 | `archives.html` | Relire et monter le poème | une session `.zip` | |
 
 ```text
@@ -144,10 +144,10 @@ Les deux fichiers portent un nom de format et un numéro de version entier, lus 
 ```
 
 ```json
-{ "format": "glurdy-session", "version": 3 }
+{ "format": "glurdy-session", "version": 4 }
 ```
 
-L’instrument est en version 6. Jusqu’à la version 5, Glurdy ajoutait `vers()` et `son()` à Hydra : un instrument qui s’en sert les reçoit à l’ouverture comme ses propres motifs, et Live ou Studio l’annonce. En version 4, un motif s’appelait « geste ». Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des motifs, la note devenant la phrase, et Live ou Studio l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session, un motif gardé se note `motif` ; il se notait `fiche` en version 1 et `geste` en version 2. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
+L’instrument est en version 6. Jusqu’à la version 5, Glurdy ajoutait `vers()` et `son()` à Hydra : un instrument qui s’en sert les reçoit à l’ouverture comme ses propres motifs, et Live ou Studio l’annonce. En version 4, un motif s’appelait « geste ». Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des motifs, la note devenant la phrase, et Live ou Studio l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session, une proposition ouverte sans être jouée se note `modifier`, et `jouer` dit si le vers était montré (`texteMontre`). Jusqu’à la version 3, un motif pouvait être gardé dans Live, noté `fiche` en version 1, `geste` en version 2 et `motif` en version 3. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
 
 | | Instrument `.glurdy` | Session `.zip` |
 |---|---|---|
