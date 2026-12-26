@@ -14,11 +14,12 @@ const REPONSES = ['fetch(1).out(o0)', '```js\nsrc(o1).kaleid(5).out(o0)\n```', '
 export const OPTIONS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
   '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
 
-// Attend que la couleur au milieu d’une page de 640 × 360 convienne.
+// Attend que la couleur au milieu d’une page de 640 × 360 convienne. Le texte, dont la place dépend
+// des polices du poste, est rendu transparent pendant la capture : on mesure l’image seule.
 export async function attendre(page, attendu) {
   let vu
   for (let i = 0; i < 40; i++) {
-    const png = (await page.screenshot()).toString('base64')
+    const png = (await page.screenshot({ style: 'main, header, footer { opacity: 0 !important }' })).toString('base64')
     vu = await page.evaluate(async b64 => {
       const image = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))]))
       const c = new OffscreenCanvas(image.width, image.height).getContext('2d')
