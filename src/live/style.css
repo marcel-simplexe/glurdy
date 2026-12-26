@@ -22,9 +22,12 @@ footer > * { pointer-events: auto }
 #voix button { text-decoration: underline; background: none; padding: 0 .4rem }
 #voix button:hover { background: #fff }
 #ligne { font: inherit; color: #fff; background: rgba(0, 0, 0, .75); border: 0; border-bottom: 1px solid #fff; width: min(34rem, 100%); padding: .2rem .5rem }
-#liaisons { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .4rem }
-.liaison { position: relative; background: rgba(0, 0, 0, .55); padding: 0 .5rem; touch-action: none; user-select: none; cursor: ew-resize }
-.liaison i { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #fff; transform-origin: left }
+#reglages[hidden] { display: none }
+.niveaux { display: flex; gap: 2px; padding: 3px .4rem; background: rgba(0, 0, 0, .55) }
+.niveaux i { width: .5rem; background: #fff; transform: scaleY(.03); transform-origin: bottom }
+#liaisons, #reglages { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .4rem }
+.liaison, .reglage { position: relative; background: rgba(0, 0, 0, .55); padding: 0 .5rem; touch-action: none; user-select: none; cursor: ew-resize }
+.liaison i, .reglage i { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #fff; transform-origin: left }
 .liaison.prise { background: #fff; color: #000 }
 .liaison.prise i { background: #000 }
 .liaison button { background: none; text-decoration: underline; padding: 0 0 0 .6rem }

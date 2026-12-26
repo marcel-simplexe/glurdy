@@ -18,6 +18,30 @@ export function bouton(mot, action) {
   b.onclick = action
   return b
 }
+// Une valeur sur laquelle on glisse, à la souris ou aux flèches. poser(v) reçoit la valeur voulue.
+export function glissiere(classe, nom, { min, max }, lire, poser) {
+  const dom = document.createElement('div'), texte = document.createElement('span'), jauge = document.createElement('i')
+  dom.className = classe
+  dom.tabIndex = 0
+  dom.setAttribute('role', 'slider')
+  dom.setAttribute('aria-label', nom)
+  dom.setAttribute('aria-valuemin', min)
+  dom.setAttribute('aria-valuemax', max)
+  dom.append(texte, jauge)
+  let origine
+  dom.onpointerdown = e => { origine = { x: e.clientX, v: lire() }; dom.setPointerCapture(e.pointerId); poser(origine.v) }
+  dom.onpointermove = e => { if (origine) poser(origine.v + (e.clientX - origine.x) / 300 * (max - min)) }
+  dom.onpointerup = dom.onpointercancel = () => { origine = null }
+  dom.addEventListener('keydown', e => {
+    const pas = e.target === dom && { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]
+    if (pas) { e.preventDefault(); poser(lire() + pas * (max - min) / 50) }
+  })
+  return { dom, texte, montrer(v) {
+    texte.textContent = nom + ' ' + v.toFixed(2)
+    dom.setAttribute('aria-valuenow', v.toFixed(2))
+    jauge.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (v - min) / (max - min))) + ')'
+  } }
+}
 export const ecrit = () => document.body.classList.add('ecrit')
 
 export function sauver(nom, contenu, type) {
