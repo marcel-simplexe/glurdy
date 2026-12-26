@@ -79,7 +79,7 @@ test('la session contient ses cinq fichiers', () => {
   const zip = unzipSync(ecrireSession({ debut: 'd', instrument: 'a', instrumentFinal: 'b', poeme: 'é', journal: [{ ms: 1 }] }))
   assert.deepEqual(Object.keys(zip).sort(), ['instrument-depart.glurdy', 'instrument-fin.glurdy', 'journal.json', 'poeme.txt', 'session.json'])
   assert.equal(strFromU8(zip['poeme.txt']), 'é')
-  assert.equal(JSON.parse(strFromU8(zip['session.json'])).version, 3)
+  assert.equal(JSON.parse(strFromU8(zip['session.json'])).version, 4)
 })
 
 test('le lexique de départ dit chaque fonction', () => {

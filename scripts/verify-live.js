@@ -266,28 +266,29 @@ export async function verifierLive(html, root, executablePath) {
     assert.notEqual(await voix.getAttribute('class'), 'erreur')
     await page.click('[data-mode=vers]')
 
-    // Motif gardé sous un nom, fichiers sans clé, réouverture sans jouer
-    await page.keyboard.press('Control+ArrowDown')
-    await propositions.nth(3).getByText('garder').click()
-    await page.locator('#ligne').fill('Étoile filante')
-    await page.keyboard.press('Enter')
-    await dit('Étoile_filante\\(\\) est gardé')
-    await page.click('#plus')
-    const [instrument] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
-    const texteInstrument = readFileSync(await instrument.path(), 'utf8')
-    assert(texteInstrument.includes('motif Étoile_filante : Une braise\\nsrc(o1).pixelate(8, 8)'))
-    await page.click('#plus')
-    const [session] = await Promise.all([page.waitForEvent('download'), page.click('#session')])
-    const zip = unzipSync(readFileSync(await session.path()))
+    // Trois boutons sous un vers, fichiers sans clé, réouverture sans jouer
+    assert.deepEqual(await propositions.nth(2).locator('button').allTextContents(), ['jouer', 'jouer avec le vers', 'modifier'])
+    // L’instrument ne sort de Live que dans la trace
+    const trace = async () => {
+      await page.click('#plus')
+      const [session] = await Promise.all([page.waitForEvent('download'), page.click('#session')])
+      return unzipSync(readFileSync(await session.path()))
+    }
+    assert.deepEqual(await page.locator('#suite button').allTextContents(), ['ouvrir', 'garder la trace', 'aide'])
+    const zip = await trace()
+    const texteInstrument = strFromU8(zip['instrument-fin.glurdy'])
+    assert(JSON.parse(texteInstrument).motifs.includes('motif braise'))
+    const instrument = root + '/fin.glurdy'
+    writeFileSync(instrument, texteInstrument)
     const tout = Object.values(zip).map(f => strFromU8(f)).join('\n')
-    assert(!(tout + texteInstrument).includes(CLE), 'clé dans un fichier')
+    assert(!tout.includes(CLE), 'clé dans un fichier')
     const quoi = new Set(JSON.parse(strFromU8(zip['journal.json'])).map(e => e.quoi))
-    for (const q of ['vers', 'proposition', 'jouer', 'prendre', 'rendre', 'refus', 'motif']) assert(quoi.has(q), 'journal sans ' + q)
+    for (const q of ['vers', 'proposition', 'jouer', 'prendre', 'rendre', 'refus', 'modifier']) assert(quoi.has(q), 'journal sans ' + q)
     await joue('solid(1, 0, 0).out(o0)')
     await image(c => c[0] > 200 && c[1] < 30)
     await page.click('#plus')
     const [choix] = await Promise.all([page.waitForEvent('filechooser'), page.click('#ouvrir')])
-    await choix.setFiles(await instrument.path())
+    await choix.setFiles(instrument)
     await dit('rien n’est joué')
     await image(c => c[0] > 200 && c[1] < 30)
 
@@ -300,9 +301,7 @@ export async function verifierLive(html, root, executablePath) {
     const [choixAncien] = await Promise.all([page.waitForEvent('filechooser'), page.click('#ouvrir')])
     await choixAncien.setFiles(ancien)
     await dit('converti')
-    await page.click('#plus')
-    const [reecrit] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
-    const converti = JSON.parse(readFileSync(await reecrit.path(), 'utf8'))
+    const converti = JSON.parse(strFromU8((await trace())['instrument-fin.glurdy']))
     assert(converti.lexique.includes('neige ancienne') && converti.motifs.includes('motif mer : v2\nosc().out()'))
 
     // vers() a quitté Glurdy ; un ancien instrument la garde comme son propre motif, et joue
