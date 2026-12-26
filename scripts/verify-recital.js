@@ -373,7 +373,7 @@ export async function verifierRecital(html, root, executablePath) {
     await image(c => c[0] > 200 && c[1] < 30)
     await ajouterImages(page, { verte: '#0f0', bleue: '#00f' })
     await page.locator('#vignettes').getByText('verte').click()
-    assert.match(await page.locator('#code').textContent(), /s0\.initImage\("verte"\)src\(s0\)\.out\(o1\)/)
+    assert.match(await page.locator('#code').textContent(), /s0\.initImage\("verte"\)src\(s0\)\.scale\(1\.06\)\.modulate\(noise\(2, 0\.12\), 0\.03\)\.out\(o1\)/)
     await page.waitForTimeout(300)
     await image(c => c[0] > 200 && c[1] < 30)
     assert.match(await page.locator('#voix').textContent(), /rien n’est joué/)

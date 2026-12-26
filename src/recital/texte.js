@@ -41,8 +41,9 @@ export function avecVers(code, motifs = []) {
 }
 
 // Écrit le code qui met une image à la place de la scène, sous « // image », avant le motif.
+// Une photo est immobile : elle ondule comme la scène de départ. L’agrandissement cache les bords que l’ondulation découvre.
 export function ecrireImage(texte, nom) {
-  const bloc = '// image\ns0.initImage(' + JSON.stringify(nom) + ')\nsrc(s0).out(o1)'
+  const bloc = '// image\ns0.initImage(' + JSON.stringify(nom) + ')\nsrc(s0).scale(1.06).modulate(noise(2, 0.12), 0.03).out(o1)'
   const deja = texte.match(/^\/\/ image\n(?:.*\S.*(?:\n|$))*/m)
   const motif = texte.lastIndexOf('\n// motif\n') + 1
   const debut = deja ? deja.index : motif || texte.trimEnd().length

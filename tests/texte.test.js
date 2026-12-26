@@ -26,13 +26,13 @@ test('sans image vers o0, le vers n’entre pas', () => {
 
 test('le code d’une image se place avant le motif et remplace le précédent', () => {
   const un = ecrireImage('osc().out(o1)\n\n// motif\nnuit()\n', 'port').texte
-  assert.equal(un, 'osc().out(o1)\n\n// image\ns0.initImage("port")\nsrc(s0).out(o1)\n\n// motif\nnuit()\n')
+  assert.equal(un, 'osc().out(o1)\n\n// image\ns0.initImage("port")\nsrc(s0).scale(1.06).modulate(noise(2, 0.12), 0.03).out(o1)\n\n// motif\nnuit()\n')
   const deux = ecrireImage(un, 'la "mer"')
   assert.equal(deux.texte, un.replace('"port"', '"la \\"mer\\""'))
-  assert.equal(deux.texte.slice(0, deux.place).split('\n').at(-1), 'src(s0).out(o1)')
-  assert.equal(ecrireImage('a\n', 'x').texte, 'a\n\n// image\ns0.initImage("x")\nsrc(s0).out(o1)\n')
+  assert.equal(deux.texte.slice(0, deux.place).split('\n').at(-1), 'src(s0).scale(1.06).modulate(noise(2, 0.12), 0.03).out(o1)')
+  assert.equal(ecrireImage('a\n', 'x').texte, 'a\n\n// image\ns0.initImage("x")\nsrc(s0).scale(1.06).modulate(noise(2, 0.12), 0.03).out(o1)\n')
   assert.equal(ecrireImage(ecrireImage('a\n', 'x').texte, 'x').texte, ecrireImage('a\n', 'x').texte)
-  assert.equal(ecrireImage('', 'x').texte, '// image\ns0.initImage("x")\nsrc(s0).out(o1)\n')
+  assert.equal(ecrireImage('', 'x').texte, '// image\ns0.initImage("x")\nsrc(s0).scale(1.06).modulate(noise(2, 0.12), 0.03).out(o1)\n')
 })
 
 test('un motif qui charge une image n’est pas confié au souffleur', () => {

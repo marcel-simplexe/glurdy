@@ -87,7 +87,9 @@ images
   « images » montre les vignettes. Un clic, ou Alt + 1 à 9, écrit
   le code dans « motif », sans le jouer :
   s0.initImage("port")
-  src(s0).out(o1)
+  src(s0).scale(1.06).modulate(noise(2, 0.12), 0.03).out(o1)
+  0.12 est la vitesse de l’ondulation, 0.03 sa force. Pour une
+  image immobile : src(s0).out(o1)
   Alt + Entrée le joue. L’image prend la place de la scène, et le
   motif en cours la transforme. Rejouer la scène la ramène.
   Le souffleur ne reçoit jamais les images.
