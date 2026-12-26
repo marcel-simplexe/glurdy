@@ -7,7 +7,7 @@ const lire = code => javascriptLanguage.parser.parse(code).topNode
 const enfants = noeud => { const l = []; for (let n = noeud.firstChild; n; n = n.nextSibling) l.push(n); return l }
 
 // marée() ou houle(1.5) : le motif appelé seul laisse la place à son code, pour y placer le vers.
-function deplier(code, motifs) {
+export function deplier(code, motifs) {
   const lignes = enfants(lire(code)).filter(n => !n.name.endsWith('Comment'))
   const appel = lignes.length === 1 && lignes[0].name === 'ExpressionStatement' && lignes[0].firstChild
   if (!appel || appel.name !== 'CallExpression' || appel.firstChild.name !== 'VariableName') return code

@@ -51,6 +51,7 @@ Pris pendant la construction, sans avis du créateur du logiciel. Ils se changen
 | Studio | Trois textes sur l’image : scène de départ, motifs, lexique. Chacun s’essaie avec Ctrl + Entrée. Sur une ligne du lexique, Studio montre ce que fait la fonction. |
 | Lexique | Live emploie celui de l’instrument ouvert, ou celui de départ. Il oriente le modèle sans changer ce qui lui est permis. |
 | Changer de moteur | Possible à tout moment. En cas de panne, le code et les motifs joués par leur nom continuent. |
+| Modifier un motif | « modifier » ouvre la proposition dans l’écran « motif » sans la jouer. |
 | Garder un motif | « garder » demande un nom. Le vers devient la phrase du motif, qui entre dans l’instrument, à enregistrer pour le retrouver dans Studio. |
 | Motif joué | Il remplace le précédent dans le code, sous la ligne `// motif`. |
 | Moteur du navigateur | Qwen2.5-Coder 1.5B par `@wllama/wllama` 4.1.0, sur la carte graphique si le navigateur le permet. |

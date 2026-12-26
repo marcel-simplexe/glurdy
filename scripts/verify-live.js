@@ -251,6 +251,19 @@ export async function verifierLive(html, root, executablePath) {
     await jusqua(n => n === 0)
     await propositions.nth(2).getByText('jouer avec le vers').click()
     await jusqua(n => n > 300)
+
+    // « modifier » ouvre la proposition dans motif sans la jouer ; un motif nommé y montre son code
+    await page.click('[data-mode=vers]')
+    await propositions.nth(2).locator('.cm-content').fill('braise()')
+    await page.keyboard.press('Alt+Enter')
+    await dit('rien n’est joué')
+    assert.match(await page.locator('#code.vu .cm-content').textContent(), /\/\/ motifsrc\(o1\)\.saturate\(0\)/)
+    await page.waitForTimeout(300)
+    assert(await blancs() > 300, 'la proposition a été jouée')
+    await page.keyboard.type('solid(0, 1, 0).out(o0) // ')
+    await page.keyboard.press('Control+Enter')
+    await image(c => c[1] > 200 && c[2] < 30)
+    assert.notEqual(await voix.getAttribute('class'), 'erreur')
     await page.click('[data-mode=vers]')
 
     // Motif gardé sous un nom, fichiers sans clé, réouverture sans jouer

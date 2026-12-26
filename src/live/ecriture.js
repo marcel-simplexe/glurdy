@@ -62,7 +62,7 @@ class Zone extends WidgetType {
   toDOM() { return this.dom }
   ignoreEvent() { return true }
 }
-export function editeurPoeme(parent, { soumettre, jouer, jouerVers, choisir, change }) {
+export function editeurPoeme(parent, { soumettre, jouer, jouerVers, modifier, choisir, change }) {
   const zone = document.createElement('div')
   zone.className = 'propositions'
   const place = StateField.define({
@@ -95,11 +95,11 @@ export function editeurPoeme(parent, { soumettre, jouer, jouerVers, choisir, cha
         v.dispatch({ changes: { from: l.to, insert: '\n' }, selection: { anchor: l.to + 1 }, scrollIntoView: true, effects: placer.of(l.to) })
         soumettre(l.text.trim())
       }],
-      ['Mod-Shift-Enter', () => { jouerVers() }], ['Mod-Enter', () => { jouer() }], ['Mod-ArrowDown', () => { choisir(1) }], ['Mod-ArrowUp', () => { choisir(-1) }]
+      ['Mod-Shift-Enter', () => { jouerVers() }], ['Alt-Enter', () => { modifier() }], ['Mod-Enter', () => { jouer() }], ['Mod-ArrowDown', () => { choisir(1) }], ['Mod-ArrowUp', () => { choisir(-1) }]
     ])], change)
   return { vue, zone, fermer: () => vue.dispatch({ effects: placer.of(null) }), mesurer: () => vue.requestMeasure() }
 }
-export function editeurMotif(parent, doc, { jouer, jouerVers, choisir, change }) {
+export function editeurMotif(parent, doc, { jouer, jouerVers, modifier, choisir, change }) {
   return creer(parent, doc, [Prec.high(petite), ...commun('Motif proposé'), javascript(), couleurs,
-    touches([['Mod-Shift-Enter', () => { jouerVers() }], ['Mod-Enter', () => { jouer() }], ['Mod-ArrowDown', () => { choisir(1) }], ['Mod-ArrowUp', () => { choisir(-1) }]])], change)
+    touches([['Mod-Shift-Enter', () => { jouerVers() }], ['Alt-Enter', () => { modifier() }], ['Mod-Enter', () => { jouer() }], ['Mod-ArrowDown', () => { choisir(1) }], ['Mod-ArrowUp', () => { choisir(-1) }]])], change)
 }
