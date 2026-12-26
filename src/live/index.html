@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Le cadre de la scène hérite de cette politique : elle doit donc permettre le code de l’artiste
+     et ses bibliothèques. Live se restreint ensuite lui-même, une fois la scène ouverte (main.js). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src {{empreintes}} 'unsafe-eval' blob: https:; worker-src blob:; style-src 'unsafe-inline'; img-src https: http: data: blob:; media-src https: http: data: blob:; font-src https: data:; connect-src https: http://localhost:* http://127.0.0.1:* data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glurdy {{version}}</title>
+<style>{{style}}</style>
+</head>
+<body>
+<div id="scene"></div>
+<header>
+  <nav aria-label="Écriture">
+    <button data-mode="vibe" title="Échap passe de l’un à l’autre">vibe</button>
+    <button data-mode="code" title="Échap passe de l’un à l’autre">code</button>
+    <button id="jouer" title="Ctrl + Entrée">▶ jouer</button>
+  </nav>
+  <nav aria-label="Scène">
+    <button id="son" aria-pressed="false">son</button>
+    <button id="projection" aria-pressed="false">projection</button>
+    <button id="plus" aria-expanded="false">plus</button>
+  </nav>
+</header>
+<nav id="suite" aria-label="Plus" hidden>
+  <button data-mode="fiches">fiches</button>
+  <button id="modele">modèle</button>
+  <button id="ouvrir">ouvrir</button>
+  <button id="enregistrer">enregistrer</button>
+  <button id="session">garder la session</button>
+  <button id="aide">aide</button>
+</nav>
+<main>
+  <div id="vibe"></div>
+  <div id="code"></div>
+  <div id="fiches"></div>
+</main>
+<footer>
+  <div id="liaisons" aria-label="Valeurs portées par le son"></div>
+  <p id="voix" role="status"></p>
+  <input id="ligne" hidden autocomplete="off" spellcheck="false">
+</footer>
+<article id="page" hidden tabindex="-1">
+<pre>glurdy {{version}}
+
+vibe
+  Entrée          propose des gestes pour le vers
+  Ctrl + ↑ ↓      choisit une proposition
+  Ctrl + Entrée   joue la proposition choisie
+  Une proposition se corrige en écrivant dedans.
+  « garder » en fait une fiche.
+
+code
+  Ctrl + Entrée           joue la ligne
+  Alt + Entrée            joue le bloc
+  Ctrl + Maj + Entrée     joue tout, comme ▶ jouer
+
+partout
+  Échap               passe de vibe à code
+  Ctrl + Maj + H      cache ou montre le texte
+
+son
+  a.fft[0] à a.fft[3], comme dans Hydra
+  son(bande, min, max), pour une valeur bornée
+  Glisser sur une valeur la prend. « rendre » la rend au son.
+
+durée
+  vers(départ, arrivée, secondes)
+
+Hydra, © Olivia Jack et ses contributeurs, AGPL version 3.
+glurdy est sous AGPL, version 3 ou ultérieure.
+Code source : github.com/marcel-simplexe/glurdy
+
+———
+
+{{notices}}</pre>
+</article>
+<script>{{script}}</script>
+</body>
+</html>

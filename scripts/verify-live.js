@@ -1,0 +1,208 @@
+// Contrôle de live.html dans un vrai navigateur, ouvert comme un fichier local.
+// Simulés : le micro (son de test de Chromium), le modèle et son service (serveur local ci-dessous).
+import { createServer } from 'node:http'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import { unzipSync, strFromU8 } from 'fflate'
+import { chromium } from 'playwright-core'
+import assert from 'node:assert/strict'
+
+const CLE = 'cle-de-controle-7f3a'
+const REPONSES = ['fetch(1).out(o0)', '```js\nsrc(o1).kaleid(5).out(o0)\n```', 'src(o1).rotate(99).out(o0)',
+  'src(o1).rotate(son(0, -1, 1)).out(o0)', 'src(o1).invert(1).out(o0)', 'src(o1).pixelate(8, 8).out(o0)']
+
+export async function verifierLive(html, root, executablePath) {
+  const recues = []
+  const service = createServer((q, r) => {
+    r.setHeader('access-control-allow-origin', '*')
+    r.setHeader('access-control-allow-headers', 'authorization,content-type')
+    if (q.method === 'OPTIONS') return r.end()
+    let corps = ''
+    q.on('data', d => { corps += d }).on('end', () => {
+      recues.push({ url: q.url, cle: q.headers.authorization, corps })
+      r.end(JSON.stringify(q.url === '/v1/models' ? { data: [{ id: 'essai' }] }
+        : { choices: [{ message: { content: REPONSES[(recues.filter(x => x.corps).length - 1) % REPONSES.length] } }] }))
+    })
+  })
+  await new Promise(ok => service.listen(0, '127.0.0.1', ok))
+  const adresse = 'http://127.0.0.1:' + service.address().port + '/v1'
+  const file = root + '/live seul.html'
+  writeFileSync(file, html)
+  const url = pathToFileURL(file).href
+  const browser = await chromium.launch({ executablePath, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+    '--ignore-gpu-blocklist', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] })
+  try {
+    const page = await browser.newPage({ viewport: { width: 640, height: 360 } })
+    page.setDefaultTimeout(8000)
+    const erreurs = [], sorties = []
+    page.on('pageerror', e => erreurs.push(e.message))
+    page.on('console', m => { if (m.type() === 'error') erreurs.push(m.text()) })
+    page.on('request', r => { if (/^(https?|wss?):/.test(r.url())) sorties.push(r.url()) })
+    const voix = page.locator('#voix')
+    const dit = motif => page.waitForFunction(m => new RegExp(m).test(document.querySelector('#voix').textContent), motif)
+    const joue = async (code, touches = 'Control+Shift+Enter') => {
+      await page.click('[data-mode=code]')
+      await page.waitForTimeout(100)
+      await page.keyboard.press('Control+a')
+      await page.keyboard.insertText(code)
+      assert.equal((await page.locator('#code .cm-line').allTextContents()).join('\n'), code, 'saisie')
+      await page.keyboard.press(touches)
+    }
+    const scene = () => page.frames()[1]
+    const centre = async () => {
+      const png = (await page.screenshot()).toString('base64')
+      return page.evaluate(async b64 => {
+        const image = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))]))
+        const c = new OffscreenCanvas(image.width, image.height).getContext('2d')
+        c.drawImage(image, 0, 0)
+        return [...c.getImageData(320, 240, 1, 1).data].slice(0, 3)
+      }, png)
+    }
+
+    await page.route('https://exemple.test/**', r => r.request().url().endsWith('/lib.js')
+      ? r.fulfill({ contentType: 'text/javascript', body: 'window.lib = 0.5' }) : r.abort())
+
+    // Ouverture hors réseau, sur l’instrument standard
+    await page.goto(url)
+    await page.waitForFunction(() => document.querySelector('iframe') && document.querySelector('#vibe .cm-content'))
+    const image = async attendu => {
+      let vu
+      for (let i = 0; i < 40; i++) { vu = await centre(); if (attendu(vu)) return; await page.waitForTimeout(100) }
+      assert.fail('image inattendue ' + vu)
+    }
+    await image(c => c.some(v => v > 20))
+    assert.match(await page.title(), /^glurdy \d/)
+
+    // Vibe : un vers propose, rien ne part seul, l’artiste corrige puis joue
+    await page.keyboard.type('Le verre dans la nuit')
+    await page.keyboard.press('Enter')
+    const propositions = page.locator('.proposition')
+    await propositions.nth(1).waitFor()
+    assert.deepEqual(await page.locator('.origine').allTextContents(), ['nuit', 'verre'])
+    await page.keyboard.press('Control+ArrowDown')
+    assert.match(await page.locator('.choisie').textContent(), /kaleid/)
+    await propositions.nth(0).locator('.cm-content').fill('solid(0, 1, 0).out(o0)')
+    await image(c => !(c[1] > 200 && c[0] < 30 && c[2] < 30))
+    await page.keyboard.press('Control+Enter')
+    await image(c => c[1] > 200 && c[0] < 30 && c[2] < 30)
+    await page.keyboard.press('Escape')
+    assert.match(await page.locator('#code .cm-content').textContent(), /\/\/ gestesolid\(0, 1, 0\)/)
+
+    // Code libre : une erreur se voit et laisse l’image, un geste qui ne compile pas aussi
+    await joue('osc(')
+    await dit('SyntaxError|Unexpected')
+    await joue('src(o1).sum(1).out(o0)')
+    await dit('ne compile pas')
+    await image(c => c[1] > 200 && c[0] < 30)
+    await joue('await new Promise(r => setTimeout(r, 50))\nsolid(0, 0, 1).out(o0)')
+    await image(c => c[2] > 200 && c[1] < 30)
+    // La scène ne voit pas Live, et Live n’évalue plus de texte
+    assert.match(await scene().evaluate(() => { try { return String(parent.document.title) } catch (e) { return e.name } }), /SecurityError/)
+    await joue('window.preuve = 1')
+    await page.waitForTimeout(100)
+    assert.equal(await scene().evaluate(() => window.preuve), 1)
+    assert.equal(await page.evaluate(() => window.preuve), undefined)
+
+    // Bibliothèque de l’artiste, réussie puis absente
+    await joue('await loadScript("https://exemple.test/lib.js")\nsolid(lib * 2, lib * 2, 0).out(o0)')
+    await image(c => c[0] > 200 && c[1] > 200 && c[2] < 30)
+    await joue('await loadScript("https://exemple.test/absente.js")')
+    await dit('introuvable')
+    assert.deepEqual(sorties.splice(0), ['https://exemple.test/lib.js', 'https://exemple.test/absente.js'])
+
+    // Son simulé, prendre et rendre
+    await joue('src(o1).rotate(son(0, 0, 3)).out(o0)')
+    const valeur = page.locator('.liaison')
+    await valeur.waitFor()
+    await page.click('#son')
+    await page.waitForFunction(() => parseFloat(document.querySelector('.liaison').getAttribute('aria-valuenow')) > 0.2, null, { timeout: 25000 })
+    const boite = await valeur.boundingBox()
+    await page.mouse.move(boite.x + 20, boite.y + 10)
+    await page.mouse.down()
+    await page.mouse.move(boite.x + 120, boite.y + 10, { steps: 3 })
+    await page.mouse.up()
+    const prise = await valeur.getAttribute('aria-valuenow')
+    await page.waitForTimeout(700)
+    assert.equal(await valeur.getAttribute('aria-valuenow'), prise)
+    assert.equal(await valeur.getAttribute('class'), 'liaison prise')
+    await valeur.getByText('rendre').click()
+    await page.waitForFunction(p => {
+      const l = document.querySelector('.liaison')
+      return !l.classList.contains('prise') && l.getAttribute('aria-valuenow') !== p
+    }, prise)
+    await page.click('#son')
+
+    // Projection : la même image, sans le texte
+    const [fenetre] = await Promise.all([page.waitForEvent('popup'), page.click('#projection')])
+    await fenetre.waitForFunction(() => document.querySelector('canvas')?.width === 640)
+    assert.equal(await fenetre.evaluate(() => document.body.innerText.trim()), '')
+    await page.bringToFront()
+    await page.click('#projection')
+    assert.deepEqual(sorties, [], 'aucune requête sans moteur')
+
+    // Service distant : annoncé, clé masquée, sorties vérifiées
+    await page.click('#plus')
+    await page.click('#modele')
+    await voix.getByText('service distant').click()
+    await page.locator('#ligne').fill(adresse)
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(() => document.querySelector('#ligne').type === 'password')
+    await page.locator('#ligne').fill(CLE)
+    await page.keyboard.press('Enter')
+    await voix.getByText('essai').click()
+    await dit('prêt|partent')
+    await page.click('[data-mode=vibe]')
+    await page.keyboard.press('Control+End')
+    await page.keyboard.type('Brouillon jamais soumis')
+    await page.keyboard.press('Shift+Enter')
+    await page.keyboard.type('Une braise')
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(() => document.querySelectorAll('.proposition').length === 5)
+    const demandes = recues.filter(r => r.corps)
+    assert.equal(demandes.length, 6)
+    assert.equal(demandes[0].cle, 'Bearer ' + CLE)
+    assert(demandes[0].corps.includes('Une braise') && !demandes[0].corps.includes('Brouillon') && !demandes[0].corps.includes('verre'))
+    const textes = await propositions.allTextContents()
+    assert(!textes.some(x => /fetch|99/.test(x)), 'proposition refusée affichée')
+
+    // Fiche gardée, fichiers sans clé, réouverture sans jouer
+    await page.keyboard.press('Control+ArrowUp')
+    await propositions.nth(4).getByText('garder').click()
+    await page.keyboard.type('étoile')
+    await page.click('#plus')
+    const [instrument] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
+    const texteInstrument = readFileSync(await instrument.path(), 'utf8')
+    assert(texteInstrument.includes('étoile : Une braise'))
+    await page.click('#plus')
+    const [session] = await Promise.all([page.waitForEvent('download'), page.click('#session')])
+    const zip = unzipSync(readFileSync(await session.path()))
+    const tout = Object.values(zip).map(f => strFromU8(f)).join('\n')
+    assert(!(tout + texteInstrument).includes(CLE), 'clé dans un fichier')
+    const quoi = new Set(JSON.parse(strFromU8(zip['journal.json'])).map(e => e.quoi))
+    for (const q of ['vers', 'proposition', 'jouer', 'prendre', 'rendre', 'refus', 'fiche']) assert(quoi.has(q), 'journal sans ' + q)
+    await joue('solid(1, 0, 0).out(o0)')
+    await image(c => c[0] > 200 && c[1] < 30)
+    await page.click('#plus')
+    const [choix] = await Promise.all([page.waitForEvent('filechooser'), page.click('#ouvrir')])
+    await choix.setFiles(await instrument.path())
+    await dit('rien n’est joué')
+    await image(c => c[0] > 200 && c[1] < 30)
+
+    // Panne : le jeu continue
+    await new Promise(ok => { service.closeAllConnections(); service.close(ok) })
+    await page.click('[data-mode=vibe]')
+    await page.keyboard.press('Control+End')
+    await page.keyboard.type('Encore une marée')
+    await page.keyboard.press('Enter')
+    await dit('Le jeu continue')
+    assert.equal(await propositions.count(), 1)
+
+    assert.deepEqual(erreurs.filter(e => !/ERR_CONNECTION_REFUSED|ERR_FAILED/.test(e)), [])
+    assert(sorties.every(s => s.startsWith(adresse)), sorties.join(' '))
+    console.log('live.html : contrôle réussi, avec micro et modèle simulés')
+  } finally {
+    await browser.close()
+    service.closeAllConnections()
+    service.close()
+  }
+}

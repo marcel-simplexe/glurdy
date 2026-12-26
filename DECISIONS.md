@@ -18,17 +18,34 @@ Elles priment sur tous les documents antérieurs.
 | La clé API reste en mémoire, jamais dans un fichier. | Un instrument ou une session se transmet, une clé non. | Aucun cas identifié. |
 | En distant, Glurdy annonce ce qui est envoyé et à qui. | Le poème et les notes sont privés. | Aucun cas identifié. |
 | Le modèle n’écrit que des appels à une liste fermée : fonctions Hydra autorisées et fonctions déclarées par l’artiste, avec nom, paramètres bornés et description. Toute sortie est vérifiée avant exécution. | Une sortie de modèle n’est pas digne de confiance. | Une liste trop pauvre pour des gestes intéressants. On l’élargirait, sans lever la vérification. |
-| Les fonctions visuelles d’Hydra sont autorisées au modèle, avec `out()` et dans des [bornes fixées](essais/instrument/bornes.js). `sum()` est écartée. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie. | Ne pas appauvrir les gestes par avance. `sum()` ne fonctionne pas dans `hydra-synth` 1.4.0. Les autres exclusions évitent d’introduire du code, du réseau ou une capture. | Des images illisibles ou trop sages : on ajuste les bornes. |
+| Les fonctions visuelles d’Hydra sont autorisées au modèle, avec `out()` et dans des [bornes fixées](src/live/bornes.js). `sum()` est écartée. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie. | Ne pas appauvrir les gestes par avance. `sum()` ne fonctionne pas dans `hydra-synth` 1.4.0. Les autres exclusions évitent d’introduire du code, du réseau ou une capture. | Des images illisibles ou trop sages : on ajuste les bornes. |
 | Un geste peut durer, avec `vers(départ, arrivée, secondes)`, utilisable par le modèle comme par l’artiste. Le mouvement est adouci, puis tient sa valeur d’arrivée. Tout script Hydra continue de fonctionner tel quel. | Un vers parle souvent de lenteur ou de soudaineté. Le départ est écrit, car sa valeur neutre change selon la fonction. | Un script Hydra que cet ajout ferait échouer. |
 | Le modèle peut écrire un geste lié au son, sous la même vérification que les autres. | Le son traverse l’image. | Des gestes sonores incontrôlables en jeu. |
 | L’artiste peut prendre à la main une valeur pilotée par le son, puis la lui rendre. **Essentiel**, selon le créateur du logiciel. | L’artiste reste l’interprète, y compris face à la musique. | Aucun cas identifié. |
-| L’instrument standard contient une scène et huit fiches : marée, nuit, brume, orage, braise, verre, souffle, mémoire ([code](essais/instrument/standard.js)). La scène vit dans `o1`, le geste la transforme vers `o0`. Un geste remplace le précédent. | Jouer dès l’ouverture. La scène continue sous le geste. | Un besoin fréquent de cumuler les gestes. |
+| L’instrument standard contient une scène et huit fiches : marée, nuit, brume, orage, braise, verre, souffle, mémoire ([code](src/live/standard.js)). La scène vit dans `o1`, le geste la transforme vers `o0`. Un geste remplace le précédent. | Jouer dès l’ouverture. La scène continue sous le geste. | Un besoin fréquent de cumuler les gestes. |
+| Live a une interface à la Hydra : l’image et l’écriture d’abord, une interface simple vibe / code / exécution, sans formulaire ni élément administratif. | L’écran est un lieu de jeu. | Aucun cas identifié. |
 | Le code de l’artiste reste libre. Une proposition qu’il modifie devient son code et n’est plus limitée à la liste fermée. | Glurdy prolonge la pratique d’Hydra. | Aucun cas identifié. |
 | Un vers propose, l’artiste choisit, corrige et joue. Rien ne part tout seul. | L’artiste reste l’interprète. | Aucun cas identifié. |
 
 ### Premier live.html
 
 Il contient : vers, propositions, Jouer, code direct, édition des fiches, fenêtre de projection, réaction au son, prendre et rendre une valeur pilotée par le son, journal de session exportable. Rien d’autre n’est promis. Tant que Studio n’existe pas, il s’ouvre sur un instrument standard intégré.
+
+### Choix de construction, à juger en jouant
+
+Pris pendant la construction, sans avis du créateur du logiciel. Ils se changent facilement.
+
+| Sujet | Choix fait dans Live 0.1.0 |
+|---|---|
+| Valeur liée au son écrite par le modèle | `son(bande, min, max)`, avec les bandes 0 à 3 d’Hydra. Répond provisoirement à la question 4. |
+| Prendre et rendre | Glisser sur la valeur affichée, ou les flèches du clavier. Retour au son en 1,5 seconde. Répond provisoirement à la question 5. |
+| Propositions | Les fiches dont le mot est dans le vers, puis jusqu’à quatre gestes du modèle, affichés un par un. |
+| Envoi au modèle | Entrée soumet le vers. Partent : ce vers, le mot et le code des fiches reconnues, la liste des fonctions. Ne partent pas : les notes, le reste du poème. En distant, le destinataire reste affiché dans « modèle ». |
+| Changer de moteur | Possible à tout moment. En cas de panne, les fiches et le code continuent. |
+| Geste joué | Il remplace le précédent dans le code, sous la ligne `// geste`. |
+| Moteur du navigateur | Qwen2.5-Coder 1.5B par `@wllama/wllama` 4.1.0, sur la carte graphique si le navigateur le permet. |
+| Exports | En clair, sans mot de passe. Fond sombre, sans voile d’inactivité : l’image occupe l’écran pendant le jeu. |
+| Texte projeté | Aucun : la projection ne montre que l’image. Montrer le code (ARB-004) reste à faire si besoin. |
 
 ## Décisions antérieures conservées
 
@@ -53,10 +70,10 @@ Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les
 
 ### Avec le code existant
 
-4. La page témoin et sa politique de sécurité interdisent toute connexion, et la fabrication refuse toute adresse web dans les sources. C’est juste pour le témoin. Live devra autoriser des destinations précises, sans supprimer le contrôle.
-5. La fabrication n’assemble que trois fichiers par page. Elle ne sait pas encore embarquer Hydra ni ses notices de licence.
+4. La page témoin et sa politique de sécurité interdisent toute connexion, et la fabrication refuse toute adresse web dans les sources. C’est juste pour le témoin. Live permet des connexions sécurisées, puisque l’artiste choisit son service et ses bibliothèques. Le contrôle des sources demeure, et `verify` compte les requêtes.
+5. *Levée* : la fabrication embarque Hydra, les bibliothèques et leurs notices.
 6. Le [banc de lecture](essais/lecture/README.md) met les poids dans un HTML de 847 Mo et ne laisse au modèle que l’ordre de deux gestes. Il ne préfigure ni le chargement ni la génération décidés.
-7. Les gestes de ce banc durent dans le temps, et les anciens documents écrivaient `vj.to({ angle: 0.4 }, 8)`. La [fonction de durée](essais/instrument/duree.js) existe à l’essai, pas encore dans Live.
+7. Les gestes de ce banc durent dans le temps, et les anciens documents écrivaient `vj.to({ angle: 0.4 }, 8)`. La [fonction de durée](src/live/duree.js) est maintenant dans Live, sous une écriture différente.
 8. Le meilleur essai de génération repose sur une grammaire GBNF. Ollama, LM Studio et les services distants n’offrent pas forcément cette contrainte. Son résultat ne vaut pas pour eux.
 
 ### Avec les licences
@@ -64,14 +81,14 @@ Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les
 Lecture technique, pas un avis juridique.
 
 9. **Hydra.** Le paquet déclare « AGPL » sans préciser la version, et joint le texte de la version 3. Il ne dit pas si une version ultérieure est permise. Par prudence, un HTML qui contient Hydra se distribue sous la version 3.
-10. **Distribution.** Fournir un HTML qui contient Hydra oblige à donner accès au code source correspondant et aux notices. Le premier `live.html` devra les porter.
+10. **Distribution.** Fournir un HTML qui contient Hydra oblige à donner accès au code source correspondant et aux notices. Live les porte sous « aide », avec l’adresse du dépôt.
 11. **Bibliothèques des bancs.** Three.js, wllama et les dépendances d’Hydra sont sous MIT ou ISC, le découpeur de texte de Hugging Face sous Apache 2.0. Aucune incompatibilité connue avec l’AGPL-3.0.
 12. **Modèles.** Qwen2.5-Coder 0.5B et 1.5B sont sous Apache 2.0. **La version 3B est sous licence de recherche Qwen**, qui exclut l’usage commercial sans accord : avis, ne pas la proposer par défaut. Les poids restent sous leur propre licence, puisqu’ils ne sont pas dans les HTML.
 13. **E5.** Le modèle d’origine est sous MIT, mais la conversion utilisée dans le banc ne déclare aucune licence.
 
 ## Questions ouvertes
 
-Les numéros sont stables : une question tranchée disparaît sans décaler les autres. Aucune n’empêche de commencer le premier `live.html`. Les questions 4, 5 et 15 se règlent en le construisant.
+Les numéros sont stables : une question tranchée disparaît sans décaler les autres. Les questions 4, 5, 9, 13, 14 et 15 ont une réponse provisoire dans Live, à confirmer en jouant.
 
 | N° | Question | Ce que l’on sait | Ce qui permettrait de trancher |
 |---|---|---|---|
@@ -82,7 +99,7 @@ Les numéros sont stables : une question tranchée disparaît sans décaler les 
 | 8 | Le modèle peut-il répondre au sens du vers ? | Non démontré. | Une comparaison à l’aveugle entre propositions du bon vers et d’un autre. |
 | 9 | Combien de propositions ? | Quatre dans l’essai. Leur durée s’additionne si elles sont produites à la suite. | L’attente acceptable en jeu, mesurée. |
 | 10 | L’image reste-t-elle fluide pendant l’interprétation ? Quel seuil retenir ? | Aucune mesure sur un poste de scène. | Des mesures sur le poste de l’artiste, son et projection actifs. |
-| 11 | Quelle vitesse dans le navigateur ? | Non mesurée. Un fichier local n’a pas accès au calcul sur plusieurs fils. | Une mesure sur processeur et sur carte graphique. |
+| 11 | Quelle vitesse dans le navigateur ? | Lente sur un processeur seul ([mesures](essais/RESULTATS.md#live-010)). Un fichier local n’a pas accès au calcul sur plusieurs fils. | Une mesure avec une vraie carte graphique. |
 | 12 | Garde-t-on la recherche de fiches par le sens (E5) ? | Elle fonctionne sur deux fiches. Elle ajoute un second modèle. | Une comparaison avec la recherche par mots, sur un vrai répertoire. |
 | 13 | Le moteur peut-il changer pendant un set ? Que faire s’il tombe en panne ? | L’ancien cadrage le verrouillait. Sans modèle, le jeu continue. | Le choix du créateur du logiciel. |
 | 14 | En distant, faut-il un accord à chaque envoi, ou un accord par set ? Quels services ? | L’annonce est décidée, pas sa forme. | Un essai en situation, et la vérification que chaque service accepte un appel depuis un fichier local. |

@@ -1,0 +1,169 @@
+// La scène vit dans un cadre isolé : elle ne voit ni le poème, ni la clé, ni le journal.
+// Elle ne parle à Live que par un canal reçu au démarrage.
+import Hydra from 'hydra-synth'
+import Audio from '../../node_modules/hydra-synth/src/lib/audio.js'
+import { vers } from './duree.js'
+
+const RETOUR = 1.5 // secondes pour rendre une valeur au son
+
+addEventListener('message', function ouvrir(e) {
+  if (e.source !== parent || !e.ports[0]) return
+  removeEventListener('message', ouvrir)
+  demarrer(e.ports[0])
+})
+
+function demarrer(canal) {
+  const canvas = document.querySelector('canvas')
+  // Hydra ne donne pas de taille à un canevas qu’on lui fournit.
+  canvas.width = innerWidth || 640
+  canvas.height = innerHeight || 360
+  const hydra = new Hydra({ canvas, width: canvas.width, height: canvas.height,
+    autoLoop: false, makeGlobal: true, detectAudio: false, enableStreamCapture: false, precision: 'highp' })
+
+  // L’objet `a` d’Hydra, nourri par les mesures que Live envoie.
+  const micro = Object.getOwnPropertyDescriptor(Navigator.prototype, 'mediaDevices')
+  if (micro) Object.defineProperty(navigator, 'mediaDevices', { value: undefined, configurable: true })
+  const a = new Audio({ numBins: 4, parentEl: document.body })
+  if (micro) delete navigator.mediaDevices
+  a.hide()
+  let mesure = null
+  const silence = { loudness: { total: 0, specific: Array(24).fill(0) } }
+  a.meyda = { get: () => mesure ?? silence }
+  // On sait qu’une valeur suit le son quand son calcul lit ces champs.
+  let ecoute = false
+  for (const champ of ['fft', 'bins', 'vol']) {
+    let valeur = a[champ]
+    Object.defineProperty(a, champ, { get: () => { ecoute = true; return valeur }, set: v => { valeur = v } })
+  }
+  hydra.synth.a = window.a = a
+  window.vers = vers
+  window.son = (bande, min = 0, max = 1) => () => min + (max - min) * Math.min(1, a.fft[bande] || 0)
+
+  // Hydra tait l’échec d’un chargement.
+  hydra.synth.loadScript = window.loadScript = url => new Promise((ok, non) => {
+    const script = document.createElement('script')
+    script.onload = () => ok()
+    script.onerror = () => non(Error('bibliothèque introuvable : ' + url))
+    script.src = url
+    document.head.append(script)
+  })
+
+  // Toute fonction passée à Hydra est suivie, pour montrer, prendre et rendre sa valeur.
+  const liaisons = new Map()
+  let numero = 0
+  const suivre = (fonction, nom) => {
+    if (typeof fonction !== 'function') return fonction
+    const lien = { cle: ++numero, nom, sonore: false, valeur: 0, vue: 0, prise: null, rendue: null }
+    liaisons.set(lien.cle, lien)
+    return props => {
+      ecoute = false
+      const voulue = fonction(props)
+      lien.sonore ||= ecoute
+      lien.vue = performance.now()
+      if (typeof voulue !== 'number') return voulue
+      let v = voulue
+      if (lien.prise !== null) v = lien.prise
+      else if (lien.rendue) {
+        const u = (performance.now() - lien.rendue.quand) / 1000 / RETOUR
+        if (u >= 1) lien.rendue = null
+        else v = lien.rendue.depuis + (voulue - lien.rendue.depuis) * u * u * (3 - 2 * u)
+      }
+      return lien.valeur = v
+    }
+  }
+  const generateur = hydra.generator
+  function observer(nom) {
+    const transformation = generateur.glslTransforms[nom]
+    if (!transformation) return
+    const emballer = args => args.map((arg, i) => suivre(arg, nom + '.' + (transformation.inputs[i]?.name ?? i)))
+    if (transformation.type === 'src') {
+      const origine = generateur.generators[nom]
+      hydra.synth[nom] = window[nom] = (...args) => origine(...emballer(args))
+    } else {
+      const proto = generateur.sourceClass.prototype
+      const origine = proto[nom]
+      proto[nom] = function (...args) { return origine.apply(this, emballer(args)) }
+    }
+  }
+  Object.keys(generateur.glslTransforms).forEach(observer)
+  const definir = generateur.setFunction.bind(generateur)
+  hydra.synth.setFunction = window.setFunction = obj => { definir(obj); observer(obj.name) }
+
+  // Hydra tait les gestes qui ne compilent pas : on relève son message.
+  function surveiller(action) {
+    const vraie = { log: console.log, warn: console.warn, error: console.error }
+    let echec
+    for (const k of Object.keys(vraie)) {
+      console[k] = (...m) => {
+        if (/could not compile/.test(m.join(' '))) echec = m.map(x => x?.message ?? x).join(' ').split('\n')[0]
+        else vraie[k](...m)
+      }
+    }
+    try { return { retour: action(), echec } } finally { Object.assign(console, vraie); if (echec) surveiller.dernier = echec }
+  }
+  async function jouer({ id, code, fonctions }) {
+    try {
+      for (const f of fonctions) window[f.nom] = new Function(...f.parametres.map(p => p.nom), f.corps)
+      surveiller.dernier = null
+      const { retour } = surveiller(() => (0, eval)(/\bawait\b/.test(code) ? '(async () => {' + code + '\n})()' : code))
+      if (retour instanceof Promise) await retour
+      if (surveiller.dernier) throw Error('ce geste ne compile pas (' + surveiller.dernier.slice(0, 160) + ')')
+      canal.postMessage({ t: 'resultat', id, ok: true })
+    } catch (e) {
+      canal.postMessage({ t: 'resultat', id, ok: false, erreur: String(e?.message ?? e).slice(0, 300) })
+    }
+  }
+
+  let projeter = false, libre = true
+  canal.onmessage = ({ data }) => {
+    const lien = liaisons.get(data.cle)
+    if (data.t === 'jouer') jouer(data)
+    else if (data.t === 'son') mesure = data.mesure
+    else if (data.t === 'prendre' && lien) { lien.prise = data.valeur ?? lien.valeur; lien.rendue = null }
+    else if (data.t === 'rendre' && lien?.prise != null) {
+      lien.rendue = { depuis: lien.prise, quand: performance.now() }
+      lien.prise = null
+    } else if (data.t === 'projeter') { projeter = data.actif; libre = true }
+    else if (data.t === 'recu') libre = true
+    else if (data.t === 'souris') dispatchEvent(new MouseEvent('mousemove', { clientX: data.x, clientY: data.y, buttons: data.boutons }))
+  }
+  addEventListener('error', e => canal.postMessage({ t: 'erreur', message: String(e.message).slice(0, 300) }))
+  addEventListener('unhandledrejection', e => canal.postMessage({ t: 'erreur', message: String(e.reason?.message ?? e.reason).slice(0, 300) }))
+
+  let attente
+  addEventListener('resize', () => {
+    clearTimeout(attente)
+    attente = setTimeout(() => innerWidth && hydra.setResolution(innerWidth, innerHeight), 150)
+  })
+
+  let dernier = performance.now(), annonce = 0, images = 0, compte = dernier
+  function image(t) {
+    a.tick()
+    hydra.tick(Math.min(100, Math.max(0, t - dernier)))
+    dernier = t
+    images++
+    if (projeter && libre) {
+      libre = false
+      createImageBitmap(canvas).then(
+        bitmap => canal.postMessage({ t: 'image', bitmap }, [bitmap]),
+        () => { libre = true })
+    }
+    if (t - annonce > 80) {
+      annonce = t
+      const actives = []
+      for (const [cle, l] of liaisons) {
+        if (performance.now() - l.vue > 1500 && l.vue) liaisons.delete(cle)
+        else if (l.sonore) actives.push({ cle, nom: l.nom, valeur: l.valeur, prise: l.prise !== null })
+      }
+      canal.postMessage({ t: 'liaisons', liste: actives.slice(0, 8) })
+    }
+    if (t - compte > 1000) {
+      canal.postMessage({ t: 'cadence', parSeconde: Math.round(images * 1000 / (t - compte)) })
+      images = 0
+      compte = t
+    }
+    requestAnimationFrame(image)
+  }
+  requestAnimationFrame(image)
+  canal.postMessage({ t: 'pret' })
+}

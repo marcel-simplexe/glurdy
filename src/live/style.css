@@ -1,0 +1,34 @@
+:root { color-scheme: dark; font: 16px/1.5 ui-monospace, Menlo, Consolas, monospace; color: #fff }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000 }
+#scene, #scene iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none }
+button { font: inherit; color: inherit; background: rgba(0, 0, 0, .55); border: 0; padding: .1rem .5rem; cursor: pointer }
+button:hover, button[aria-pressed=true], button[aria-current=true] { background: #fff; color: #000 }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+header { position: fixed; inset: 1rem 1.25rem auto; display: flex; justify-content: space-between; gap: 1rem; z-index: 2; pointer-events: none }
+nav { display: flex; flex-wrap: wrap; gap: .35rem; pointer-events: auto }
+#suite { position: fixed; top: 3.2rem; right: 1.25rem; z-index: 2; flex-direction: column; align-items: flex-end }
+header, #suite, #voix { transition: opacity .6s }
+.ecrit header, .ecrit #suite { opacity: .15 }
+main > div { position: fixed; inset: 4.2rem 1.25rem 5rem; display: none }
+main > div.vu { display: block }
+.nu main, .nu header, .nu #suite, .nu footer { visibility: hidden }
+footer { position: fixed; inset: auto 1.25rem 1rem; z-index: 2; pointer-events: none }
+footer > * { pointer-events: auto }
+#voix { margin: 0; width: fit-content; max-width: 100%; background: rgba(0, 0, 0, .55); padding: 0 .5rem; overflow-wrap: anywhere }
+#voix:empty { display: none }
+#voix.erreur { background: #a3123a }
+#voix button { text-decoration: underline; background: none; padding: 0 .4rem }
+#voix button:hover { background: #fff }
+#ligne { font: inherit; color: #fff; background: rgba(0, 0, 0, .75); border: 0; border-bottom: 1px solid #fff; width: min(34rem, 100%); padding: .2rem .5rem }
+#liaisons { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .4rem }
+.liaison { position: relative; background: rgba(0, 0, 0, .55); padding: 0 .5rem; touch-action: none; user-select: none; cursor: ew-resize }
+.liaison i { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #fff; transform-origin: left }
+.liaison.prise { background: #fff; color: #000 }
+.liaison.prise i { background: #000 }
+.liaison button { background: none; text-decoration: underline; padding: 0 0 0 .6rem }
+#page { position: fixed; inset: 0; z-index: 3; overflow: auto; background: rgba(0, 0, 0, .9); padding: 2rem 1.25rem; cursor: pointer }
+#page pre { font: inherit; white-space: pre-wrap; margin: 0; max-width: 46rem }
+@media (max-width: 640px) { main > div { inset: 6.4rem .75rem 5rem } header { inset: .75rem .75rem auto } }
+@media (prefers-reduced-motion: reduce) { header, #suite, #voix { transition: none } }

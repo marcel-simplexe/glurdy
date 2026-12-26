@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { inspect } from '../scripts/compile.js'
 
@@ -15,6 +15,7 @@ function sources(t) {
   for (const name of ['src', 'scripts', 'package.json', '.node-version']) {
     cpSync(name, cwd + '/' + name, { recursive: true })
   }
+  symlinkSync(process.cwd() + '/node_modules', cwd + '/node_modules')
   return cwd
 }
 const run = (cmd, cwd) => spawnSync('./scripts/' + cmd, { cwd, encoding: 'utf8' })
@@ -39,21 +40,31 @@ test('un dossier de src donne un HTML, sans sortie partielle en cas d’échec',
   const cwd = sources(t)
   cpSync(cwd + '/src/temoin', cwd + '/src/autre', { recursive: true })
   assert.equal(run('build', cwd).status, 0)
-  assert.deepEqual(readdirSync(cwd + '/dist'), ['autre.html', 'temoin.html'])
+  assert.deepEqual(readdirSync(cwd + '/dist'), ['autre.html', 'live.html', 'temoin.html'])
   rmSync(cwd + '/dist', { recursive: true })
   rmSync(cwd + '/src/temoin/check.js')
   assert.equal(run('build', cwd).status, 1)
   assert(!readdirSync(cwd).includes('dist'))
 })
 
-test('distribution exacte, refus des altérations et des fichiers en trop', t => {
+test('distribution exacte, refus des altérations et des fichiers en trop', async t => {
   const dir = fixture(t)
-  const built = inspect('dist')
+  const built = await inspect('dist')
   for (const [page, html] of Object.entries(built)) writeFileSync(dir + '/' + page + '.html', html)
-  inspect(dir)
+  await inspect(dir)
   writeFileSync(dir + '/temoin.html', 'incomplet')
-  assert.throws(() => inspect(dir), /différent/)
+  await assert.rejects(inspect(dir), /différent/)
   writeFileSync(dir + '/temoin.html', built.temoin)
   writeFileSync(dir + '/extra', '')
-  assert.throws(() => inspect(dir), /extra/)
+  await assert.rejects(inspect(dir), /extra/)
+})
+
+test('live.html embarque ses bibliothèques, leurs notices et une politique par empreintes', async () => {
+  const live = (await inspect('dist')).live.toString()
+  for (const nom of ['hydra-synth 1.4.0', 'meyda', '@wllama/wllama', '@codemirror/view', 'fflate']) assert(live.includes(nom), nom)
+  const politique = live.match(/Content-Security-Policy" content="([^"]*)/)[1]
+  const scripts = politique.match(/script-src ([^;]*)/)[1]
+  assert.equal(scripts.match(/'sha256-/g).length, 2)
+  assert(!scripts.includes('unsafe-inline'))
+  assert(!live.includes('{{'))
 })
