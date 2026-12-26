@@ -202,7 +202,8 @@ function modifier() {
 }
 
 // ——— Son, prendre et rendre
-brancherSon(mesure => envoyer('son', { mesure }), actif => noter('son', { actif }))
+let ecoute = false
+brancherSon(mesure => envoyer('son', { mesure }), actif => { ecoute = actif; noter('son', { actif }) })
 
 // ——— Images : choisies à la main, jamais par un vers
 const images = brancherImages({ envoyer, noter, ecrire: nom => {
@@ -217,7 +218,9 @@ const limites = nom => {
   const b = bornes[f]?.args.find(p => p.nom === quoi)
   return b && b.min < b.max ? b : { min: -1, max: 1 }
 }
-function montrerLiaisons(liste) {
+// Sans source, une valeur liée au son ne bouge pas : rien à montrer, sauf si l’artiste la tient.
+function montrerLiaisons(toutes) {
+  const liste = toutes.filter(l => ecoute || l.prise)
   const vues = new Set(liste.map(l => l.cle))
   for (const [cle, l] of affichees) if (!vues.has(cle)) { l.dom.remove(); affichees.delete(cle) }
   for (const { cle, nom, valeur, prise } of liste) {

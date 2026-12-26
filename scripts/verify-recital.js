@@ -174,8 +174,9 @@ export async function verifierRecital(html, root, executablePath) {
     // Son simulé, prendre et rendre
     await joue('src(o1).rotate(a0(3)).out(o0)')
     const valeur = page.locator('.liaison')
-    await valeur.waitFor()
-    const entend = () => page.waitForFunction(() => parseFloat(document.querySelector('.liaison').getAttribute('aria-valuenow')) > 0.2)
+    await page.waitForTimeout(300)
+    assert.equal(await valeur.count(), 0, 'pastille sans source de son')
+    const entend = () => page.waitForFunction(() => parseFloat(document.querySelector('.liaison')?.getAttribute('aria-valuenow')) > 0.2)
     const source = async (nom, attendu) => {
       await page.click('#son')
       await voix.getByText(nom).click()
@@ -373,7 +374,7 @@ export async function verifierRecital(html, root, executablePath) {
     await image(c => c[0] > 200 && c[1] < 30)
     await ajouterImages(page, { verte: '#0f0', bleue: '#00f' })
     await page.locator('#vignettes').getByText('verte').click()
-    assert.match(await page.locator('#code').textContent(), /s0\.initImage\("verte"\)src\(s0\)\.scale\(1\.06\)\.modulate\(noise\(2, 0\.12\), 0\.03\)\.out\(o1\)/)
+    assert.match(await page.locator('#code').textContent(), /s0\.initImage\("verte"\)src\(s0\)\.scale\(1\.16\)\.modulate\(noise\(2, 0\.12\), a0\(0\.05, 0\.03\)\)\.out\(o1\)/)
     await page.waitForTimeout(300)
     await image(c => c[0] > 200 && c[1] < 30)
     assert.match(await page.locator('#voix').textContent(), /rien n’est joué/)

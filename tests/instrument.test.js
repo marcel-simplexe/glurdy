@@ -12,7 +12,8 @@ function appels(code) {
   const chaine = new Proxy({}, { get: (_, nom) => (...args) => { vus.push([nom, args]); return chaine } })
   const noms = Object.keys(bornes)
   const portee = Object.fromEntries(noms.map(nom => [nom, (...args) => chaine[nom](...args)]))
-  Object.assign(portee, { o0: chaine, o1: chaine })
+  // Une valeur liée au son se vérifie dans le silence et à plein volume.
+  Object.assign(portee, { o0: chaine, o1: chaine, a0: (force, silence) => [silence, silence + force] })
   const tableaux = code.replace(/\]\.fast\([\d.]+\)\.smooth\(\)/g, ']')
   new Function(...Object.keys(portee), tableaux)(...Object.values(portee))
   return vus
