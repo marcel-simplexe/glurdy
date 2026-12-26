@@ -1,6 +1,6 @@
 import Hydra from 'hydra-synth'
 import { bornes } from '../../src/live/bornes.js'
-import { vers } from '../../src/live/duree.js'
+import { vers } from './duree.js'
 import { scene, repos, motifs } from '../../src/live/standard.js'
 
 const el = id => document.getElementById(id)

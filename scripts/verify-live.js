@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 
 const CLE = 'cle-de-controle-7f3a'
 const REPONSES = ['fetch(1).out(o0)', '```js\nsrc(o1).kaleid(5).out(o0)\n```', 'src(o1).rotate(99).out(o0)',
-  'src(o1).rotate(son(0, -1, 1)).out(o0)', 'braise()', 'src(o1).pixelate(8, 8).out(o0)']
+  'src(o1).rotate(a0(2, -1)).out(o0)', 'braise()', 'src(o1).pixelate(8, 8).out(o0)']
 
 export const OPTIONS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
   '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
@@ -160,7 +160,7 @@ export async function verifierLive(html, root, executablePath) {
     for (let i = 0; i < 3; i++) await page.keyboard.press('Backspace')
 
     // Son simulé, prendre et rendre
-    await joue('src(o1).rotate(son(0, 0, 3)).out(o0)')
+    await joue('src(o1).rotate(a0(3)).out(o0)')
     const valeur = page.locator('.liaison')
     await valeur.waitFor()
     await page.click('#son')
@@ -219,7 +219,7 @@ export async function verifierLive(html, root, executablePath) {
 
     // Rien ne part seul, l’artiste choisit, corrige puis joue
     await page.keyboard.press('Control+ArrowDown')
-    assert.match(await page.locator('.choisie').textContent(), /rotate\(son/)
+    assert.match(await page.locator('.choisie').textContent(), /rotate\(a0/)
     await propositions.nth(2).locator('.cm-content').fill('solid(0, 0, 1).out(o0)')
     await page.waitForTimeout(200)
     await image(c => !(c[2] > 200 && c[0] < 30 && c[1] < 30))
@@ -257,7 +257,7 @@ export async function verifierLive(html, root, executablePath) {
     // Le lexique voyage dans l’instrument sans se montrer ; celui d’un instrument de version 2 est conservé
     assert(JSON.parse(texteInstrument).lexique.includes('oubli, ruine'))
     const ancien = root + '/ancien.glurdy'
-    writeFileSync(ancien, JSON.stringify({ format: 'glurdy-instrument', version: 2, code: 'osc().out()',
+    writeFileSync(ancien, JSON.stringify({ format: 'glurdy-instrument', version: 2, code: 'solid(0, 1, 0).rotate(vers(0, 1, 5)).out(o0)',
       fiches: 'mer : v2\nosc().out()\n\nlexique à moi\npixelate : neige ancienne\n', moteur: 'aucun' }))
     await page.click('#plus')
     const [choixAncien] = await Promise.all([page.waitForEvent('filechooser'), page.click('#ouvrir')])
@@ -267,6 +267,14 @@ export async function verifierLive(html, root, executablePath) {
     const [reecrit] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
     const converti = JSON.parse(readFileSync(await reecrit.path(), 'utf8'))
     assert(converti.lexique.includes('neige ancienne') && converti.motifs.includes('motif mer : v2\nosc().out()'))
+
+    // vers() a quitté Glurdy ; un ancien instrument la garde comme son propre motif, et joue
+    assert(!await scene().evaluate(() => 'son' in window))
+    assert(converti.motifs.includes('motif vers('))
+    await page.click('[data-mode=code]')
+    await page.click('#jouer')
+    await image(c => c[1] > 200 && c[0] < 30)
+    assert.notEqual(await voix.getAttribute('class'), 'erreur')
 
     // Panne : le jeu continue
     await new Promise(ok => { service.closeAllConnections(); service.close(ok) })

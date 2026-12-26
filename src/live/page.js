@@ -37,7 +37,7 @@ export function accueillirInstruments(ouvrir) {
       if (fichier.size > TAILLE_MAX) throw Error('fichier trop lourd')
       const lu = lireInstrument(await fichier.text())
       ouvrir(lu, fichier.name)
-      if (lu.ancien) dire('instrument converti, rien n’est joué. Vos notes sont devenues les phrases de vos motifs : le souffleur les lira.', { reste: true })
+      if (lu.annonce) dire('instrument converti, rien n’est joué. ' + lu.annonce, { reste: true })
       else dire('instrument ouvert, rien n’est joué')
     } catch (e) { dire(e.message, { erreur: true }) }
   }

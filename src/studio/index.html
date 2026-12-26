@@ -45,7 +45,7 @@ scène
 
 motifs
   motif marée : L’horizon s’incline, l’eau monte.
-  src(o1).rotate(vers(0, 0.5, 10)).out(o0)
+  src(o1).rotate([0, 0.5].fast(0.2).smooth()).out(o0)
 
   motif houle(hauteur 0..2) : Soulève la surface de l’eau.
   src(o1).modulate(noise(hauteur), 0.2).out(o0)
@@ -53,6 +53,14 @@ motifs
   Le nom se joue : marée() ou houle(1.5).
   La phrase dit ce que le motif évoque. Le souffleur la lit.
   Une ligne vide sépare deux motifs.
+
+  Un motif peut aussi rendre une valeur, à placer dans un autre :
+
+  motif balance(lenteur 1..20) : Va et vient avec douceur.
+  return () => Math.sin(time / lenteur)
+
+  On écrit ensuite rotate(balance(5)). Le souffleur ne la voit pas.
+
   Ctrl + Entrée joue le motif où se trouve le curseur.
 
 lexique

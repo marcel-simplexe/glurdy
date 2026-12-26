@@ -67,12 +67,15 @@ souffleur
   d’Hydra ou les vôtres, et n’en joue aucun. Sans lui, on écrit le code. À distance, Live dit ce qui part et à qui.
 
 son
-  a.fft[0] à a.fft[3], comme dans Hydra
-  son(bande, min, max), pour une valeur bornée
+  Un nombre peut suivre le son : scale(a0(0.5, 1))
+  a0 écoute les graves, a3 les aigus. D’abord la force, puis
+  la valeur du silence. a.show() montre les niveaux.
   Glisser sur une valeur la prend. « rendre » la rend au son.
 
 durée
-  vers(départ, arrivée, secondes)
+  Un nombre peut aller et venir :
+  rotate([0, 0.5].fast(0.2).smooth()). Plus fast est petit,
+  plus c’est lent.
 
 Hydra, © Olivia Jack et ses contributeurs, AGPL version 3.
 glurdy est sous AGPL, version 3 ou ultérieure.

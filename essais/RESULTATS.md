@@ -111,6 +111,18 @@ Même poste, même modèle, dans Live, avec les huit gestes de départ et le lex
 
 **Le petit modèle reprend rarement les gestes de l’artiste.** Il recopie surtout l’exemple de la consigne, `kaleid(7).modulate(voronoi(8), 0.1)`, présent pour chacun des cinq vers. Trop peu d’essais pour chiffrer davantage. Aucun modèle plus grand n’a été essayé.
 
+### Le petit modèle avec le seul vocabulaire d’Hydra
+
+Même poste, même modèle, après le retrait de `vers()` et `son()`. Trois vers inventés, un essai chacun. Mise en route : 154 s, puis 40 à 50 s par vers, sur processeur.
+
+| Vers | Propositions | Avec un tableau `[a, b].fast(…).smooth()` | Avec le son, `a0` à `a3` |
+|---|---|---|---|
+| La mer respire lentement | 3 | 3 | 0 |
+| La foule crie avec les tambours | 4 | 0 | 0 |
+| Tout se brise dans mes mains | 3 | 2 | 0 |
+
+Le modèle sait employer cette écriture. Le premier et le dernier vers ressemblent aux exemples de la consigne, que plusieurs propositions recopient. Il n’a pas lié l’image au son de lui-même. Trop peu d’essais pour conclure.
+
 ### Le lexique avec le petit modèle
 
 Même poste, même modèle, cinq vers inventés, deux gestes par vers, sans puis avec le [lexique de départ](../src/live/lexique.js), sans fiches. Hors de Live, avec sa consigne et sa grammaire. **Dix gestes par cas : trop peu pour conclure.**

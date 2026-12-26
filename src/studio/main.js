@@ -1,7 +1,7 @@
 // Studio prépare un instrument : une scène, des motifs, un lexique. Live le joue.
 import { scene, repos, motifs as standard } from '../live/standard.js'
 import { lexique as lexiqueDepart, lireLexique, montrer } from '../live/lexique.js'
-import { lireMotifs, ecrireMotifs, motifA } from '../live/motifs.js'
+import { lireMotifs, ecrireMotifs, motifA, donneImage } from '../live/motifs.js'
 import { ecrireInstrument } from '../live/fichiers.js'
 import { ouvrirScene } from '../live/cadre.js'
 import { ouvrirSon } from '../live/son.js'
@@ -22,7 +22,9 @@ const essayer = {
   'scene-depart': () => jouer(texteDe(textes['scene-depart'])),
   motifs: () => {
     const motif = motifA(texteDe(textes.motifs), ligneCourante(textes.motifs))
-    if (motif) jouer(motif)
+    const valeur = lireMotifs(texteDe(textes.motifs)).motifs.find(m => motif.startsWith(m.nom + '(') && !donneImage(m))
+    if (valeur) dire(valeur.nom + '() rend une valeur, à placer dans un autre motif')
+    else if (motif) jouer(motif)
     else dire('placer le curseur dans un motif')
   },
   lexique: () => {

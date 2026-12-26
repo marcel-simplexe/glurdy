@@ -1,6 +1,6 @@
 // Les motifs de l’artiste sont un texte. Une ligne nomme le motif et dit ce qu’il évoque, son code vient dessous :
 //   motif marée : L’horizon s’incline.
-//   src(o1).rotate(vers(0, 0.5, 10)).out(o0)
+//   src(o1).rotate(0.3).out(o0)
 // Il peut se régler :
 //   motif houle(hauteur 0..2) : Soulève la surface de l’eau.
 //   ...son code JavaScript
@@ -9,7 +9,7 @@ import { bornes } from './bornes.js'
 
 const MOTIF = /^(?:motif|geste|fonction)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*(?:\(([^)]*)\))?\s*:\s*(.*)$/u
 const RESERVES = new Set([...Object.keys(bornes), ...(
-  'out vers son o0 o1 o2 o3 s0 s1 s2 s3 a r g b sum time speed bpm fps width height mouse stats update afterUpdate render hush tick ' +
+  'out o0 o1 o2 o3 s0 s1 s2 s3 a a0 a1 a2 a3 r g b sum time speed bpm fps width height mouse stats update afterUpdate render hush tick ' +
   'setFunction setResolution loadScript screencap vidRecorder hydraSynth window self top parent document location name eval ' +
   'await break case catch class const continue debugger default delete do else enum export extends false finally for function if ' +
   'import in instanceof let new null return static super switch this throw true try typeof var void while with yield').split(' ')])
@@ -48,6 +48,9 @@ export function lireMotifs(texte) {
   }
 }
 
+// Un motif peut aussi rendre une valeur, à placer dans un autre : return () => Math.sin(time). Il ne se joue pas seul.
+export const donneImage = ({ corps }) => !/\breturn\b/.test(corps) || /\.out\(/.test(corps)
+
 // L’appel du motif où se trouve le curseur, au milieu de ses réglages.
 export function motifA(texte, ligne) {
   const motif = decouper(texte).motifs.findLast(g => g.ligne <= ligne)
@@ -83,4 +86,21 @@ export function convertirFiches(texte) {
     pris.push(nom)
     return 'motif ' + nom + ' : ' + (f[2]?.trim() || f[1])
   }).join('\n')
+}
+
+// Jusqu’à la version 5, Glurdy ajoutait à Hydra vers() et son(). Un instrument qui s’en sert les garde, comme ses propres motifs.
+const RETIRES = {
+  vers: `motif vers(depart -1000..1000, arrivee -1000..1000, secondes 0.25..60) : Passe doucement d’une valeur à une autre, puis s’y tient.
+let debut
+return ({ time }) => {
+  debut ??= time
+  const u = Math.min(1, Math.max(0, (time - debut) / secondes))
+  return depart + (arrivee - depart) * u * u * (3 - 2 * u)
+}`,
+  son: `motif son(bande 0..3, min -1000..1000, max -1000..1000) : Suit le son, du silence au plus fort.
+return () => (min ?? 0) + ((max ?? 1) - (min ?? 0)) * Math.min(1, a.fft[bande] || 0)`
+}
+export function rendreRetires(code, motifs) {
+  const utiles = Object.keys(RETIRES).filter(nom => RegExp('(?<![\\w$.])' + nom + '\\(').test(code + '\n' + motifs))
+  return { noms: utiles, motifs: [motifs.trimEnd(), ...utiles.map(nom => RETIRES[nom])].filter(Boolean).join('\n\n') + '\n' }
 }

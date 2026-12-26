@@ -33,7 +33,7 @@ export async function verifierStudio(built, root, executablePath) {
 
     // Motifs : on joue celui du curseur ; l’un attend, un autre est fautif sans gêner
     await page.keyboard.press('Escape')
-    await coller(page, 'motif rouge : tout brûle\nawait new Promise(r => setTimeout(r, 20))\nsolid(1, 0, 0).out(o0)\n\nmotif casse : x\nosc((\n\nmotif verdir(force 0..2) : L’herbe pousse.\nsolid(0, force, 0).out(o0)')
+    await coller(page, 'motif rouge : tout brûle\nawait new Promise(r => setTimeout(r, 20))\nsolid(1, 0, 0).out(o0)\n\nmotif casse : x\nosc((\n\nmotif moitie(sur 1..4) : Une valeur.\nreturn () => sur / 2\n\nmotif verdir(force 0..2) : L’herbe pousse.\nsolid(0, moitie(2 * force), 0).out(o0)')
     await page.keyboard.press('Control+Enter')
     await attendre(page, c => c[1] > 200 && c[0] < 30)
     await page.keyboard.press('Control+Home')
@@ -58,7 +58,7 @@ export async function verifierStudio(built, root, executablePath) {
       // La fin de ligne, puis un pas : « flèche bas » suivrait les lignes repliées.
       for (const touche of ['End', 'End', 'ArrowRight']) await page.keyboard.press(touche)
     }
-    assert(montrees >= 55, 'fonctions montrées : ' + montrees)
+    assert(montrees >= 51, 'fonctions montrées : ' + montrees)
 
     // Une faute se signale, l’enregistrement reste possible
     await coller(page, 'pixelate : neige\ninconnue : x')
@@ -69,7 +69,7 @@ export async function verifierStudio(built, root, executablePath) {
     const [fichier] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
     const chemin = await fichier.path()
     const instrument = JSON.parse(readFileSync(chemin, 'utf8'))
-    assert.equal(instrument.version, 5)
+    assert.equal(instrument.version, 6)
     assert.equal(instrument.lexique, 'pixelate : neige')
 
     // Le même instrument dans Live, puis de retour dans Studio

@@ -1,15 +1,16 @@
 // La liste fermée du modèle : ce qu’il peut écrire, et la vérification de ce qu’il a écrit.
 // Rien n’est évalué ici : le texte est lu, jamais exécuté.
-import { bornes, duree } from './bornes.js'
+import { bornes, vitesse } from './bornes.js'
 
 const SOURCES = ['noise', 'voronoi', 'osc', 'shape', 'gradient', 'src', 'solid', 'prev']
 const SORTIES = ['o0', 'o1', 'o2', 'o3']
-const MAX_APPELS = 16, MAX_TEXTE = 600, BANDES = 4
+const MAX_APPELS = 16, MAX_TEXTE = 600, MAX_VALEURS = 4
+const BANDE = /^a[0-3]$/ // a0(force, départ) à a3 : le raccourci d’Hydra pour suivre le son
 const connue = nom => Object.hasOwn(bornes, nom)
 
 function lire(texte) {
   const jetons = []
-  const motif = /\s+|([\p{L}_$][\p{L}\p{N}_$]*)|(\d+(?:\.\d+)?|\.\d+)(?![\w.])|([().,;-])/gyu
+  const motif = /\s+|([\p{L}_$][\p{L}\p{N}_$]*)|(\d+(?:\.\d+)?|\.\d+)(?![\w.])|([()[\].,;-])/gyu
   while (motif.lastIndex < texte.length) {
     const debut = motif.lastIndex
     const m = motif.exec(texte)
@@ -45,22 +46,31 @@ export function verifier(texte, fonctions = []) {
     do { if (rang) i++; lireUn(rang++) } while (voir(','))
     prendre(')')
   }
+  // Un nombre, un tableau d’Hydra [a, b].fast(vitesse).smooth(), ou une valeur portée par le son.
   const valeur = (limite, ou) => {
-    const mot = jetons[i]?.nom
-    if (mot !== 'vers' && mot !== 'son') return borner(nombre(), limite, ou)
-    i++
-    const lus = []
-    liste(() => lus.push(nombre()))
-    if (lus.length !== 3) throw Error(mot + ' attend trois nombres')
-    if (mot === 'vers') {
-      borner(lus[0], limite, ou)
-      borner(lus[1], limite, ou)
-      borner(lus[2], { nom: 'durée', ...duree }, 'vers')
-    } else {
-      if (!Number.isInteger(lus[0]) || lus[0] < 0 || lus[0] >= BANDES) throw Error('son : bande de 0 à ' + (BANDES - 1))
-      borner(lus[1], limite, ou)
-      borner(lus[2], limite, ou)
-    }
+    if (voir('[')) {
+      let combien = 0
+      do { i++; borner(nombre(), limite, ou); combien++ } while (voir(','))
+      prendre(']')
+      if (combien < 2 || combien > MAX_VALEURS) throw Error('un tableau attend de 2 à ' + MAX_VALEURS + ' valeurs')
+      const reste = new Set(['fast', 'smooth'])
+      while (voir('.')) {
+        i++
+        const n = nom()
+        if (!reste.delete(n)) throw Error('fonction inconnue ou répétée après un tableau : ' + n)
+        prendre('(')
+        if (n === 'fast') borner(nombre(), vitesse, 'fast')
+        prendre(')')
+      }
+    } else if (BANDE.test(jetons[i]?.nom)) {
+      i++
+      const lus = []
+      liste(() => lus.push(nombre()))
+      if (!lus.length || lus.length > 2) throw Error('le son attend une force et un départ')
+      const [force, depart = 0] = lus
+      borner(depart, limite, ou)
+      borner(depart + force, limite, ou)
+    } else borner(nombre(), limite, ou)
   }
   const appel = quoi => {
     if (++appels > MAX_APPELS) throw Error('trop d’appels')
@@ -134,7 +144,8 @@ export function grammaire(fonctions = []) {
   }
   const valeur = p => {
     const n = nombre(p)
-    return '(' + n + ' | "vers(" ' + n + ' ", " ' + n + ' ", " sec ")" | "son(" [0-3] ", " ' + n + ' ", " ' + n + ' ")")'
+    const force = nombre({ min: p.min - p.max, max: p.max - p.min })
+    return '(' + n + ' | "[" ' + n + ' ", " ' + n + ' "].fast(" vite ").smooth()" | "a" [0-3] "(" ' + force + ' ", " ' + n + ' ")")'
   }
   const appel = (nom, dedans) => {
     const { entree, args } = bornes[nom]
@@ -154,7 +165,7 @@ export function grammaire(fonctions = []) {
     ['hydra', '("src(o1)" suite{1,5} | source suite{0,5}) ".out(o0)"']
   ]
   const propres = fonctions.map(f => '"' + f.nom + '(" ' + f.parametres.map(nombre).join(' ", " ') + ' ")"')
-  return ['root ::= ' + ['hydra', ...propres].join(' | '), 'sec ::= [1-9] [0-9]?',
+  return ['root ::= ' + ['hydra', ...propres].join(' | '), 'vite ::= "0." [1-9] | [1-4]',
     ...lignes.map(([k, v]) => k + ' ::= ' + v), ...[...regles].map(([k, v]) => k + ' ::= ' + v)].join('\n')
 }
 
@@ -163,15 +174,14 @@ export function consigne(fonctions = [], courte = false, lexique = []) {
   const p = ({ nom, min, max }) => nom + ' ' + min + '..' + max
   const sens = nom => lexique.filter(e => e.nom === nom).map(e => e.precision + ' : ' + e.sens).join(' |')
   const decrire = nom => (courte ? nom : nom + '(' + [...(bornes[nom].entree ? ['image'] : []), ...bornes[nom].args.map(p)].join(', ') + ')') + sens(nom)
-  const temps = ['vers', 'son'].filter(sens).map(nom => nom + sens(nom))
   return [
     'Tu traduis un vers en un geste visuel, écrit en Hydra. Réponds par une seule ligne de code, sans commentaire.',
     'La scène en cours est src(o1). Transforme-la, ou crée une image. Termine par .out(o0).',
-    'Un nombre peut durer : vers(départ, arrivée, secondes). Il peut suivre le son : son(bande 0..3, min, max).',
-    'Exemples. « tout se brise » : src(o1).kaleid(7).modulate(voronoi(8), 0.1).out(o0) « la lumière baisse » : src(o1).brightness(vers(0, -0.4, 6)).out(o0)',
+    'Un nombre peut aller et venir : [0, 0.5].fast(0.2).smooth(), plus lent si fast est petit. Il peut suivre le son : a0(force, départ) pour les graves, jusqu’à a3 pour les aigus.',
+    'Exemples. « tout se brise » : src(o1).kaleid(7).modulate(voronoi(8), 0.1).out(o0) « la mer respire » : src(o1).scale([1, 1.4].fast(0.2).smooth()).out(o0)',
     ...(lexique.length ? ['Cherche d’abord ce que le vers évoque, puis choisis les fonctions qui l’évoquent.'] : []),
     'N’emploie que ces fonctions' + (lexique.length ? ', avec ce qu’elles évoquent pour l’artiste :\n' : ' : ') +
-      [...Object.keys(bornes).map(decrire), ...temps].join(lexique.length ? '\n' : ' '),
+      Object.keys(bornes).map(decrire).join(lexique.length ? '\n' : ' '),
     ...(fonctions.length ? ['L’artiste a aussi composé ses gestes. Si l’un d’eux convient au vers, appelle-le, seul :\n' +
       fonctions.map(f => f.nom + '(' + f.parametres.map(p).join(', ') + ') : ' + f.description).join('\n')] : [])
   ].join('\n')
