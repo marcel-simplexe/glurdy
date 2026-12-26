@@ -12,18 +12,19 @@ Elles priment sur tous les documents antérieurs.
 | Trois HTML : Studio prépare, Live joue et projette, Archives relit et monte. Aucun passage de l’un à l’autre pendant un set. | Chaque fichier reste simple, et le set ne dépend que de Live. | Un besoin de scène qui exige Studio ou Archives en plein jeu. |
 | Deux fichiers d’échange versionnés : instrument `.glurdy`, de Studio vers Live ; session `.zip`, de Live vers Archives. | Les trois HTML peuvent évoluer séparément. | Un échange nécessaire dans un autre sens. Voir la question 3. |
 | Hydra et les bibliothèques sont dans les HTML, qui s’ouvrent hors ligne. | Pouvoir jouer sans réseau ni installation. | Un fichier trop lourd pour s’ouvrir confortablement. |
-| Licence AGPL-3.0. | Hydra, embarqué, est sous AGPL-3.0. | Le remplacement d’Hydra. |
+| Licence GNU AGPL, version 3 ou ultérieure. La variante a été choisie par délégation du créateur du logiciel. | Hydra, embarqué, est sous AGPL version 3. « Ou ultérieure » évite un blocage si une dépendance change de version. | Le remplacement d’Hydra, ou la volonté de figer les conditions actuelles. |
 | Moteur d’interprétation au choix : navigateur, machine ou distant. On joue aussi sans modèle. | Les postes, les budgets et les exigences de confidentialité diffèrent. | Un moteur inutilisable sur scène, ou trop coûteux à maintenir. |
 | Dans le navigateur, les poids viennent de Hugging Face puis restent en cache. | Garder des HTML légers. | Un cache peu fiable, ou un téléchargement impossible depuis un fichier local. |
 | La clé API reste en mémoire, jamais dans un fichier. | Un instrument ou une session se transmet, une clé non. | Aucun cas identifié. |
 | En distant, Glurdy annonce ce qui est envoyé et à qui. | Le poème et les notes sont privés. | Aucun cas identifié. |
 | Le modèle n’écrit que des appels à une liste fermée : fonctions Hydra autorisées et fonctions déclarées par l’artiste, avec nom, paramètres bornés et description. Toute sortie est vérifiée avant exécution. | Une sortie de modèle n’est pas digne de confiance. | Une liste trop pauvre pour des gestes intéressants. On l’élargirait, sans lever la vérification. |
+| Toutes les fonctions visuelles d’Hydra sont autorisées au modèle : les 52 sources, transformations et mélanges de `hydra-synth` 1.4.0, et `out()`. | Ne pas appauvrir les gestes par avance. | Des fonctions qui donnent presque toujours de mauvais résultats. |
 | Le code de l’artiste reste libre. | Glurdy prolonge la pratique d’Hydra. | Aucun cas identifié. |
 | Un vers propose, l’artiste choisit, corrige et joue. Rien ne part tout seul. | L’artiste reste l’interprète. | Aucun cas identifié. |
 
 ### Premier live.html
 
-Il contient : vers, propositions, Jouer, code direct, édition des fiches, fenêtre de projection, réaction au son, journal de session exportable. Rien d’autre n’est promis.
+Il contient : vers, propositions, Jouer, code direct, édition des fiches, fenêtre de projection, réaction au son, journal de session exportable. Rien d’autre n’est promis. Tant que Studio n’existe pas, il s’ouvre sur un instrument standard intégré.
 
 ## Décisions antérieures conservées
 
@@ -58,7 +59,7 @@ Prises par le créateur du logiciel le 23 décembre 2026 et compatibles avec les
 
 Lecture technique, pas un avis juridique.
 
-9. **Hydra.** Le paquet déclare « AGPL » sans préciser la version, et joint le texte de la version 3. Il ne dit pas si une version ultérieure est permise.
+9. **Hydra.** Le paquet déclare « AGPL » sans préciser la version, et joint le texte de la version 3. Il ne dit pas si une version ultérieure est permise. Par prudence, un HTML qui contient Hydra se distribue sous la version 3.
 10. **Distribution.** Fournir un HTML qui contient Hydra oblige à donner accès au code source correspondant et aux notices. Le premier `live.html` devra les porter.
 11. **Bibliothèques des bancs.** Three.js, wllama et les dépendances d’Hydra sont sous MIT ou ISC, le découpeur de texte de Hugging Face sous Apache 2.0. Aucune incompatibilité connue avec l’AGPL-3.0.
 12. **Modèles.** Qwen2.5-Coder 0.5B et 1.5B sont sous Apache 2.0. **La version 3B est sous licence de recherche Qwen**, qui exclut l’usage commercial sans accord : avis, ne pas la proposer par défaut. Les poids restent sous leur propre licence, puisqu’ils ne sont pas dans les HTML.
@@ -66,14 +67,12 @@ Lecture technique, pas un avis juridique.
 
 ## Questions ouvertes
 
-Les questions 1 à 6 pèsent sur la construction du premier `live.html`.
+Les numéros sont stables : une question tranchée disparaît sans décaler les autres. Les questions 3 à 6 et 18 pèsent sur la construction du premier `live.html`.
 
 | N° | Question | Ce que l’on sait | Ce qui permettrait de trancher |
 |---|---|---|---|
-| 1 | Quelle variante de l’AGPL : « version 3 seulement » ou « version 3 ou ultérieure » ? | Le texte joint est le même. Hydra ne tranche pas pour lui-même. | Le choix du créateur du logiciel, puis sa mention dans `package.json` et les sources. |
-| 2 | Par quoi commence Live, tant que Studio n’existe pas ? | Live reçoit normalement un `.glurdy`. | Choisir entre un instrument vide, un exemple intégré, ou les deux. |
 | 3 | Que deviennent les fiches modifiées pendant un set ? Archives peut-il nourrir un prochain instrument ? | Aucun échange n’est décidé vers Studio. | Choisir entre un export `.glurdy` depuis Live, une lecture de la session par Studio, ou la perte assumée. |
-| 4 | Quelles fonctions Hydra autoriser au modèle, avec quelles bornes ? Peut-il écrire une fonction liée au son, comme `() => a.fft[0]` ? | Les bornes sont décidées pour les fonctions déclarées seulement. | Une première liste, éprouvée à l’image. |
+| 4 | Quelles bornes pour les arguments des fonctions Hydra ? Le modèle peut-il écrire une valeur liée au son, comme `() => a.fft[0]` ? | Toutes les fonctions visuelles sont autorisées. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie : ils introduisent du code, du réseau ou une capture. | Des bornes larges, éprouvées à l’image. |
 | 5 | Comment exprimer un geste qui dure ? Prendre et rendre une valeur pilotée par le son reste-t-il voulu ? | L’ancien cadrage le prévoyait. Le premier Live ne le mentionne pas. | Le choix du créateur du logiciel. |
 | 6 | Quand l’artiste corrige une proposition, son texte devient-il du code libre ? | Avis : oui, puisque c’est alors son code. | Le choix du créateur du logiciel. |
 | 7 | Quel est le meilleur modèle ? | Qwen2.5-Coder 1.5B est le meilleur des [réglages essayés](essais/RESULTATS.md). | Un essai commun à plusieurs modèles, jugé par le créateur du logiciel. |
@@ -87,3 +86,4 @@ Les questions 1 à 6 pèsent sur la construction du premier `live.html`.
 | 15 | Quelle technique d’isolation et quelle fenêtre de projection ? | Un premier essai d’isolation est encourageant, incomplet. | Un prototype avec Three.js, micro et deux écrans. |
 | 16 | Quels navigateurs prendre en charge ? | Seul Chromium 143 a été essayé, sans interface. | Des essais sur les postes visés. |
 | 17 | Que doit produire Archives : poème, PDF, relecture autonome ? | L’ancien cadrage prévoyait les trois. Rien n’est repris d’office. | Le choix du créateur du logiciel, après le premier Live. |
+| 18 | Que contient l’instrument standard ? | Il doit permettre de jouer dès l’ouverture. | Une première liste de fiches et une scène de départ, soumises au créateur du logiciel. |

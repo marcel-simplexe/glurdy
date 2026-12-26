@@ -35,6 +35,8 @@ son ─────────────────────────�
                                                                  journal
 ```
 
+Sans fichier `.glurdy`, Live s’ouvre sur un instrument standard intégré.
+
 La scène ne dépend jamais du moteur d’interprétation. Elle démarre, réagit au son et accepte le code direct sans lui. Une interprétation lente ou en échec laisse l’image, le curseur et la saisie intacts.
 
 La fenêtre de projection ne reçoit que l’image et les textes que l’artiste a choisi de montrer. Propositions en attente, fiches, brouillons et réglages restent sur l’écran privé.
@@ -80,7 +82,7 @@ Tous remplissent le même contrat *(proposé)* : recevoir une demande, rendre z�
 
 L’écriture exacte est *(proposée)*. Le nom, les paramètres bornés et la description sont décidés.
 
-**La demande** réunit le vers, les fiches utiles, les contextes autorisés et la liste fermée : fonctions Hydra autorisées et fonctions déclarées.
+**La demande** réunit le vers, les fiches utiles, les contextes autorisés et la liste fermée : fonctions visuelles d’Hydra et fonctions déclarées.
 
 **La proposition** est un texte fait uniquement d’appels à cette liste, par exemple :
 
@@ -141,7 +143,7 @@ Les noms de champs sont *(proposés)*. La version 1 sera fixée avec le premier 
 Glurdy embarque `hydra-synth` 1.4.0, sans modifier ses sources. Une enveloppe autour de ses sorties observe le temps et les tampons. C’est la voie retenue après comparaison de [trois moteurs](essais/moteur/README.md).
 
 - **Ce que Glurdy y gagne** : le langage, les scripts et les habitudes des artistes d’Hydra.
-- **Ce que cela impose** : la licence [AGPL-3.0](LICENSE), et une vérification des points d’accroche à chaque changement de version.
+- **Ce que cela impose** : la licence [AGPL](LICENSE), et une vérification des points d’accroche à chaque changement de version.
 - **Ce qui n’est pas établi** : la couverture complète du langage, la reprise exacte d’une scène avec rétroaction, le comportement sur d’autres navigateurs.
 
 Un détail à connaître : `loadScript()` d’Hydra ne signale pas l’échec d’un chargement. Glurdy doit vérifier par lui-même qu’une bibliothèque est présente.

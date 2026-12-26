@@ -42,4 +42,4 @@ La page témoin est produite dans `dist/temoin.html`. L’intégration continue 
 
 ## Licence
 
-[AGPL-3.0](LICENSE).
+[GNU AGPL](LICENSE), version 3 ou ultérieure.
