@@ -47,3 +47,4 @@ Leurs notices contiennent le protocole, les mesures et les incidents. Elles empl
 
 - [moteur/](moteur/README.md) · Hydra intact, Hydra instrumenté, Hydra modifié et moteur propre donnent les mêmes images sur une scène simple. Base du choix du moteur graphique.
 - [lecture/](lecture/README.md) · Deux fiches, une recherche par proximité (E5) et Qwen2.5 0.5B dans un HTML hors ligne. Le modèle y choisit seulement l’ordre de deux gestes. Ce banc met les poids dans le HTML, ce que Glurdy ne fera pas.
+- [instrument/](instrument/README.md) · Propositions pour le premier Live : scène, fiches, bornes des fonctions Hydra et durée, avec une page d’essai.

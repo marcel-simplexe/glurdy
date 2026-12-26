@@ -73,8 +73,8 @@ Les numéros sont stables : une question tranchée disparaît sans décaler les 
 | N° | Question | Ce que l’on sait | Ce qui permettrait de trancher |
 |---|---|---|---|
 | 3 | Archives peut-il nourrir un prochain instrument ? | Live peut enregistrer un instrument pour Studio. Rien n’est décidé depuis Archives. | Le choix du créateur du logiciel, après le premier Live. |
-| 4 | Quelles bornes pour les arguments des fonctions Hydra ? Le modèle peut-il écrire une valeur liée au son, comme `() => a.fft[0]` ? | Toutes les fonctions visuelles sont autorisées. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie : ils introduisent du code, du réseau ou une capture. | Des bornes larges, éprouvées à l’image. |
-| 5 | Quelle forme donner à la fonction de durée : nom, valeur de départ, courbe ? Prendre et rendre une valeur pilotée par le son reste-t-il voulu ? | Hydra accepte une fonction à la place d’un nombre, ce qui permet la durée sans modifier ses sources. | Un essai à l’image, puis le choix du créateur du logiciel. |
+| 4 | Quelles bornes pour les arguments des fonctions Hydra ? Le modèle peut-il écrire une valeur liée au son, comme `() => a.fft[0]` ? | Toutes les fonctions visuelles sont autorisées. `setFunction()`, `loadScript()`, la caméra et l’écran n’en font pas partie : ils introduisent du code, du réseau ou une capture. | La validation des [bornes proposées](essais/instrument/README.md). Elles écartent aussi `sum()`, qui ne fonctionne pas dans `hydra-synth` 1.4.0. |
+| 5 | Quelle forme donner à la fonction de durée : nom, valeur de départ, courbe ? Prendre et rendre une valeur pilotée par le son reste-t-il voulu ? | Hydra accepte une fonction à la place d’un nombre, ce qui permet la durée sans modifier ses sources. | La validation de la [forme proposée](essais/instrument/README.md). |
 | 7 | Quel est le meilleur modèle ? | Qwen2.5-Coder 1.5B est le meilleur des [réglages essayés](essais/RESULTATS.md). | Un essai commun à plusieurs modèles, jugé par le créateur du logiciel. |
 | 8 | Le modèle peut-il répondre au sens du vers ? | Non démontré. | Une comparaison à l’aveugle entre propositions du bon vers et d’un autre. |
 | 9 | Combien de propositions ? | Quatre dans l’essai. Leur durée s’additionne si elles sont produites à la suite. | L’attente acceptable en jeu, mesurée. |
@@ -86,4 +86,4 @@ Les numéros sont stables : une question tranchée disparaît sans décaler les 
 | 15 | Quelle technique d’isolation et quelle fenêtre de projection ? | Un premier essai d’isolation est encourageant, incomplet. | Un prototype avec Three.js, micro et deux écrans. |
 | 16 | Quels navigateurs prendre en charge ? | Seul Chromium 143 a été essayé, sans interface. | Des essais sur les postes visés. |
 | 17 | Que doit produire Archives : poème, PDF, relecture autonome ? | L’ancien cadrage prévoyait les trois. Rien n’est repris d’office. | Le choix du créateur du logiciel, après le premier Live. |
-| 18 | Que contient l’instrument standard ? | Il doit permettre de jouer dès l’ouverture. | Une première liste de fiches et une scène de départ, soumises au créateur du logiciel. |
+| 18 | Que contient l’instrument standard ? | Il doit permettre de jouer dès l’ouverture. | La validation de [l’instrument proposé](essais/instrument/README.md). |
