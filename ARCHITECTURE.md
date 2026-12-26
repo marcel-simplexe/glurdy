@@ -135,8 +135,9 @@ Il reste libre : JavaScript, `setFunction()`, shaders, bibliothèques. Il ne pas
 
 Cette liberté impose une séparation. Du code ouvert dans la même page que l’interface pourrait lire la clé API, les notes privées et le journal. La scène doit donc s’exécuter dans un contexte isolé, sans accès implicite aux données privées. Un essai avec une `iframe` en bac à sable a bien bloqué une lecture directe, sans qualifier l’isolation complète ([détail](essais/moteur/README.md)). Live retient ce mécanisme :
 
-- la scène est une `iframe` en bac à sable, d’origine distincte, qui ne reçoit que du code à jouer, des mesures de son et la position de la souris ;
-- le micro reste dans Live. La caméra et la capture d’écran restent accessibles au code de l’artiste, avec l’accord du navigateur ;
+- la scène est une `iframe` en bac à sable, d’origine distincte, qui ne reçoit que du code à jouer, des mesures de son, la souris, les images captées à sa demande et les touches frappées dans l’éditeur du geste. Elle ne reçoit jamais les touches du poème ni de la clé ;
+- le micro reste dans Live. Le navigateur refuse la caméra et l’écran à un cadre isolé : la page les ouvre quand le code joué les demande, avec l’accord du navigateur, et passe les images à la scène ([captures.js](src/live/captures.js)) ;
+- ce cadre n’a pas de stockage : `localStorage` y échoue. Les images et vidéos enregistrées par `screencap()` et `vidRecorder` se téléchargent ;
 - le cadre hérite de la politique de sécurité de la page, qui doit donc permettre du code libre. Une fois la scène ouverte, Live s’interdit à lui-même toute évaluation de texte ;
 - la scène partage le fil de calcul de Live : **une boucle sans fin dans le code de l’artiste fige tout**.
 

@@ -2,7 +2,9 @@
 // Elle ne parle à Live que par un canal reçu au démarrage.
 import Hydra from 'hydra-synth'
 import Audio from '../../node_modules/hydra-synth/src/lib/audio.js'
+import Enregistreur from '../../node_modules/hydra-synth/src/lib/video-recorder.js'
 import { vers } from './duree.js'
+import { recevoirCaptures } from './captures.js'
 
 const RETOUR = 1.5 // secondes pour rendre une valeur au son
 
@@ -36,6 +38,14 @@ function demarrer(canal) {
     Object.defineProperty(a, champ, { get: () => { ecoute = true; return valeur }, set: v => { valeur = v } })
   }
   hydra.synth.a = window.a = a
+  const captures = recevoirCaptures(canal)
+  // Comme dans l’éditeur d’Hydra : les extensions cherchent cet objet.
+  window.hydraSynth = hydra
+  // L’enregistreur d’Hydra copie l’image en permanence : on ne l’ouvre qu’au premier usage.
+  let enregistreur
+  for (const objet of [window, hydra.synth]) {
+    Object.defineProperty(objet, 'vidRecorder', { configurable: true, get: () => enregistreur ??= new Enregistreur(canvas.captureStream(25)) })
+  }
   window.vers = vers
   window.son = (bande, min = 0, max = 1) => () => min + (max - min) * Math.min(1, a.fft[bande] || 0)
 
@@ -125,7 +135,9 @@ function demarrer(canal) {
       lien.prise = null
     } else if (data.t === 'projeter') { projeter = data.actif; libre = true }
     else if (data.t === 'recu') libre = true
-    else if (data.t === 'souris') dispatchEvent(new MouseEvent('mousemove', { clientX: data.x, clientY: data.y, buttons: data.boutons }))
+    else if (data.t === 'souris') document.body.dispatchEvent(new MouseEvent(data.type, { bubbles: true, clientX: data.x, clientY: data.y, buttons: data.boutons, button: data.bouton }))
+    else if (data.t === 'clavier') document.body.dispatchEvent(new KeyboardEvent(data.type, { bubbles: true, ...data.touche }))
+    else captures[data.t]?.(data)
   }
   addEventListener('error', e => canal.postMessage({ t: 'erreur', message: String(e.message).slice(0, 300) }))
   addEventListener('unhandledrejection', e => canal.postMessage({ t: 'erreur', message: String(e.reason?.message ?? e.reason).slice(0, 300) }))

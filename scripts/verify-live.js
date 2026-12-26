@@ -124,6 +124,41 @@ export async function verifierLive(html, root, executablePath) {
     await dit('introuvable')
     assert.deepEqual(sorties.splice(0), ['https://exemple.test/lib.js', 'https://exemple.test/absente.js'])
 
+    // Ce qu’un cadre isolé retire à Hydra, et que Live lui rend : caméra et écran (simulés), capture, enregistrement
+    const capte = source => scene().waitForFunction(nom => {
+      const video = window[nom].src
+      if (!video?.videoWidth) return false
+      const c = new OffscreenCanvas(8, 8).getContext('2d')
+      c.drawImage(video, 0, 0, 8, 8)
+      return c.getImageData(0, 0, 8, 8).data.some((v, i) => i % 4 < 3 && v > 40)
+    }, source)
+    await joue('s0.initCam()\nsrc(s0).out(o0)')
+    await capte('s0')
+    await joue('s1.initScreen()\nsrc(s1).out(o0)')
+    await scene().waitForFunction(() => window.s1.src?.videoWidth > 0)
+    const [cliche] = await Promise.all([page.waitForEvent('download'), joue('hush()\nscreencap()')])
+    assert.match(cliche.suggestedFilename(), /^hydra-.*png$/)
+    await joue('vidRecorder.start()')
+    await scene().waitForFunction(() => vidRecorder.recordedBlobs?.length > 1)
+    const [film] = await Promise.all([page.waitForEvent('download'), joue('vidRecorder.stop()')])
+    assert.match(film.suggestedFilename(), /^hydra-.*webm$/)
+    assert(await scene().evaluate(() => typeof hydraSynth.setResolution === 'function'))
+
+    // Le code entend le clavier du geste, jamais le poème ni la clé
+    await joue('window.touches = []\naddEventListener("keydown", e => touches.push(e.key))')
+    await scene().waitForFunction(() => window.touches)
+    await page.keyboard.press('k')
+    await scene().waitForFunction(() => window.touches.includes('k'))
+    await page.click('[data-mode=vers]')
+    await page.keyboard.type('zyx')
+    await page.evaluate(() => { document.querySelector('#ligne').hidden = false; document.querySelector('#ligne').focus() })
+    await page.keyboard.type('wvu')
+    await page.evaluate(() => { document.querySelector('#ligne').value = ''; document.querySelector('#ligne').hidden = true })
+    await page.waitForTimeout(100)
+    assert(!(await scene().evaluate(() => window.touches)).some(t => 'zyxwvu'.includes(t)), 'le poème ou la clé atteint la scène')
+    await page.click('[data-mode=vers]')
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Backspace')
+
     // Son simulé, prendre et rendre
     await joue('src(o1).rotate(son(0, 0, 3)).out(o0)')
     const valeur = page.locator('.liaison')
