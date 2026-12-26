@@ -22,8 +22,8 @@ function lire(texte) {
 }
 
 export function verifier(texte, fonctions = []) {
-  if (!texte.trim()) throw Error('geste vide')
-  if (texte.length > MAX_TEXTE) throw Error('geste trop long')
+  if (!texte.trim()) throw Error('motif vide')
+  if (texte.length > MAX_TEXTE) throw Error('motif trop long')
   const jetons = lire(texte)
   let i = 0, appels = 0
   const voir = signe => jetons[i]?.signe === signe
@@ -109,9 +109,9 @@ export function verifier(texte, fonctions = []) {
       if (recu !== declaree.parametres.length) throw Error(declaree.nom + ' attend ' + declaree.parametres.length + ' valeurs')
     } else {
       chaine()
-      if (!voir('.')) throw Error('le geste doit finir par .out(o0)')
+      if (!voir('.')) throw Error('le motif doit finir par .out(o0)')
       i += 2
-      liste(rang => { if (rang || nom() !== 'o0') throw Error('le geste sort seulement vers o0') })
+      liste(rang => { if (rang || nom() !== 'o0') throw Error('le motif sort seulement vers o0') })
     }
     while (voir(';')) i++
   }

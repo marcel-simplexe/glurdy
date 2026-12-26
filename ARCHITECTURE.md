@@ -6,7 +6,7 @@ Ce document décrit la cible. `studio.html` et `live.html` existent en première
 
 | Fichier | Rôle | Reçoit | Produit |
 |---|---|---|---|
-| `studio.html` | Préparer : scène de départ, gestes, lexique | un instrument `.glurdy` | un instrument `.glurdy` |
+| `studio.html` | Préparer : scène de départ, motifs, lexique | un instrument `.glurdy` | un instrument `.glurdy` |
 | `live.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip`, et un instrument `.glurdy` si l’artiste enregistre ses changements |
 | `archives.html` | Relire et monter le poème | une session `.zip` | |
 
@@ -23,7 +23,7 @@ La fabrication assemble chaque dossier de `src/` en un HTML du même nom dans `d
 ## Dans live.html
 
 ```text
-gestes de l’artiste, lexique
+motifs de l’artiste, lexique
         │
         ▼
 vers ──▶ demande ──▶ moteur d’interprétation ──▶ vérification ──▶ propositions
@@ -36,7 +36,7 @@ son ─────────────────────────�
                                                                  journal
 ```
 
-**L’écran** : l’image occupe tout, le texte s’écrit dessus. Deux modes, *vers* pour le poème et *geste* pour le code Hydra, et une action, *jouer*. Les gestes et le lexique viennent de Studio, Live ne les montre pas. Le reste tient en quelques mots qui s’effacent pendant l’écriture. À l’écran, le modèle s’appelle *souffleur* et la session *trace*.
+**L’écran** : l’image occupe tout, le texte s’écrit dessus. Deux modes, *vers* pour le poème et *motif* pour le code Hydra, et une action, *jouer*. Les motifs et le lexique viennent de Studio, Live ne les montre pas. Le reste tient en quelques mots qui s’effacent pendant l’écriture. À l’écran, le modèle s’appelle *souffleur* et la session *trace*.
 
 Sans fichier `.glurdy`, Live s’ouvre sur un instrument standard intégré.
 
@@ -69,14 +69,14 @@ Tous remplissent le même contrat *(proposé)* : recevoir une demande, rendre z�
 
 ## Du vers à la proposition
 
-**Le geste** est composé par l’artiste dans Studio, avec les fonctions d’Hydra ou tout autre code, par exemple une scène Three.js. Il a un nom, une phrase qui dit ce qu’il évoque, des réglages bornés s’il en faut, et son code en dessous :
+**Le motif** est composé par l’artiste dans Studio, avec les fonctions d’Hydra ou tout autre code, par exemple une scène Three.js. Il a un nom, une phrase qui dit ce qu’il évoque, des réglages bornés s’il en faut, et son code en dessous :
 
 ```text
-geste houle(hauteur 0..2) : Soulève la surface de l’eau.
+motif houle(hauteur 0..2) : Soulève la surface de l’eau.
 src(o1).modulate(noise(hauteur), 0.2).out(o0)
 ```
 
-Il se joue par son nom, `houle(1.5)`. Le modèle connaît le nom, la phrase et les bornes. Il peut appeler le geste, seul et tel quel. Le code du geste n’entre jamais dans la demande. `fonction` est accepté à la place de `geste`.
+Il se joue par son nom, `houle(1.5)`. Le modèle connaît le nom, la phrase et les bornes. Il peut appeler le motif, seul et tel quel. Le code du motif n’entre jamais dans la demande. `geste` et `fonction` sont acceptés à la place de `motif`.
 
 **Le lexique** dit au modèle ce que chaque fonction évoque pour l’artiste. Il s’écrit dans Studio, comme un texte :
 
@@ -87,7 +87,7 @@ brightness : jour, éblouissement ; plus bas, nuit
 
 Une fonction sans entrée reste permise, sans indication de sens. Le lexique fait partie de l’instrument et part avec chaque demande.
 
-**La demande** réunit le vers, le lexique et la liste fermée : fonctions visuelles d’Hydra, durée, son et gestes de l’artiste.
+**La demande** réunit le vers, le lexique et la liste fermée : fonctions visuelles d’Hydra, durée, son et motifs de l’artiste.
 
 **La proposition** est un texte fait uniquement d’appels à cette liste, par exemple :
 
@@ -125,7 +125,7 @@ Il reste libre : JavaScript, `setFunction()`, shaders, bibliothèques. Il ne pas
 
 Cette liberté impose une séparation. Du code ouvert dans la même page que l’interface pourrait lire la clé API, les notes privées et le journal. La scène doit donc s’exécuter dans un contexte isolé, sans accès implicite aux données privées. Un essai avec une `iframe` en bac à sable a bien bloqué une lecture directe, sans qualifier l’isolation complète ([détail](essais/moteur/README.md)). Live retient ce mécanisme :
 
-- la scène est une `iframe` en bac à sable, d’origine distincte, qui ne reçoit que du code à jouer, des mesures de son, la souris, les images captées à sa demande et les touches frappées dans l’éditeur du geste. Elle ne reçoit jamais les touches du poème ni de la clé ;
+- la scène est une `iframe` en bac à sable, d’origine distincte, qui ne reçoit que du code à jouer, des mesures de son, la souris, les images captées à sa demande et les touches frappées dans l’éditeur du motif. Elle ne reçoit jamais les touches du poème ni de la clé ;
 - le micro reste dans Live. Le navigateur refuse la caméra et l’écran à un cadre isolé : la page les ouvre quand le code joué les demande, avec l’accord du navigateur, et passe les images à la scène ([captures.js](src/live/captures.js)) ;
 - ce cadre n’a pas de stockage : `localStorage` y échoue. Les images et vidéos enregistrées par `screencap()` et `vidRecorder` se téléchargent ;
 - le cadre hérite de la politique de sécurité de la page, qui doit donc permettre du code libre. Une fois la scène ouverte, Live s’interdit à lui-même toute évaluation de texte ;
@@ -138,22 +138,22 @@ La projection est une seconde fenêtre qui reçoit une copie de l’image.
 Les deux fichiers portent un nom de format et un numéro de version entier, lus avant tout le reste :
 
 ```json
-{ "format": "glurdy-instrument", "version": 4 }
+{ "format": "glurdy-instrument", "version": 5 }
 ```
 
 ```json
-{ "format": "glurdy-session", "version": 2 }
+{ "format": "glurdy-session", "version": 3 }
 ```
 
-L’instrument est en version 4. Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des gestes, la note devenant la phrase, et Live ou Studio l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session de version 2, le journal dit `geste` quand un geste est gardé, et non plus `fiche`. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
+L’instrument est en version 5. En version 4, un motif s’appelait « geste ». Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des motifs, la note devenant la phrase, et Live ou Studio l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session, un motif gardé se note `motif` ; il se notait `fiche` en version 1 et `geste` en version 2. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
 
 | | Instrument `.glurdy` | Session `.zip` |
 |---|---|---|
-| Contenu | scène et code, gestes et lexique, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
+| Contenu | scène et code, motifs et lexique, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
 | Jamais dedans | clé API, poids de modèle | clé API, poids de modèle |
 | Nature | transmissible, en clair | privé, contient tous les textes, en clair |
 
-**Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, geste gardé. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Archives relit ces décisions sans interroger de modèle.
+**Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, motif gardé. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Archives relit ces décisions sans interroger de modèle.
 
 ## La dépendance à Hydra
 
@@ -166,4 +166,4 @@ Glurdy embarque `hydra-synth` 1.4.0, sans modifier ses sources. Une enveloppe au
 Hydra échoue parfois en silence, et Glurdy doit le détecter lui-même :
 
 - `loadScript()` ne signale pas l’échec d’un chargement ;
-- un geste qui ne compile pas laisse l’ancienne image en place, avec un simple message dans la console. Sans contrôle, Live annoncerait et consignerait comme joué un geste qui ne l’a pas été.
+- un motif qui ne compile pas laisse l’ancienne image en place, avec un simple message dans la console. Sans contrôle, Live annoncerait et consignerait comme joué un motif qui ne l’a pas été.

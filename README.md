@@ -2,7 +2,7 @@
 
 **Écrire un poème en jouant l’image.**
 
-Glurdy est un instrument de livecoding visuel et poétique dans la continuité d’[Hydra](https://hydra.ojack.xyz). L’artiste écrit un vers, Glurdy propose des gestes visuels, l’artiste choisit, corrige et joue. Le code direct reste toujours possible. [Lire l’intention](VISION.md).
+Glurdy est un instrument de livecoding visuel et poétique dans la continuité d’[Hydra](https://hydra.ojack.xyz). L’artiste écrit un vers, Glurdy propose des motifs visuels, l’artiste choisit, corrige et joue. Le code direct reste toujours possible. [Lire l’intention](VISION.md).
 
 ## Le nom
 
@@ -13,8 +13,8 @@ C’est le geste de Glurdy :
 | Vielle à roue | Glurdy |
 |---|---|
 | La roue, qui tourne sans cesse | la boucle de rendu, qui redessine l’image en continu |
-| Le bourdon, toujours présent | l’image en mouvement, qui vit sous les gestes |
-| Le clavier, sous les doigts | le lieu d’écriture, où un vers peut devenir un geste |
+| Le bourdon, toujours présent | l’image en mouvement, qui vit sous les motifs |
+| Le clavier, sous les doigts | le lieu d’écriture, où un vers peut devenir un motif |
 
 Comme la vielle, Glurdy ne joue pas seul : la matière continue, mais c’est l’interprète qui lui donne une phrase.
 
@@ -27,7 +27,7 @@ Le mot garde d’autres échos. *Gurdy* désigne en anglais une [manivelle](http
 Le dépôt contient :
 
 - `live.html`, dont le [contenu est fixé](DECISIONS.md#premier-livehtml) ;
-- `studio.html`, où s’écrivent la scène de départ, les gestes et le lexique ;
+- `studio.html`, où s’écrivent la scène de départ, les motifs et le lexique ;
 - une page témoin, qui vérifie la chaîne de fabrication d’un HTML autonome. Ce n’est pas une version de Glurdy ;
 - des [essais](essais/RESULTATS.md) sur le moteur d’image et sur l’interprétation d’un vers ;
 - les documents qui cadrent la suite.
@@ -47,7 +47,7 @@ Sous Linux x86-64, avec la version de Node indiquée dans `.node-version`, depui
 ./scripts/verify    # joue Studio, Live et la page témoin dans un navigateur
 ```
 
-**Pour jouer** : ouvrir `dist/live.html` par un double-clic et choisir un « souffleur », le modèle de langage. Écrire un vers comme « La marée monte dans la nuit », puis Entrée : il propose des gestes, à corriger si besoin et à jouer avec Ctrl + Entrée. Sans souffleur, on écrit le code dans « geste ». Le reste est dans « plus », puis « aide ».
+**Pour jouer** : ouvrir `dist/live.html` par un double-clic et choisir un « souffleur », le modèle de langage. Écrire un vers comme « La marée monte dans la nuit », puis Entrée : il propose des motifs, à corriger si besoin et à jouer avec Ctrl + Entrée. Sans souffleur, on écrit le code dans « motif ». Le reste est dans « plus », puis « aide ».
 
 **Pour préparer** : ouvrir `dist/studio.html`, écrire, essayer avec Ctrl + Entrée, enregistrer, puis ouvrir le fichier `.glurdy` dans Live.
 

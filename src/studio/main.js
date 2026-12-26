@@ -1,7 +1,7 @@
-// Studio prépare un instrument : une scène, des gestes, un lexique. Live le joue.
-import { scene, repos, gestes as standard } from '../live/standard.js'
+// Studio prépare un instrument : une scène, des motifs, un lexique. Live le joue.
+import { scene, repos, motifs as standard } from '../live/standard.js'
 import { lexique as lexiqueDepart, lireLexique, montrer } from '../live/lexique.js'
-import { lireGestes, ecrireGestes, gesteA } from '../live/gestes.js'
+import { lireMotifs, ecrireMotifs, motifA } from '../live/motifs.js'
 import { ecrireInstrument } from '../live/fichiers.js'
 import { ouvrirScene } from '../live/cadre.js'
 import { ouvrirSon } from '../live/son.js'
@@ -14,31 +14,31 @@ const cadre = ouvrirScene($('scene'), {
 })
 async function jouer(code, annonce = '') {
   if (!code.trim()) return
-  const { ok, erreur } = await cadre.jouer(code, lireGestes(texteDe(textes.gestes)).gestes)
+  const { ok, erreur } = await cadre.jouer(code, lireMotifs(texteDe(textes.motifs)).motifs)
   if (!ok) dire(erreur, { erreur: true })
   else dire(annonce)
 }
 const essayer = {
   'scene-depart': () => jouer(texteDe(textes['scene-depart'])),
-  gestes: () => {
-    const geste = gesteA(texteDe(textes.gestes), ligneCourante(textes.gestes))
-    if (geste) jouer(geste)
-    else dire('placer le curseur dans un geste')
+  motifs: () => {
+    const motif = motifA(texteDe(textes.motifs), ligneCourante(textes.motifs))
+    if (motif) jouer(motif)
+    else dire('placer le curseur dans un motif')
   },
   lexique: () => {
     const vue = textes.lexique
-    const geste = montrer(vue.state.doc.line(ligneCourante(vue)).text)
-    if (geste) jouer(geste, geste)
+    const motif = montrer(vue.state.doc.line(ligneCourante(vue)).text)
+    if (motif) jouer(motif, motif)
     else dire('placer le curseur sur une fonction du lexique')
   }
 }
 const textes = {
   'scene-depart': editeurCode($('scene-depart'), scene + '\n\n' + repos + '\n', {
     ligne: c => { jouer(c) }, bloc: c => { jouer(c) }, tout: () => { essayer['scene-depart']() }, change: ecrit }),
-  gestes: editeurTexte($('gestes'), ecrireGestes(standard), { nom: 'Gestes', change: ecrit, jouer: () => essayer.gestes() }),
+  motifs: editeurTexte($('motifs'), ecrireMotifs(standard), { nom: 'Motifs', change: ecrit, jouer: () => essayer.motifs() }),
   lexique: editeurTexte($('lexique'), lexiqueDepart, { nom: 'Lexique', change: ecrit, jouer: () => essayer.lexique() })
 }
-const premiereErreur = () => lireGestes(texteDe(textes.gestes)).erreurs[0] ?? lireLexique(texteDe(textes.lexique)).erreurs[0]
+const premiereErreur = () => lireMotifs(texteDe(textes.motifs)).erreurs[0] ?? lireLexique(texteDe(textes.lexique)).erreurs[0]
 
 const modes = Object.keys(textes)
 let mode
@@ -75,7 +75,7 @@ $('son').onclick = async () => {
 
 // Le choix de moteur appartient à Live : Studio le conserve sans le changer.
 let moteur = 'aucun'
-const instrument = () => ecrireInstrument({ code: texteDe(textes['scene-depart']), gestes: texteDe(textes.gestes), lexique: texteDe(textes.lexique), moteur })
+const instrument = () => ecrireInstrument({ code: texteDe(textes['scene-depart']), motifs: texteDe(textes.motifs), lexique: texteDe(textes.lexique), moteur })
 let garde = instrument()
 addEventListener('beforeunload', e => { if (instrument() !== garde) e.preventDefault() })
 $('enregistrer').onclick = () => {
@@ -87,7 +87,7 @@ $('enregistrer').onclick = () => {
 }
 accueillirInstruments(lu => {
   remplacer(textes['scene-depart'], lu.code)
-  remplacer(textes.gestes, lu.gestes)
+  remplacer(textes.motifs, lu.motifs)
   remplacer(textes.lexique, lu.lexique)
   moteur = lu.moteur
   garde = instrument()

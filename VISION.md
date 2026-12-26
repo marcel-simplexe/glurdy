@@ -2,7 +2,7 @@
 
 **Écrire un poème en jouant l’image.**
 
-Glurdy est un instrument de création poétique et audiovisuelle en temps réel, dans la continuité d’Hydra. Sur scène, l’artiste improvise un texte et des images. Un vers peut devenir un geste visuel. Il peut aussi rester un vers.
+Glurdy est un instrument de création poétique et audiovisuelle en temps réel, dans la continuité d’Hydra. Sur scène, l’artiste improvise un texte et des images. Un vers peut devenir un motif visuel. Il peut aussi rester un vers.
 
 Une métaphore peut infléchir un mouvement, une répétition entretenir une boucle, un vers suspendre une transformation. Le son traverse l’image, et l’artiste peut saisir ce lien puis le rendre à la musique. L’image nourrit à son tour l’écriture. Le public peut assister à cette conversation entre les mots, le code et la matière visuelle.
 
@@ -10,7 +10,7 @@ Son nom et son geste viennent de la [vielle à roue](README.md#le-nom) : une mat
 
 ## Le pari
 
-Un même vers peut avoir deux vies. Sur scène, il suggère un geste que l’artiste décide de jouer. Après le set, il peut tenir sa place dans un poème, même séparé de l’image.
+Un même vers peut avoir deux vies. Sur scène, il suggère un motif que l’artiste décide de jouer. Après le set, il peut tenir sa place dans un poème, même séparé de l’image.
 
 La question décisive est celle de l’écriture : **le texte garde-t-il une liberté poétique quand on attend de lui un effet précis, au bon moment ?** Rien ne le démontre encore.
 
@@ -20,11 +20,11 @@ La question décisive est celle de l’écriture : **le texte garde-t-il une lib
 
 **L’artiste décide de jouer.** Écrire, demander une interprétation, recevoir une proposition, la corriger et la jouer sont des actes distincts. Une proposition peut être ignorée. Rien ne part tout seul.
 
-**Le poème n’est pas une commande.** Silences, blancs, répétitions, ambiguïtés et contradictions ont leur place. Glurdy ne corrige ni ne normalise ce que l’artiste écrit. Un vers garde sa valeur sans geste ni code.
+**Le poème n’est pas une commande.** Silences, blancs, répétitions, ambiguïtés et contradictions ont leur place. Glurdy ne corrige ni ne normalise ce que l’artiste écrit. Un vers garde sa valeur sans motif ni code.
 
 **Deux œuvres d’égale importance.** L’œuvre visuelle et l’œuvre littéraire peuvent naître du même set. Le montage du poème après coup ne modifie pas la trace de ce qui a été joué.
 
-**Les gestes appartiennent à l’artiste.** Il compose son répertoire et dit ce que chaque geste évoque, avec ses singularités et ses contradictions. Le modèle sert ce répertoire, il ne l’uniformise pas.
+**Les motifs appartiennent à l’artiste.** Il compose son répertoire et dit ce que chaque motif évoque, avec ses singularités et ses contradictions. Le modèle sert ce répertoire, il ne l’uniformise pas.
 
 **Le code reste libre.** L’artiste conserve le langage d’Hydra, JavaScript, ses fonctions, ses shaders et ses bibliothèques. Les limites imposées au modèle ne s’appliquent pas à lui.
 
@@ -37,7 +37,7 @@ La question décisive est celle de l’écriture : **le texte garde-t-il une lib
 ## Ce qui mettrait la promesse en défaut
 
 - Les artistes reviennent au code aux moments décisifs : le double geste, écrire puis jouer, coûterait trop cher.
-- Les propositions du modèle n’apportent rien de plus que les gestes de l’artiste, joués par leur nom : le modèle ne se justifierait pas.
+- Les propositions du modèle n’apportent rien de plus que les motifs de l’artiste, joués par leur nom : le modèle ne se justifierait pas.
 - Les vers sont écrits pour se faire comprendre de la machine, et aucun ne mérite d’être repris le lendemain : la promesse poétique resterait à construire.
 
-Une façon de l’éprouver consiste à comparer, avec des artistes familiers d’Hydra et sur une même matière sonore, le code direct, le jeu avec ses gestes nommés et le jeu avec un modèle, puis à leur demander le lendemain quels vers ils gardent.
+Une façon de l’éprouver consiste à comparer, avec des artistes familiers d’Hydra et sur une même matière sonore, le code direct, le jeu avec ses motifs nommés et le jeu avec un modèle, puis à leur demander le lendemain quels vers ils gardent.

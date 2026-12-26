@@ -20,7 +20,7 @@ async function ouvrir(hash = '', viewport) {
 try {
   const { page, ennuis } = await ouvrir('#mesure')
   const lignes = await page.evaluate(() => {
-    const { bornes, appel, jouer, scene, repos, gestes: standard, avancer, pixels } = window.essai
+    const { bornes, appel, jouer, scene, repos, motifs: standard, avancer, pixels } = window.essai
     const stat = () => {
       const p = pixels(); let s = 0, c = 0, n = 0
       for (let i = 0; i < p.length; i += 4) { const v = (p[i] + p[i + 1] + p[i + 2]) / 3; s += v; c += v * v; n++ }

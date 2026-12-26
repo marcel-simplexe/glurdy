@@ -95,14 +95,14 @@ export async function verifierLive(html, root, executablePath) {
     await dit('souffleur est nécessaire')
     assert.equal(await propositions.count(), 0)
 
-    // Un geste de Studio se joue par son nom
+    // Un motif de Studio se joue par son nom
     await joue('braise()')
     await scene().waitForFunction(() => typeof window.braise === 'function')
     assert.notEqual(await voix.getAttribute('class'), 'erreur')
     await joue('solid(0, 1, 0).out(o0)')
     await image(c => c[1] > 200 && c[0] < 30 && c[2] < 30)
 
-    // Code libre : une erreur se voit et laisse l’image, un geste qui ne compile pas aussi
+    // Code libre : une erreur se voit et laisse l’image, un motif qui ne compile pas aussi
     await joue('osc(')
     await dit('SyntaxError|Unexpected')
     await joue('src(o1).sum(1).out(o0)')
@@ -144,7 +144,7 @@ export async function verifierLive(html, root, executablePath) {
     assert.match(film.suggestedFilename(), /^hydra-.*webm$/)
     assert(await scene().evaluate(() => typeof hydraSynth.setResolution === 'function'))
 
-    // Le code entend le clavier du geste, jamais le poème ni la clé
+    // Le code entend le clavier du motif, jamais le poème ni la clé
     await joue('window.touches = []\naddEventListener("keydown", e => touches.push(e.key))')
     await scene().waitForFunction(() => window.touches)
     await page.keyboard.press('k')
@@ -212,8 +212,8 @@ export async function verifierLive(html, root, executablePath) {
     const [regle, demande] = JSON.parse(demandes[0].corps).messages.map(m => m.content)
     assert(demande.includes('Une braise') && !/Brouillon|verre/.test(demande) && !regle.includes('Brouillon'))
     assert(regle.includes('oubli, ruine'), 'lexique absent de la demande')
-    assert(regle.includes('braise() : Le rouge monte du sombre.'), 'gestes absents de la demande')
-    assert(!regle.includes('1.6, 6'), 'le code d’un geste est parti')
+    assert(regle.includes('braise() : Le rouge monte du sombre.'), 'motifs absents de la demande')
+    assert(!regle.includes('1.6, 6'), 'le code d’un motif est parti')
     const textes = await propositions.allTextContents()
     assert(!textes.some(x => /fetch|99/.test(x)), 'proposition refusée affichée')
 
@@ -226,10 +226,10 @@ export async function verifierLive(html, root, executablePath) {
     await page.keyboard.press('Control+Enter')
     await image(c => c[2] > 200 && c[0] < 30 && c[1] < 30)
     await page.keyboard.press('Escape')
-    assert.match(await page.locator('#code .cm-content').textContent(), /\/\/ gestesolid\(0, 0, 1\)/)
+    assert.match(await page.locator('#code .cm-content').textContent(), /\/\/ motifsolid\(0, 0, 1\)/)
     await page.click('[data-mode=vers]')
 
-    // Geste gardé sous un nom, fichiers sans clé, réouverture sans jouer
+    // Motif gardé sous un nom, fichiers sans clé, réouverture sans jouer
     await page.keyboard.press('Control+ArrowDown')
     await propositions.nth(3).getByText('garder').click()
     await page.locator('#ligne').fill('Étoile filante')
@@ -238,14 +238,14 @@ export async function verifierLive(html, root, executablePath) {
     await page.click('#plus')
     const [instrument] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
     const texteInstrument = readFileSync(await instrument.path(), 'utf8')
-    assert(texteInstrument.includes('geste Étoile_filante : Une braise\\nsrc(o1).pixelate(8, 8)'))
+    assert(texteInstrument.includes('motif Étoile_filante : Une braise\\nsrc(o1).pixelate(8, 8)'))
     await page.click('#plus')
     const [session] = await Promise.all([page.waitForEvent('download'), page.click('#session')])
     const zip = unzipSync(readFileSync(await session.path()))
     const tout = Object.values(zip).map(f => strFromU8(f)).join('\n')
     assert(!(tout + texteInstrument).includes(CLE), 'clé dans un fichier')
     const quoi = new Set(JSON.parse(strFromU8(zip['journal.json'])).map(e => e.quoi))
-    for (const q of ['vers', 'proposition', 'jouer', 'prendre', 'rendre', 'refus', 'geste']) assert(quoi.has(q), 'journal sans ' + q)
+    for (const q of ['vers', 'proposition', 'jouer', 'prendre', 'rendre', 'refus', 'motif']) assert(quoi.has(q), 'journal sans ' + q)
     await joue('solid(1, 0, 0).out(o0)')
     await image(c => c[0] > 200 && c[1] < 30)
     await page.click('#plus')
@@ -266,7 +266,7 @@ export async function verifierLive(html, root, executablePath) {
     await page.click('#plus')
     const [reecrit] = await Promise.all([page.waitForEvent('download'), page.click('#enregistrer')])
     const converti = JSON.parse(readFileSync(await reecrit.path(), 'utf8'))
-    assert(converti.lexique.includes('neige ancienne') && converti.gestes.includes('geste mer : v2\nosc().out()'))
+    assert(converti.lexique.includes('neige ancienne') && converti.motifs.includes('motif mer : v2\nosc().out()'))
 
     // Panne : le jeu continue
     await new Promise(ok => { service.closeAllConnections(); service.close(ok) })

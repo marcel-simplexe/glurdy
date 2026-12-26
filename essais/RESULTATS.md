@@ -43,7 +43,7 @@ Un fichier de plus d’un gigaoctet [y tient aussi](#live-010). Restent à véri
 
 ## Live 0.1.0
 
-Les essais antérieurs au retrait des [correspondances](../DECISIONS.md) parlent de « fiches » et de « fonctions » : elles sont devenues des gestes.
+Les essais antérieurs au retrait des [correspondances](../DECISIONS.md) parlent de « fiches » et de « fonctions » : elles sont devenues des gestes, puis des motifs.
 
 26 décembre 2026, Chromium 143.0.7499.0 sans interface, Linux x86-64, quatre cœurs, **sans carte graphique** : l’image est dessinée par le processeur, qui fait aussi tourner le modèle. Ces vitesses ne disent rien d’un poste de scène.
 
