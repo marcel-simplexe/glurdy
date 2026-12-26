@@ -1,6 +1,6 @@
 # Archive
 
-**Ces documents ne font plus foi** depuis le 26 décembre 2026. Ils gardent la mémoire du premier cadrage. En cas de désaccord, les documents de la racine priment. L’étiquette Git `avant-refonte` conserve le dépôt dans son état d’origine.
+**Ces documents ne font plus foi** depuis le 26 décembre 2026. Ils gardent la mémoire du premier cadrage. En cas de désaccord, les documents de la racine priment. La branche `avant-refonte` conserve le dépôt dans son état d’origine (commit `63e73e7`). Ne rien y ajouter.
 
 | Document | Ce qu’il était |
 |---|---|
