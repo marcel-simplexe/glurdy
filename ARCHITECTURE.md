@@ -92,7 +92,9 @@ osc(12, 0.1).rotate(0.4).out(o0)
 
 Elle s’affiche près du vers et garde son lien avec lui. Quand l’artiste modifie le vers, la proposition reste rattachée au texte d’origine *(proposé)*.
 
-**La durée** s’appuie sur un mécanisme d’Hydra : une fonction peut remplacer un nombre. L’écriture serait par exemple `rotate(vers(0.4, 8))`, pour aller jusqu’à 0,4 en 8 secondes *(nom et forme proposés)*. Les sources d’Hydra ne changent pas.
+**La durée** s’appuie sur un mécanisme d’Hydra : une fonction peut remplacer un nombre. Par exemple, `rotate(vers(0, 0.4, 8))` va de 0 à 0,4 en 8 secondes. Les sources d’Hydra ne changent pas.
+
+**Le son** peut piloter une valeur, dans le code de l’artiste comme dans une proposition. L’artiste peut prendre cette valeur à la main, puis la rendre au son. Glurdy doit donc savoir quelles valeurs le son pilote. Le journal note chaque prise et chaque retour.
 
 **La correction** se fait dans le texte de la proposition. Dès que l’artiste le modifie, c’est son code : la liste fermée ne s’y applique plus. **Jouer** envoie ce texte à la scène.
 
@@ -148,4 +150,7 @@ Glurdy embarque `hydra-synth` 1.4.0, sans modifier ses sources. Une enveloppe au
 - **Ce que cela impose** : la licence [AGPL](LICENSE), et une vérification des points d’accroche à chaque changement de version.
 - **Ce qui n’est pas établi** : la couverture complète du langage, la reprise exacte d’une scène avec rétroaction, le comportement sur d’autres navigateurs.
 
-Un détail à connaître : `loadScript()` d’Hydra ne signale pas l’échec d’un chargement. Glurdy doit vérifier par lui-même qu’une bibliothèque est présente.
+Hydra échoue parfois en silence, et Glurdy doit le détecter lui-même :
+
+- `loadScript()` ne signale pas l’échec d’un chargement ;
+- un geste qui ne compile pas laisse l’ancienne image en place, avec un simple message dans la console. Sans contrôle, Live annoncerait et consignerait comme joué un geste qui ne l’a pas été.

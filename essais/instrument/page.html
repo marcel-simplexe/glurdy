@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; base-uri 'none'; form-action 'none'">
+<title>Glurdy · Essai de gestes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#13121b;color:#f7ecdd;font:16px/1.5 system-ui}
+main{max-width:1100px;margin:auto;padding:16px}
+h1{font:italic 34px Georgia,serif;margin:0}h2{font-size:18px;margin:28px 0 6px}
+p{margin:.4em 0;color:#d4c8db}
+canvas{display:block;width:100%;aspect-ratio:16/7;background:#000;border-radius:6px;margin:12px 0;position:sticky;top:0;z-index:1}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,select,textarea{font:inherit;color:inherit;background:#211e2c;border:1px solid #6b6078;border-radius:8px;padding:10px 14px;min-height:44px}
+button{cursor:pointer}button[aria-pressed=true]{background:#4b4060;border-color:#ffb987}
+#jouer{background:#ffb987;color:#23171c;font-weight:600}
+:focus-visible{outline:3px solid #ffb987;outline-offset:2px}
+textarea{width:100%;font:15px/1.5 ui-monospace,monospace;min-height:84px}
+output{display:block;min-height:1.6em;color:#ffcaab}
+#curseurs label{display:grid;grid-template-columns:8em 4em 1fr 4em 5em;gap:10px;align-items:center;margin:8px 0;font-family:ui-monospace,monospace;font-size:14px}
+input[type=range]{width:100%;accent-color:#ffb987}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+@media(max-width:640px){#curseurs label{grid-template-columns:1fr auto auto}#curseurs input{grid-column:1/-1;grid-row:2}}
+</style>
+<main>
+<h1>Glurdy · essai de gestes</h1>
+<p>Ce n’est pas Live : il n’y a ici ni modèle, ni son, ni enregistrement. Rien ne sort de cette page.</p>
+<canvas width="1120" height="490" aria-label="Scène en mouvement"></canvas>
+<h2>1 · L’instrument standard et la durée</h2>
+<p>Choisir un mot montre son geste. L’image ne change qu’avec Jouer.</p>
+<nav id="mots"></nav>
+<p id="note"></p>
+<textarea id="code" spellcheck="false" aria-label="Code du geste"></textarea>
+<nav><button id="jouer">Jouer</button><button id="retour">Revenir à la scène</button><button id="doux" aria-pressed="true">Départ et arrivée adoucis</button></nav>
+<output id="etat" aria-live="polite"></output>
+<h2>2 · Les bornes proposées au modèle</h2>
+<p>Les curseurs s’arrêtent aux valeurs que le modèle pourrait employer. Ici, l’image suit tout de suite. Certaines vitesses élevées peuvent faire clignoter l’image.</p>
+<nav><select id="fonction" aria-label="Fonction Hydra"></select></nav>
+<div id="curseurs"></div>
+<pre id="appel"></pre>
+<details><summary>Licences</summary><p>Cette page contient hydra-synth 1.4.0, non modifié, et ses dépendances. Page distribuée sous GNU AGPL version 3. Sources : github.com/marcel-simplexe/glurdy, dossier essais/instrument, et github.com/hydra-synth/hydra-synth.</p><pre>{{notices}}</pre></details>
+</main>
+<script>{{script}}</script>
+</html>
