@@ -11,7 +11,7 @@ Glurdy est un instrument de livecoding visuel et poétique dans la continuité d
 Le dépôt contient :
 
 - `live.html`, dont le [contenu est fixé](DECISIONS.md#premier-livehtml) ;
-- `studio.html`, où s’écrivent la scène de départ, les fiches et le lexique ;
+- `studio.html`, où s’écrivent la scène de départ, les correspondances et le lexique ;
 - une page témoin, qui vérifie la chaîne de fabrication d’un HTML autonome. Ce n’est pas une version de Glurdy ;
 - des [essais](essais/RESULTATS.md) sur le moteur d’image et sur l’interprétation d’un vers ;
 - les documents qui cadrent la suite.

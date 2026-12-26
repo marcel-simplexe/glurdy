@@ -15,7 +15,7 @@
 <header>
   <nav aria-label="Écriture">
     <button data-mode="scene-depart" title="Échap passe au texte suivant">scène</button>
-    <button data-mode="fiches" title="Échap passe au texte suivant">fiches</button>
+    <button data-mode="fiches" title="Échap passe au texte suivant">correspondances</button>
     <button data-mode="lexique" title="Échap passe au texte suivant">lexique</button>
     <button id="jouer" title="Ctrl + Entrée">▶ jouer</button>
   </nav>
@@ -43,18 +43,19 @@ scène
   Alt + Entrée            joue le bloc
   Ctrl + Maj + Entrée     joue tout, comme ▶ jouer
 
-fiches
+correspondances
   marée : L’horizon s’incline.
   src(o1).rotate(vers(0, 0.5, 10)).out(o0)
 
   fonction houle(hauteur 0..2) : Soulève la surface de l’eau.
   src(o1).modulate(noise(hauteur), 0.2).out(o0)
 
-  Une ligne vide sépare deux fiches.
-  Ctrl + Entrée joue la fiche où se trouve le curseur.
+  Une ligne vide sépare deux correspondances.
+  Ctrl + Entrée joue la correspondance où se trouve le curseur.
 
 lexique
-  Ce que chaque fonction évoque. Le modèle s’en sert pour lire un vers.
+  Ce que chaque fonction évoque. Dans Live, le souffleur,
+  un modèle de langage, s’en sert pour lire un vers.
   Ctrl + Entrée montre ce que fait la fonction de la ligne.
 
 partout

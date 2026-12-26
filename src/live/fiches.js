@@ -1,4 +1,4 @@
-// Les fiches sont un texte. Un bloc commence par « mot : note », puis vient son geste.
+// Les correspondances, « fiches » dans le code et les fichiers, sont un texte. Un bloc commence par « mot : note », puis vient son geste.
 //   marée : L’horizon s’incline.
 //   src(o1).rotate(vers(0, 0.5, 10)).out(o0)
 // Une fonction de l’artiste se déclare de la même façon :
@@ -29,7 +29,7 @@ function decouper(texte) {
       bloc = { ligne: i + 1, mot: c[1].trim(), note: (c[2] ?? '').trim(), corps: '' }
       blocs.push(bloc)
     } else if (bloc) bloc.corps += ligne + '\n'
-    else if (ligne.trim()) erreurs.push('texte hors fiche : ' + ligne.trim().slice(0, 40))
+    else if (ligne.trim()) erreurs.push('texte hors correspondance : ' + ligne.trim().slice(0, 40))
     vide = !ligne.trim()
   }
   return { blocs, erreurs }

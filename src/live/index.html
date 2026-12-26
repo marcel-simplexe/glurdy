@@ -14,8 +14,8 @@
 <div id="scene"></div>
 <header>
   <nav aria-label="Écriture">
-    <button data-mode="vibe" title="Échap passe de l’un à l’autre">vibe</button>
-    <button data-mode="code" title="Échap passe de l’un à l’autre">code</button>
+    <button data-mode="vers" title="Échap passe de l’un à l’autre">vers</button>
+    <button data-mode="code" title="Échap passe de l’un à l’autre">geste</button>
     <button id="jouer" title="Ctrl + Entrée">▶ jouer</button>
   </nav>
   <nav aria-label="Scène">
@@ -25,15 +25,15 @@
   </nav>
 </header>
 <nav id="suite" aria-label="Plus" hidden>
-  <button data-mode="fiches">fiches</button>
-  <button id="modele">modèle</button>
+  <button data-mode="fiches">correspondances</button>
+  <button id="modele">souffleur</button>
   <button id="ouvrir">ouvrir</button>
   <button id="enregistrer">enregistrer</button>
-  <button id="session">garder la session</button>
+  <button id="session">garder la trace</button>
   <button id="aide">aide</button>
 </nav>
 <main>
-  <div id="vibe"></div>
+  <div id="vers"></div>
   <div id="code"></div>
   <div id="fiches"></div>
 </main>
@@ -45,21 +45,26 @@
 <article id="page" hidden tabindex="-1">
 <pre>glurdy {{version}}
 
-vibe
+vers
   Entrée          propose des gestes pour le vers
   Ctrl + ↑ ↓      choisit une proposition
   Ctrl + Entrée   joue la proposition choisie
   Une proposition se corrige en écrivant dedans.
-  « garder » en fait une fiche.
+  « garder » en fait une correspondance entre un mot et un geste.
 
-code
+geste
+  Le langage d’Hydra, libre, avec JavaScript.
   Ctrl + Entrée           joue la ligne
   Alt + Entrée            joue le bloc
   Ctrl + Maj + Entrée     joue tout, comme ▶ jouer
 
 partout
-  Échap               passe de vibe à code
+  Échap               passe du vers au geste
   Ctrl + Maj + H      cache ou montre le texte
+
+souffleur
+  Un modèle de langage, facultatif. Il propose des gestes,
+  il n’en joue aucun. À distance, Live dit ce qui part et à qui.
 
 son
   a.fft[0] à a.fft[3], comme dans Hydra
