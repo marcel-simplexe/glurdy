@@ -4,7 +4,7 @@ import { lexique as lexiqueDepart, lireLexique, montrer } from '../live/lexique.
 import { lireMotifs, ecrireMotifs, motifA, donneImage } from '../live/motifs.js'
 import { ecrireInstrument } from '../live/fichiers.js'
 import { ouvrirScene } from '../live/cadre.js'
-import { ouvrirSon } from '../live/son.js'
+import { brancherSon } from '../live/son.js'
 import { $, dire, ecrit, sauver, date, accueillirInstruments } from '../live/page.js'
 import { editeurCode, editeurTexte, ligneCourante, texteDe, remplacer } from '../live/ecriture.js'
 
@@ -66,14 +66,7 @@ addEventListener('keydown', e => {
   }
 }, true)
 
-const son = ouvrirSon(mesure => cadre.envoyer('son', { mesure }))
-$('son').onclick = async () => {
-  if (son.actif) son.arreter()
-  else {
-    try { await son.demarrer() } catch (e) { dire('micro indisponible : ' + e.message, { erreur: true }) }
-  }
-  $('son').setAttribute('aria-pressed', son.actif)
-}
+brancherSon(mesure => cadre.envoyer('son', { mesure }))
 
 // Le choix de moteur appartient à Live : Studio le conserve sans le changer.
 let moteur = 'aucun'

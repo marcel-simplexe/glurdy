@@ -163,8 +163,27 @@ export async function verifierLive(html, root, executablePath) {
     await joue('src(o1).rotate(a0(3)).out(o0)')
     const valeur = page.locator('.liaison')
     await valeur.waitFor()
+    const entend = () => page.waitForFunction(() => parseFloat(document.querySelector('.liaison').getAttribute('aria-valuenow')) > 0.2)
+    const source = async (nom, attendu) => {
+      await page.click('#son')
+      await voix.getByText(nom).click()
+      await dit(attendu)
+      await entend()
+    }
+    await source('Fake Audio Input 2', 'à l’écoute : Fake Audio Input 2')
     await page.click('#son')
-    await page.waitForFunction(() => parseFloat(document.querySelector('.liaison').getAttribute('aria-valuenow')) > 0.2)
+    assert.equal(await page.getAttribute('#son', 'aria-pressed'), 'false')
+    // Le son partagé (simulé) : l’image du partage est coupée ; quand la source s’arrête, Live le dit
+    await page.evaluate(() => {
+      const m = navigator.mediaDevices, vrai = m.getDisplayMedia.bind(m)
+      m.getDisplayMedia = async o => { const f = await vrai(o); window.partage = f.getTracks(); return f }
+    })
+    await source('onglet', 'à l’écoute')
+    assert.deepEqual(await page.evaluate(() => window.partage.map(p => p.kind + ' ' + p.readyState).sort()), ['audio live', 'video ended'])
+    await page.evaluate(() => window.partage.find(p => p.kind === 'audio').dispatchEvent(new Event('ended')))
+    await dit('s’est arrêtée')
+    assert.equal(await page.getAttribute('#son', 'aria-pressed'), 'false')
+    await source('Fake Audio Input 1', 'à l’écoute')
     const boite = await valeur.boundingBox()
     await page.mouse.move(boite.x + 20, boite.y + 10)
     await page.mouse.down()

@@ -8,7 +8,7 @@ import { ecrireInstrument, ecrireSession } from './fichiers.js'
 import { avecVers, deplier as deplierMotif } from './texte.js'
 import { ouvrirScene } from './cadre.js'
 import { $, dire, bouton, ecrit, sauver, date, accueillirInstruments } from './page.js'
-import { ouvrirSon } from './son.js'
+import { brancherSon } from './son.js'
 import * as moteurs from './moteurs.js'
 import { editeurPoeme, editeurCode, editeurMotif, texteDe, remplacer } from './ecriture.js'
 
@@ -201,15 +201,7 @@ function modifier() {
 }
 
 // ——— Son, prendre et rendre
-const son = ouvrirSon(mesure => envoyer('son', { mesure }))
-$('son').onclick = async () => {
-  if (son.actif) son.arreter()
-  else {
-    try { await son.demarrer() } catch (e) { dire('micro indisponible : ' + e.message, { erreur: true }) }
-  }
-  $('son').setAttribute('aria-pressed', son.actif)
-  noter('son', { actif: son.actif })
-}
+brancherSon(mesure => envoyer('son', { mesure }), actif => noter('son', { actif }))
 const affichees = new Map()
 const limites = nom => {
   const [f, quoi] = nom.split('.')

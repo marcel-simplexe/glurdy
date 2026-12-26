@@ -49,7 +49,7 @@ export function recevoirCaptures(canal) {
     canal.postMessage({ t, id, ...reste })
   })
   async function capter(ecran, { video = true, audio } = {}) {
-    if (!video) throw Error(audio ? 'le micro s’ouvre avec « son »' : 'rien à capter')
+    if (!video) throw Error(audio ? 'le son s’ouvre avec « son »' : 'rien à capter')
     const cle = ecran + JSON.stringify(video)
     // Rejouer la même ligne ne rouvre pas la caméra.
     let source = ouvertes.get(cle)
