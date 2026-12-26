@@ -59,6 +59,23 @@ Un fichier de plus d’un gigaoctet [y tient aussi](#live-010). Restent à véri
 - **Le sens reste faible.** Pour « la nuit ralentit », sept essais ont donné trois gestes différents. Deux recopient la fiche « nuit » en y ajoutant un effet, un reprend un exemple de la consigne. Aucun ne parle de lenteur.
 - La consigne complète demandait 74 s de lecture. Elle est réduite pour ce moteur, dont la grammaire impose déjà les réglages.
 
+### Ce que Live garde d’Hydra
+
+Mêmes scripts joués dans `hydra-synth` 1.4.0 seul, puis dans Live. Chromium 143, rendu logiciel, caméra, écran, micro et réseau simulés. L’essai porte sur la réponse de chaque possibilité, pas sur la vitesse ni sur l’égalité des images.
+
+| Possibilité | Hydra seul | Live |
+|---|---|---|
+| 52 fonctions visuelles | 51, `sum` échoue | 51, `sum` échoue |
+| 4 sorties, `render`, retour d’image, tableaux et leurs rythmes, `speed`, `bpm`, `fps`, `time`, `update`, `afterUpdate`, `hush`, `setResolution` | oui | oui |
+| `setFunction`, `loadScript`, modules, `fetch`, `WebSocket`, `Worker`, éléments de page | oui | oui |
+| `initImage`, `initVideo`, `initCanvas`, `init`, `mouse` | oui | oui |
+| `a.fft` et réglages, `a.onBeat`, `a.show` | oui | oui |
+| `initCam`, `initScreen`, `screencap`, `vidRecorder`, clavier | oui | **non au premier essai**, oui après correction |
+| `localStorage` | oui | non, le cadre isolé l’interdit |
+| MIDI | non conclu, accès refusé par le navigateur d’essai | non conclu |
+
+Non repris de l’éditeur en ligne d’Hydra, qui les ajoute à `hydra-synth` : l’enveloppe `P5` et l’échange d’images entre navigateurs, `pb` et `initStream`. Les extensions réelles de la communauté n’ont pas été essayées.
+
 ### Le lexique avec le petit modèle
 
 Même poste, même modèle, cinq vers inventés, deux gestes par vers, sans puis avec le [lexique de départ](../src/live/lexique.js), sans fiches. Hors de Live, avec sa consigne et sa grammaire. **Dix gestes par cas : trop peu pour conclure.**
