@@ -72,6 +72,8 @@ Même poste, même modèle, cinq vers inventés, deux gestes par vers, sans puis
 
 Le petit modèle copie un peu moins, mais suit rarement le lexique. « Un cœur bat sous la neige » n’a pas donné `modulateScale : respirer, cœur`, ni « la foule crie d’un coup » `repeat : foule`. La mise en route est trois fois plus longue sur processeur. Aucun modèle plus grand n’a été essayé.
 
+**Studio**, même poste, micro non essayé dans Studio : les trois textes s’essaient, chaque ligne du lexique de départ se joue sans erreur, et un instrument enregistré dans Studio s’ouvre et se joue dans Live, puis se rouvre dans Studio. Que chaque démonstration fasse bien voir la fonction reste à juger à l’œil.
+
 Non essayés : le téléchargement complet par Live, la carte graphique, Ollama, LM Studio et un service distant réels, Firefox, Edge et Safari, un vrai micro, deux écrans, la fluidité.
 
 ## Bancs conservés

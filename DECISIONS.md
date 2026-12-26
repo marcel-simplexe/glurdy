@@ -32,7 +32,7 @@ Elles priment sur tous les documents antérieurs.
 
 ### Premier live.html
 
-Il contient : vers, propositions, Jouer, code direct, édition des fiches, fenêtre de projection, réaction au son, prendre et rendre une valeur pilotée par le son, journal de session exportable. Rien d’autre n’est promis. Tant que Studio n’existe pas, il s’ouvre sur un instrument standard intégré.
+Il contient : vers, propositions, Jouer, code direct, édition des fiches, fenêtre de projection, réaction au son, prendre et rendre une valeur pilotée par le son, journal de session exportable. Rien d’autre n’est promis. Il s’ouvre sur un instrument standard intégré, jusqu’à l’ouverture d’un autre.
 
 ### Choix de construction, à juger en jouant
 
@@ -44,7 +44,8 @@ Pris pendant la construction, sans avis du créateur du logiciel. Ils se changen
 | Prendre et rendre | Glisser sur la valeur affichée, ou les flèches du clavier. Retour au son en 1,5 seconde. Répond provisoirement à la question 5. |
 | Propositions | Les fiches dont le mot est dans le vers, puis jusqu’à quatre gestes du modèle, affichés un par un. |
 | Envoi au modèle | Entrée soumet le vers. Partent : ce vers, le mot et le code des fiches reconnues, le lexique et la liste des fonctions. Ne partent pas : les notes, le reste du poème. En distant, le destinataire reste affiché dans « modèle ». |
-| Lexique | Tant que Studio n’existe pas, Live emploie celui de départ, ou celui de l’instrument ouvert. Il oriente le modèle sans changer ce qui lui est permis. |
+| Studio | Trois textes sur l’image : scène de départ, fiches, lexique. Chacun s’essaie avec Ctrl + Entrée. Sur une ligne du lexique, Studio montre ce que fait la fonction. |
+| Lexique | Live emploie celui de l’instrument ouvert, ou celui de départ. Il oriente le modèle sans changer ce qui lui est permis. |
 | Changer de moteur | Possible à tout moment. En cas de panne, les fiches et le code continuent. |
 | Geste joué | Il remplace le précédent dans le code, sous la ligne `// geste`. |
 | Moteur du navigateur | Qwen2.5-Coder 1.5B par `@wllama/wllama` 4.1.0, sur la carte graphique si le navigateur le permet. |

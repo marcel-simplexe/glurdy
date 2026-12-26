@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Le cadre de la scène hérite de cette politique : elle doit donc permettre le code de l’artiste
+     et ses bibliothèques. Live se restreint ensuite lui-même, une fois la scène ouverte (main.js). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src {{empreintes}} 'unsafe-eval' blob: https:; worker-src blob:; style-src 'unsafe-inline'; img-src https: http: data: blob:; media-src https: http: data: blob:; font-src https: data:; connect-src https: data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glurdy studio {{version}}</title>
+<style>{{style}}</style>
+</head>
+<body>
+<div id="scene"></div>
+<header>
+  <nav aria-label="Écriture">
+    <button data-mode="scene-depart" title="Échap passe au texte suivant">scène</button>
+    <button data-mode="fiches" title="Échap passe au texte suivant">fiches</button>
+    <button data-mode="lexique" title="Échap passe au texte suivant">lexique</button>
+    <button id="jouer" title="Ctrl + Entrée">▶ jouer</button>
+  </nav>
+  <nav aria-label="Instrument">
+    <button id="son" aria-pressed="false">son</button>
+    <button id="ouvrir">ouvrir</button>
+    <button id="enregistrer">enregistrer</button>
+    <button id="aide">aide</button>
+  </nav>
+</header>
+<main>
+  <div id="scene-depart"></div>
+  <div id="fiches"></div>
+  <div id="lexique"></div>
+</main>
+<footer><p id="voix" role="status"></p></footer>
+<article id="page" hidden tabindex="-1">
+<pre>glurdy studio {{version}}
+
+Préparer son instrument, l’enregistrer, puis l’ouvrir dans Live.
+
+scène
+  Ce qui joue à l’ouverture. L’image vit dans o1, les gestes la transforment.
+  Ctrl + Entrée           joue la ligne
+  Alt + Entrée            joue le bloc
+  Ctrl + Maj + Entrée     joue tout, comme ▶ jouer
+
+fiches
+  marée : L’horizon s’incline.
+  src(o1).rotate(vers(0, 0.5, 10)).out(o0)
+
+  fonction houle(hauteur 0..2) : Soulève la surface de l’eau.
+  src(o1).modulate(noise(hauteur), 0.2).out(o0)
+
+  Une ligne vide sépare deux fiches.
+  Ctrl + Entrée joue la fiche où se trouve le curseur.
+
+lexique
+  Ce que chaque fonction évoque. Le modèle s’en sert pour lire un vers.
+  Ctrl + Entrée montre ce que fait la fonction de la ligne.
+
+partout
+  Échap                   passe au texte suivant
+  Ctrl + Maj + H          cache ou montre le texte
+
+Hydra, © Olivia Jack et ses contributeurs, AGPL version 3.
+glurdy est sous AGPL, version 3 ou ultérieure.
+Code source : github.com/marcel-simplexe/glurdy
+
+———
+
+{{notices}}</pre>
+</article>
+<script>{{script}}</script>
+</body>
+</html>

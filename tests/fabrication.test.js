@@ -40,7 +40,7 @@ test('un dossier de src donne un HTML, sans sortie partielle en cas d’échec',
   const cwd = sources(t)
   cpSync(cwd + '/src/temoin', cwd + '/src/autre', { recursive: true })
   assert.equal(run('build', cwd).status, 0)
-  assert.deepEqual(readdirSync(cwd + '/dist'), ['autre.html', 'live.html', 'temoin.html'])
+  assert.deepEqual(readdirSync(cwd + '/dist'), ['autre.html', 'live.html', 'studio.html', 'temoin.html'])
   rmSync(cwd + '/dist', { recursive: true })
   rmSync(cwd + '/src/temoin/check.js')
   assert.equal(run('build', cwd).status, 1)

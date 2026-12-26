@@ -6,18 +6,19 @@ Glurdy est un instrument de livecoding visuel et poétique dans la continuité d
 
 ## État réel
 
-**Un premier `live.html` se joue**, en version 0.1.0. Il a passé des contrôles automatiques dans un seul navigateur, avec un micro simulé et un rendu sans carte graphique. Il n’a encore été ni essayé sur scène, ni jugé par une ou un artiste. Studio et Archives n’existent pas.
+**Un premier `studio.html` prépare un instrument, un premier `live.html` le joue**, en version 0.1.0. Ils ont passé des contrôles automatiques dans un seul navigateur, avec un micro simulé et un rendu sans carte graphique. Ils n’ont encore été ni essayés sur scène, ni jugés par une ou un artiste. Archives n’existe pas.
 
 Le dépôt contient :
 
 - `live.html`, dont le [contenu est fixé](DECISIONS.md#premier-livehtml) ;
+- `studio.html`, où s’écrivent la scène de départ, les fiches et le lexique ;
 - une page témoin, qui vérifie la chaîne de fabrication d’un HTML autonome. Ce n’est pas une version de Glurdy ;
 - des [essais](essais/RESULTATS.md) sur le moteur d’image et sur l’interprétation d’un vers ;
 - les documents qui cadrent la suite.
 
 ## Prochaine étape
 
-Essayer `live.html` sur un vrai poste, avec du son et un second écran, puis corriger. Les [questions ouvertes](DECISIONS.md#questions-ouvertes) listent ce que cet essai peut trancher.
+Essayer Studio et Live sur un vrai poste, avec du son et un second écran, puis corriger. Les [questions ouvertes](DECISIONS.md#questions-ouvertes) listent ce que cet essai peut trancher.
 
 ## Usage
 
@@ -27,10 +28,14 @@ Sous Linux x86-64, avec la version de Node indiquée dans `.node-version`, depui
 ./scripts/prepare   # contrôle les sources, installe les outils de test
 ./scripts/build     # fabrique un HTML par dossier de src/
 ./scripts/test      # contrôle la fabrication, le langage, les fichiers et les documents
-./scripts/verify    # joue live.html et la page témoin dans un navigateur
+./scripts/verify    # joue Studio, Live et la page témoin dans un navigateur
 ```
 
-**Pour jouer** : ouvrir `dist/live.html` par un double-clic, écrire un vers comme « La marée monte dans la nuit », puis Entrée et Ctrl + Entrée. Le reste est dans « plus », puis « aide ». L’intégration continue lance les mêmes commandes sur chaque demande de fusion et joint le résultat. Les bancs d’essai lourds se lancent à part, selon leur propre notice.
+**Pour jouer** : ouvrir `dist/live.html` par un double-clic, écrire un vers comme « La marée monte dans la nuit », puis Entrée et Ctrl + Entrée. Le reste est dans « plus », puis « aide ».
+
+**Pour préparer** : ouvrir `dist/studio.html`, écrire, essayer avec Ctrl + Entrée, enregistrer, puis ouvrir le fichier `.glurdy` dans Live.
+
+L’intégration continue lance les mêmes commandes sur chaque demande de fusion et joint le résultat. Les bancs d’essai lourds se lancent à part, selon leur propre notice.
 
 ## Où trouver quoi
 

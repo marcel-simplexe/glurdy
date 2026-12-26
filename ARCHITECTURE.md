@@ -1,6 +1,6 @@
 # Architecture
 
-Ce document décrit la cible. `live.html` existe en première version, Studio et Archives restent à construire. Les choix viennent de [DECISIONS.md](DECISIONS.md). Ce qui est marqué *(proposé)* est une piste de rédaction, à confirmer en construisant.
+Ce document décrit la cible. `studio.html` et `live.html` existent en première version, Archives reste à construire. Studio ne gère pas encore les matières. Les choix viennent de [DECISIONS.md](DECISIONS.md). Ce qui est marqué *(proposé)* est une piste de rédaction, à confirmer en construisant.
 
 ## Trois fichiers
 
@@ -18,7 +18,7 @@ Chaque HTML est autonome : Hydra et les bibliothèques de Glurdy sont dedans, et
 
 Les poids des modèles ne sont pas dans les HTML. Une dépendance que l’artiste charge lui-même, par exemple avec `loadScript(url)`, n’est disponible hors ligne que s’il l’a préparée.
 
-La fabrication assemble chaque dossier de `src/` en un HTML du même nom dans `dist/`. `src/live/` donne Live, `src/temoin/` une page qui vérifie la chaîne. Les notices des bibliothèques sont dans le HTML, sous « aide ».
+La fabrication assemble chaque dossier de `src/` en un HTML du même nom dans `dist/`. `src/live/` donne Live, `src/studio/` donne Studio, qui reprend de Live la scène isolée, les éditeurs et les fichiers, `src/temoin/` une page qui vérifie la chaîne. Les notices des bibliothèques sont dans le HTML, sous « aide ».
 
 ## Dans live.html
 

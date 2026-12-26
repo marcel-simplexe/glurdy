@@ -1,34 +1,19 @@
-import codeScene from 'glurdy:scene'
 import version from 'glurdy:version'
 import { scene, repos, fiches as standard } from './standard.js'
 import { lexique as lexiqueDepart, lireLexique } from './lexique.js'
 import { bornes } from './bornes.js'
 import { verifier } from './langage.js'
 import { lireFiches, ecrireFiches, trouver } from './fiches.js'
-import { ecrireInstrument, lireInstrument, ecrireSession } from './fichiers.js'
+import { ecrireInstrument, ecrireSession } from './fichiers.js'
+import { ouvrirScene } from './cadre.js'
+import { $, dire, bouton, ecrit, sauver, date, accueillirInstruments } from './page.js'
 import { ouvrirSon } from './son.js'
 import * as moteurs from './moteurs.js'
-import { editeurPoeme, editeurCode, editeurFiches, editeurGeste, texteDe, remplacer } from './ecriture.js'
+import { editeurPoeme, editeurCode, editeurTexte, editeurGeste, texteDe, remplacer } from './ecriture.js'
 
-const $ = id => document.getElementById(id)
-const PROPOSITIONS = 4, ESSAIS = 7, TAILLE_MAX = 20 * 1024 * 1024
+const PROPOSITIONS = 4, ESSAIS = 7
 const MARQUE = '// geste'
 
-// ——— Voix : la seule ligne par laquelle Live parle
-let silence
-function dire(texte, { erreur = false, choix = [], reste = false } = {}) {
-  clearTimeout(silence)
-  const voix = $('voix')
-  voix.className = erreur ? 'erreur' : ''
-  voix.replaceChildren(texte, ...choix.map(([mot, action]) => bouton(mot, action)))
-  if (texte && !reste && !choix.length) silence = setTimeout(() => dire(''), erreur ? 12000 : 5000)
-}
-function bouton(mot, action) {
-  const b = document.createElement('button')
-  b.textContent = mot
-  b.onclick = action
-  return b
-}
 // Une question à la fois, sur une ligne. Échap abandonne.
 function demander(question, { secret = false, valeur = '' } = {}) {
   dire(question, { reste: true })
@@ -64,63 +49,30 @@ const noter = (quoi, details = {}) => journal.push({ ms: Math.round(performance.
 addEventListener('beforeunload', e => { if (journal.length > garde) e.preventDefault() })
 
 // ——— Scène isolée
-const canal = new MessageChannel()
-const cadre = document.createElement('iframe')
-cadre.title = 'Scène'
-cadre.tabIndex = -1
-cadre.setAttribute('sandbox', 'allow-scripts')
-cadre.allow = 'camera *; display-capture *; autoplay *'
-cadre.srcdoc = '<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#000}canvas{width:100%;height:100%;display:block}</style><canvas></canvas><script>' + codeScene + '</' + 'script>'
-cadre.onload = () => {
-  cadre.onload = null
-  cadre.contentWindow.postMessage('scene', '*', [canal.port2])
-  // La scène a hérité de la politique large. Live n’en a plus besoin pour lui-même.
-  const stricte = document.createElement('meta')
-  stricte.httpEquiv = 'Content-Security-Policy'
-  stricte.content = "script-src 'wasm-unsafe-eval' blob:; img-src 'none'; media-src 'none'"
-  document.head.append(stricte)
-}
-$('scene').append(cadre)
-const attentes = new Map()
-let numero = 0
-const envoyer = (t, reste) => canal.port1.postMessage({ t, ...reste })
-canal.port1.onmessage = ({ data }) => {
-  if (data.t === 'pret') jouer(scene + '\n' + repos, { origine: 'ouverture' })
-  else if (data.t === 'resultat') { attentes.get(data.id)?.(data); attentes.delete(data.id) }
-  else if (data.t === 'erreur') { dire(String(data.message), { erreur: true }); noter('erreur', { message: String(data.message) }) }
-  else if (data.t === 'liaisons') montrerLiaisons(data.liste)
-  else if (data.t === 'image') projeterImage(data.bitmap)
-}
-addEventListener('pointermove', e => {
-  document.body.classList.remove('ecrit')
-  envoyer('souris', { x: e.clientX, y: e.clientY, boutons: e.buttons })
+const { envoyer, jouer: jouerScene } = ouvrirScene($('scene'), {
+  pret: () => jouer(scene + '\n' + repos, { origine: 'ouverture' }),
+  erreur: ({ message }) => { dire(String(message), { erreur: true }); noter('erreur', { message: String(message) }) },
+  liaisons: ({ liste }) => montrerLiaisons(liste),
+  image: ({ bitmap }) => projeterImage(bitmap)
 })
 
 async function jouer(code, { origine, vers, ajuste }) {
   if (!code.trim()) return false
-  const id = ++numero
-  const { fonctions } = lireFiches(texteDe(fiches))
-  const retour = new Promise(ok => attentes.set(id, ok))
-  envoyer('jouer', { id, code, fonctions })
-  const { ok, erreur } = await retour
+  const { ok, erreur } = await jouerScene(code, lireFiches(texteDe(fiches)).fonctions)
   noter('jouer', { origine, vers, modifiee: ajuste, code, reussi: ok, erreur })
   if (!ok) dire(erreur, { erreur: true })
   else if ($('voix').className === 'erreur') dire('')
-  if (ok) {
-    document.querySelector('main').animate([{ filter: 'invert(1)' }, { filter: 'none' }], { duration: 180 })
-  }
   return ok
 }
 
 // ——— Écriture
-const ecrit = () => document.body.classList.add('ecrit')
 const code = editeurCode($('code'), scene + '\n\n' + MARQUE + '\n' + repos + '\n', {
   ligne: c => { jouer(c, { origine: 'code' }) },
   bloc: c => { jouer(c, { origine: 'code' }) },
   tout: () => { jouer(texteDe(code), { origine: 'code' }) },
   change: ecrit
 })
-const fiches = editeurFiches($('fiches'), ecrireFiches(standard), ecrit)
+const fiches = editeurTexte($('fiches'), ecrireFiches(standard), { nom: 'Fiches', change: ecrit })
 let lexique = lexiqueDepart // écrit dans Studio, jamais montré ici
 const sens = () => lireLexique(lexique).entrees
 const poeme = editeurPoeme($('vibe'), { soumettre, jouer: jouerChoisie, choisir, change: ecrit })
@@ -446,15 +398,6 @@ async function choisirHttp(quelle, connue) {
 // ——— Fichiers
 const instrument = () => ecrireInstrument({ code: texteDe(code), fiches: texteDe(fiches), lexique, moteur: sorte })
 let instrumentDepart = instrument()
-function sauver(nom, contenu, type) {
-  const url = URL.createObjectURL(new Blob([contenu], { type }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = nom
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 10000)
-}
-const date = () => new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', 'h')
 $('enregistrer').onclick = () => { deplier(false); sauver('instrument-' + date() + '.glurdy', instrument(), 'application/json') }
 $('session').onclick = () => {
   deplier(false)
@@ -462,33 +405,15 @@ $('session').onclick = () => {
   garde = journal.length
   dire('la session contient le poème et le code, en clair')
 }
-async function ouvrir(fichier) {
-  try {
-    if (fichier.size > TAILLE_MAX) throw Error('fichier trop lourd')
-    const lu = lireInstrument(await fichier.text())
-    remplacer(code, lu.code)
-    remplacer(fiches, lu.fiches)
-    lexique = lu.lexique
-    instrumentDepart = instrument()
-    noter('instrument', { nom: fichier.name })
-    passer('code')
-    dire('instrument ouvert, rien n’est joué')
-  } catch (e) { dire(e.message, { erreur: true }) }
-}
-$('ouvrir').onclick = () => {
+accueillirInstruments((lu, nom) => {
+  remplacer(code, lu.code)
+  remplacer(fiches, lu.fiches)
+  lexique = lu.lexique
+  instrumentDepart = instrument()
+  noter('instrument', { nom })
   deplier(false)
-  const choix = document.createElement('input')
-  choix.type = 'file'
-  choix.accept = '.glurdy'
-  choix.onchange = () => choix.files[0] && ouvrir(choix.files[0])
-  choix.click()
-}
-addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files')) e.preventDefault() })
-addEventListener('drop', e => {
-  if (!e.dataTransfer.files.length) return
-  e.preventDefault()
-  ouvrir(e.dataTransfer.files[0])
-}, true)
+  passer('code')
+})
 
 // ——— Reste de l’interface
 function deplier(oui) { $('suite').hidden = !oui; $('plus').setAttribute('aria-expanded', oui) }

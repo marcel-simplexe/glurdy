@@ -19,6 +19,23 @@ export function lireLexique(texte) {
   return { entrees, erreurs }
 }
 
+// Montre ce que fait la fonction d’une ligne du lexique, sur la scène en cours.
+export function montrer(ligne) {
+  const { entrees: [e] } = lireLexique(ligne)
+  if (!e) return ''
+  const fin = '.out(o0)'
+  if (e.nom === 'vers') return 'src(o1).rotate(vers(0, 1, ' + (e.precision.match(/[\d.]+/g)?.at(-1) ?? 4) + '))' + fin
+  if (e.nom === 'son') return 'src(o1).scale(son(0, 1, 2))' + fin
+  if (e.nom === 'src') return 'src(o1)' + fin
+  const { entree, args } = bornes[e.nom]
+  // Le premier réglage va d’une borne à l’autre ; les autres gardent leur valeur d’Hydra.
+  const mobile = args.find(p => p.min < p.max)
+  const valeurs = mobile ? args.slice(0, args.indexOf(mobile) + 1).map(p => p === mobile ? 'vers(' + p.min + ', ' + p.max + ', 5)' : p.min) : []
+  if (entree) valeurs.unshift(['layer', 'mask'].includes(e.nom) ? 'shape(4, 0.4, 0.1).luma(0.2)' : 'noise(4)')
+  const appel = e.nom + '(' + valeurs.join(', ') + ')'
+  return (['noise', 'voronoi', 'osc', 'shape', 'gradient', 'solid', 'prev'].includes(e.nom) ? '' : 'src(o1).') + appel + fin
+}
+
 // Dans un instrument de version 2, le lexique était mêlé aux fiches, en blocs titrés.
 export function separer(texte) {
   const fiches = [], lexique = []

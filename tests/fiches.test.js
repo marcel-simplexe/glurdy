@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { unzipSync, strFromU8 } from 'fflate'
-import { lireFiches, ecrireFiches, trouver } from '../src/live/fiches.js'
+import { lireFiches, ecrireFiches, trouver, gesteA } from '../src/live/fiches.js'
 import { ecrireInstrument, lireInstrument, ecrireSession } from '../src/live/fichiers.js'
-import { lexique, lireLexique, separer } from '../src/live/lexique.js'
+import { lexique, lireLexique, separer, montrer } from '../src/live/lexique.js'
 import { bornes } from '../src/live/bornes.js'
-import { consigne } from '../src/live/langage.js'
+import { consigne, verifier } from '../src/live/langage.js'
 import { fiches } from '../src/live/standard.js'
 
 test('les fiches s’écrivent et se relisent sans perte', () => {
@@ -62,4 +62,14 @@ test('un autre lexique remplace celui de départ', () => {
   assert.deepEqual(entrees, [{ nom: 'pixelate', precision: '', sens: 'neige' }])
   assert(!consigne([], true, entrees).includes('oubli'))
   assert.deepEqual(separer('mer : x\nosc().out()\n'), { fiches: 'mer : x\nosc().out()\n', lexique: '' })
+})
+
+test('Studio trouve le geste sous le curseur et montre chaque fonction du lexique', () => {
+  const texte = 'mer : note\nosc().out()\n\nfonction houle(h 0..2, v -1..1) : x\nosc(h).out(o0)\n'
+  assert.equal(gesteA(texte, 1), 'osc().out()')
+  assert.equal(gesteA(texte, 5), 'houle(1, 0)')
+  assert.equal(gesteA('', 1), '')
+  const lignes = lexique.split('\n').filter(l => l.includes(' : '))
+  for (const ligne of lignes) verifier(montrer(ligne))
+  assert.equal(montrer('lexique du temps'), '')
 })

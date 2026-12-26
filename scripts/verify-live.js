@@ -11,6 +11,36 @@ const CLE = 'cle-de-controle-7f3a'
 const REPONSES = ['fetch(1).out(o0)', '```js\nsrc(o1).kaleid(5).out(o0)\n```', 'src(o1).rotate(99).out(o0)',
   'src(o1).rotate(son(0, -1, 1)).out(o0)', 'src(o1).invert(1).out(o0)', 'src(o1).pixelate(8, 8).out(o0)']
 
+export const OPTIONS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
+  '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
+
+// Attend que la couleur au milieu d’une page de 640 × 360 convienne.
+export async function attendre(page, attendu) {
+  let vu
+  for (let i = 0; i < 40; i++) {
+    const png = (await page.screenshot()).toString('base64')
+    vu = await page.evaluate(async b64 => {
+      const image = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))]))
+      const c = new OffscreenCanvas(image.width, image.height).getContext('2d')
+      c.drawImage(image, 0, 0)
+      return [...c.getImageData(320, 240, 1, 1).data].slice(0, 3)
+    }, png)
+    if (attendu(vu)) return
+    await page.waitForTimeout(100)
+  }
+  assert.fail('image inattendue ' + vu)
+}
+
+// Remplace un texte entier comme le ferait un collage.
+export async function coller(page, texte) {
+  await page.keyboard.press('Control+a')
+  await page.evaluate(texte => {
+    const clipboardData = new DataTransfer()
+    clipboardData.setData('text/plain', texte)
+    document.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }))
+  }, texte)
+}
+
 export async function verifierLive(html, root, executablePath) {
   const recues = []
   const service = createServer((q, r) => {
@@ -29,8 +59,7 @@ export async function verifierLive(html, root, executablePath) {
   const file = root + '/live seul.html'
   writeFileSync(file, html)
   const url = pathToFileURL(file).href
-  const browser = await chromium.launch({ executablePath, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-    '--ignore-gpu-blocklist', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] })
+  const browser = await chromium.launch({ executablePath, args: OPTIONS })
   try {
     const page = await browser.newPage({ viewport: { width: 640, height: 360 } })
     page.setDefaultTimeout(8000)
@@ -42,25 +71,11 @@ export async function verifierLive(html, root, executablePath) {
     const dit = motif => page.waitForFunction(m => new RegExp(m).test(document.querySelector('#voix').textContent), motif)
     const joue = async (code, touches = 'Control+Shift+Enter') => {
       await page.click('[data-mode=code]')
-      await page.keyboard.press('Control+a')
-      await page.evaluate(texte => {
-        const clipboardData = new DataTransfer()
-        clipboardData.setData('text/plain', texte)
-        document.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }))
-      }, code)
+      await coller(page, code)
       assert.equal((await page.locator('#code .cm-line').allTextContents()).join('\n'), code, 'saisie')
       await page.keyboard.press(touches)
     }
     const scene = () => page.frames()[1]
-    const centre = async () => {
-      const png = (await page.screenshot()).toString('base64')
-      return page.evaluate(async b64 => {
-        const image = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))]))
-        const c = new OffscreenCanvas(image.width, image.height).getContext('2d')
-        c.drawImage(image, 0, 0)
-        return [...c.getImageData(320, 240, 1, 1).data].slice(0, 3)
-      }, png)
-    }
 
     await page.route('https://exemple.test/**', r => r.request().url().endsWith('/lib.js')
       ? r.fulfill({ contentType: 'text/javascript', body: 'window.lib = 0.5' }) : r.abort())
@@ -68,11 +83,7 @@ export async function verifierLive(html, root, executablePath) {
     // Ouverture hors réseau, sur l’instrument standard
     await page.goto(url)
     await page.waitForFunction(() => document.querySelector('iframe') && document.querySelector('#vibe .cm-content'))
-    const image = async attendu => {
-      let vu
-      for (let i = 0; i < 40; i++) { vu = await centre(); if (attendu(vu)) return; await page.waitForTimeout(100) }
-      assert.fail('image inattendue ' + vu)
-    }
+    const image = attendu => attendre(page, attendu)
     await image(c => c.some(v => v > 20))
     assert.match(await page.title(), /^glurdy \d/)
 

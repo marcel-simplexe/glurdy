@@ -17,7 +17,8 @@ export function sources(page) {
     return text
   }
   const html = lire('index.html')
-  const style = lire('style.css')
+  // Une page peut reprendre l’allure d’une autre avec {{style live}}.
+  const style = lire('style.css').replace(/\{\{style (\w+)\}\}/, (_, autre) => readFileSync('src/' + autre + '/style.css', 'utf8').replaceAll('\r\n', '\n'))
   const code = lire(script)
   // Les adresses permises par la politique de sécurité de la page sont les seules admises.
   const politique = html.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)?.[0]
@@ -41,7 +42,7 @@ async function regrouper({ dir }) {
     const nom = input.match(/node_modules\/((?:@[^/]+\/)?[^/]+)\//)?.[1]
     if (nom) paquets.add(nom)
   })
-  const scene = await build({ ...options, entryPoints: [dir + 'scene.js'] })
+  const scene = await build({ ...options, entryPoints: ['src/live/scene.js'] })
   noter(scene.metafile)
   const codeScene = inserable(scene.outputFiles[0].text)
   const wasm = resolve('node_modules/@wllama/wllama/esm/wasm/wllama.wasm')

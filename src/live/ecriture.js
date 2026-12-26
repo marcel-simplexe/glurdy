@@ -43,9 +43,10 @@ export function editeurCode(parent, doc, { ligne, bloc, tout, change }) {
     touches([['Mod-Enter', v => ligne(v.state.doc.lineAt(v.state.selection.main.head).text)],
       ['Alt-Enter', v => bloc(blocCourant(v))], ['Mod-Shift-Enter', tout]])], change)
 }
-export function editeurFiches(parent, doc, change) {
-  return creer(parent, doc, [...commun('Fiches'), javascript(), couleurs], change)
+export function editeurTexte(parent, doc, { nom, change, jouer }) {
+  return creer(parent, doc, [...commun(nom), javascript(), couleurs, touches(jouer ? [['Mod-Enter', () => { jouer() }]] : [])], change)
 }
+export const ligneCourante = ({ state }) => state.doc.lineAt(state.selection.main.head).number
 function blocCourant({ state }) {
   let a = state.doc.lineAt(state.selection.main.head).number, b = a
   while (a > 1 && state.doc.line(a - 1).text.trim()) a--

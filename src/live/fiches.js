@@ -10,10 +10,10 @@ const FONCTION = /^fonction\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)\s*:\s*(.*)$/
 const FICHE = /^([^\s():;=.{}?][^():;=.{}?]*?)\s+:(?:\s+(.*))?$/
 const RESERVES = ['src', 'out', 'vers', 'son', 'o0', 'o1', 'o2', 'o3', ...Object.keys(bornes)]
 
-export function lireFiches(texte) {
-  const fiches = [], fonctions = [], erreurs = []
+function decouper(texte) {
+  const blocs = [], erreurs = []
   let bloc = null, vide = true
-  for (const ligne of texte.replaceAll('\r\n', '\n').split('\n')) {
+  for (const [i, ligne] of texte.replaceAll('\r\n', '\n').split('\n').entries()) {
     const f = vide && ligne.match(FONCTION), c = vide && !f && ligne.match(FICHE)
     if (f) {
       const parametres = f[2].split(',').map(s => s.trim()).filter(Boolean).map(s => {
@@ -23,20 +23,34 @@ export function lireFiches(texte) {
         return p
       }).filter(Boolean)
       if (RESERVES.includes(f[1])) erreurs.push(f[1] + ' est déjà un nom d’Hydra ou de Glurdy')
-      bloc = { nom: f[1], parametres, description: f[3].trim(), corps: '' }
-      fonctions.push(bloc)
+      bloc = { ligne: i + 1, nom: f[1], parametres, description: f[3].trim(), corps: '' }
+      blocs.push(bloc)
     } else if (c) {
-      bloc = { mot: c[1].trim(), note: (c[2] ?? '').trim(), corps: '' }
-      fiches.push(bloc)
+      bloc = { ligne: i + 1, mot: c[1].trim(), note: (c[2] ?? '').trim(), corps: '' }
+      blocs.push(bloc)
     } else if (bloc) bloc.corps += ligne + '\n'
     else if (ligne.trim()) erreurs.push('texte hors fiche : ' + ligne.trim().slice(0, 40))
     vide = !ligne.trim()
   }
+  return { blocs, erreurs }
+}
+const enFiche = ({ mot, note, corps }) => ({ mot, note, code: corps.trim() })
+const enFonction = ({ nom, parametres, description, corps }) => ({ nom, parametres, description, corps: corps.trim() })
+
+export function lireFiches(texte) {
+  const { blocs, erreurs } = decouper(texte)
   return {
-    fiches: fiches.map(({ mot, note, corps }) => ({ mot, note, code: corps.trim() })).filter(f => f.code),
-    fonctions: fonctions.map(f => ({ ...f, corps: f.corps.trim() })).filter(f => f.corps && !RESERVES.includes(f.nom)),
+    fiches: blocs.filter(b => b.mot).map(enFiche).filter(f => f.code),
+    fonctions: blocs.filter(b => b.nom).map(enFonction).filter(f => f.corps && !RESERVES.includes(f.nom)),
     erreurs
   }
+}
+
+// Le geste de la fiche où se trouve le curseur. Une fonction s’essaie au milieu de ses bornes.
+export function gesteA(texte, ligne) {
+  const bloc = decouper(texte).blocs.findLast(b => b.ligne <= ligne)
+  if (!bloc?.corps.trim()) return ''
+  return bloc.mot ? bloc.corps.trim() : bloc.nom + '(' + bloc.parametres.map(p => (p.min + p.max) / 2).join(', ') + ')'
 }
 
 export const ecrireFiches = fiches => fiches.map(f => f.mot + ' : ' + f.note + '\n' + f.code).join('\n\n') + '\n'
