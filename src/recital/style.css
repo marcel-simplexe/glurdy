@@ -26,6 +26,11 @@ footer > * { pointer-events: auto }
 #reglages[hidden] { display: none }
 .niveaux { display: flex; gap: 2px; padding: 3px .4rem; background: rgba(0, 0, 0, .55) }
 .niveaux i { width: .5rem; background: #fff; transform: scaleY(.03); transform-origin: bottom }
+#vignettes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .35rem; margin-bottom: .4rem; max-height: 45vh; overflow-y: auto; width: fit-content }
+#vignettes > div { position: relative }
+#vignettes canvas { display: block; width: 104px; height: 58px; background: #333 }
+#vignettes div > button:has(canvas) { padding: 4px; width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#vignettes div > button + button { position: absolute; top: 4px; right: 4px; padding: 0 .4rem }
 #liaisons, #reglages { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .4rem }
 .liaison, .reglage { position: relative; background: rgba(0, 0, 0, .55); padding: 0 .5rem; touch-action: none; user-select: none; cursor: ew-resize }
 .liaison i, .reglage i { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #fff; transform-origin: left }

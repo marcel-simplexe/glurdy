@@ -4,8 +4,9 @@ import { lexique as lexiqueDepart, lireLexique, montrer } from '../recital/lexiq
 import { lireMotifs, ecrireMotifs, motifA, donneImage } from '../recital/motifs.js'
 import { ecrireInstrument } from '../recital/fichiers.js'
 import { ouvrirScene } from '../recital/cadre.js'
+import { brancherImages } from '../recital/images.js'
 import { brancherSon } from '../recital/son.js'
-import { $, dire, ecrit, sauver, date, accueillirInstruments } from '../recital/page.js'
+import { $, dire, ecrit, sauver, date, accueillirFichiers } from '../recital/page.js'
 import { editeurCode, editeurTexte, ligneCourante, texteDe, remplacer } from '../recital/ecriture.js'
 
 const cadre = ouvrirScene($('scene'), {
@@ -18,8 +19,10 @@ async function jouer(code, annonce = '') {
   if (!ok) dire(erreur, { erreur: true })
   else dire(annonce)
 }
+// Essayer la scène la montre, à la place de l’image choisie.
+function jouerScene(code) { images.scene(); return jouer(code) }
 const essayer = {
-  'scene-depart': () => jouer(texteDe(textes['scene-depart'])),
+  'scene-depart': () => jouerScene(texteDe(textes['scene-depart'])),
   motifs: () => {
     const motif = motifA(texteDe(textes.motifs), ligneCourante(textes.motifs))
     const valeur = lireMotifs(texteDe(textes.motifs)).motifs.find(m => motif.startsWith(m.nom + '(') && !donneImage(m))
@@ -36,7 +39,7 @@ const essayer = {
 }
 const textes = {
   'scene-depart': editeurCode($('scene-depart'), scene + '\n\n' + repos + '\n', {
-    ligne: c => { jouer(c) }, bloc: c => { jouer(c) }, tout: () => { essayer['scene-depart']() }, change: ecrit }),
+    ligne: c => { jouerScene(c) }, bloc: c => { jouerScene(c) }, tout: () => { essayer['scene-depart']() }, change: ecrit }),
   motifs: editeurTexte($('motifs'), ecrireMotifs(standard), { nom: 'Motifs', change: ecrit, jouer: () => essayer.motifs() }),
   lexique: editeurTexte($('lexique'), lexiqueDepart, { nom: 'Lexique', change: ecrit, jouer: () => essayer.lexique() })
 }
@@ -66,11 +69,12 @@ addEventListener('keydown', e => {
   }
 }, true)
 
+const images = brancherImages(cadre.envoyer, { toujours: true })
 brancherSon(mesure => cadre.envoyer('son', { mesure }))
 
 // Le choix de moteur appartient à Récital : Atelier le conserve sans le changer.
 let moteur = 'aucun'
-const instrument = () => ecrireInstrument({ code: texteDe(textes['scene-depart']), motifs: texteDe(textes.motifs), lexique: texteDe(textes.lexique), moteur })
+const instrument = () => ecrireInstrument({ code: texteDe(textes['scene-depart']), motifs: texteDe(textes.motifs), lexique: texteDe(textes.lexique), moteur, images: images.liste() })
 let garde = instrument()
 addEventListener('beforeunload', e => { if (instrument() !== garde) e.preventDefault() })
 $('enregistrer').onclick = () => {
@@ -80,14 +84,15 @@ $('enregistrer').onclick = () => {
   if (erreur) dire('enregistré, avec une erreur à corriger · ' + erreur, { erreur: true })
   else dire('instrument enregistré, à ouvrir dans Récital')
 }
-accueillirInstruments(lu => {
+accueillirFichiers(lu => {
   remplacer(textes['scene-depart'], lu.code)
   remplacer(textes.motifs, lu.motifs)
   remplacer(textes.lexique, lu.lexique)
   moteur = lu.moteur
+  images.remplacer(lu.images)
   garde = instrument()
   passer('scene-depart')
-})
+}, images.ajouter)
 
 function fermerPage() { $('page').hidden = true; passer(mode) }
 $('aide').onclick = () => { $('page').hidden = false; $('page').focus() }

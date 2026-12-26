@@ -6,13 +6,15 @@ import { strFromU8, strToU8, zipSync } from 'fflate'
 // Version 1 : sans lexique. Version 2 : lexique mêlé aux fiches. Version 3 : lexique à part.
 // Version 4 : les fiches et les fonctions deviennent des gestes. Version 5 : les gestes deviennent des motifs.
 // Version 6 : seul le vocabulaire d’Hydra ; vers() et son() deviennent des motifs des instruments qui s’en servent.
-export const VERSION = 6
+// Version 7 : les images de l’artiste.
+export const VERSION = 7
 // Un geste gardé se note « fiche » en version 1, « geste » en version 2, « motif » en version 3.
-const VERSION_SESSION = 4
-const LIMITE = 20 * 1024 * 1024
+// Version 5 : « image » et « image ajoutée » entrent au journal.
+const VERSION_SESSION = 5
+const LIMITE = 100 * 1024 * 1024
 
-export const ecrireInstrument = ({ code, motifs, lexique, moteur }) =>
-  JSON.stringify({ format: 'glurdy-instrument', version: VERSION, code, motifs, lexique, moteur }, null, 2) + '\n'
+export const ecrireInstrument = ({ code, motifs, lexique, moteur, images = [] }) =>
+  JSON.stringify({ format: 'glurdy-instrument', version: VERSION, code, motifs, lexique, moteur, images }, null, 2) + '\n'
 
 // Ouvrir ne joue rien.
 export function lireInstrument(texte) {
@@ -37,7 +39,9 @@ export function lireInstrument(texte) {
     }
     lexique = lexique.replace(/^(?:vers|son)\b[^:\n]*:.*(?:\n|$)/gm, '')
   }
-  return { code, motifs, lexique, moteur: typeof lu.moteur === 'string' ? lu.moteur : 'aucun', annonce }
+  const images = lu.version < 7 ? [] : lu.images
+  if (!Array.isArray(images) || !images.every(i => typeof i?.nom === 'string' && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(i.donnees))) throw Error('instrument incomplet')
+  return { code, motifs, lexique, images: images.map(({ nom, donnees }) => ({ nom, donnees })), moteur: typeof lu.moteur === 'string' ? lu.moteur : 'aucun', annonce }
 }
 
 export function ecrireSession({ debut, instrument, instrumentFinal, poeme, journal }) {

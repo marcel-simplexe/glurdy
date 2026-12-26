@@ -7,7 +7,8 @@ import { lireMotifs, ecrireMotifs, donneImage } from './motifs.js'
 import { ecrireInstrument, ecrireSession } from './fichiers.js'
 import { avecVers, deplier as deplierMotif } from './texte.js'
 import { ouvrirScene } from './cadre.js'
-import { $, dire, bouton, glissiere, ecrit, sauver, date, accueillirInstruments } from './page.js'
+import { $, dire, bouton, glissiere, ecrit, sauver, date, accueillirFichiers } from './page.js'
+import { brancherImages } from './images.js'
 import { brancherSon } from './son.js'
 import * as moteurs from './moteurs.js'
 import { editeurPoeme, editeurCode, editeurMotif, texteDe, remplacer } from './ecriture.js'
@@ -202,6 +203,10 @@ function modifier() {
 
 // ——— Son, prendre et rendre
 brancherSon(mesure => envoyer('son', { mesure }), actif => noter('son', { actif }))
+
+// ——— Images : choisies à la main, jamais par un vers
+const images = brancherImages(envoyer, { noter })
+
 const affichees = new Map()
 const limites = nom => {
   const [f, quoi] = nom.split('.')
@@ -370,7 +375,7 @@ async function choisirHttp(quelle, connue) {
 }
 
 // ——— Fichiers
-const instrument = () => ecrireInstrument({ code: texteDe(code), motifs, lexique, moteur: sorte })
+const instrument = () => ecrireInstrument({ code: texteDe(code), motifs, lexique, moteur: sorte, images: images.liste() })
 let instrumentDepart = instrument()
 $('session').onclick = () => {
   deplier(false)
@@ -378,14 +383,15 @@ $('session').onclick = () => {
   garde = journal.length
   dire('la trace contient le poème et le code, en clair')
 }
-accueillirInstruments((lu, nom) => {
+accueillirFichiers((lu, nom) => {
   remplacer(code, lu.code)
   ;({ motifs, lexique } = lu)
+  images.remplacer(lu.images)
   instrumentDepart = instrument()
   noter('instrument', { nom })
   deplier(false)
   passer('code')
-})
+}, fichiers => { deplier(false); return images.ajouter(fichiers) })
 
 // ——— Reste de l’interface
 function deplier(oui) { $('suite').hidden = !oui; $('plus').setAttribute('aria-expanded', oui) }

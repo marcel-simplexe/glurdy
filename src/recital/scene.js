@@ -134,6 +134,45 @@ function demarrer(canal) {
     lignes.forEach((l, i) => c.fillText(l, toile.width / 2, toile.height / 2 + (i - (lignes.length - 1) / 2) * taille * 1.4))
     window.s3.init({ src: toile, dynamic: false })
   }
+  // L’image choisie à la main remplace ce qui se dessine dans o1, sans prendre s0 à s3.
+  // Le code joué ensuite dans o1 attend dessous : il revient avec « scène ».
+  const o1 = hydra.o[1], rendre = o1.render, source = new hydra.s[0].constructor({ regl: hydra.regl, width: 1, height: 1 })
+  const depuis = generateur.generators.src
+  let matiere = null, dessinImage, dessinScene
+  o1.render = function (passes) {
+    rendre.call(o1, passes)
+    if (matiere) { dessinScene = o1.draw; o1.draw = dessinImage }
+  }
+  // Recadrée au centre, sans déformation.
+  function cadrer() {
+    const toile = document.createElement('canvas')
+    toile.width = canvas.width
+    toile.height = canvas.height
+    const e = Math.max(toile.width / matiere.width, toile.height / matiere.height), l = matiere.width * e, h = matiere.height * e
+    toile.getContext('2d').drawImage(matiere, (toile.width - l) / 2, (toile.height - h) / 2, l, h)
+    const ancienne = source.tex
+    source.init({ src: toile, dynamic: false })
+    ancienne.destroy()
+  }
+  function montrer({ bitmap, quitter }) {
+    if (bitmap) {
+      if (!dessinImage) {
+        const avant = o1.draw
+        depuis(source).out(o1)
+        dessinImage = o1.draw
+        o1.draw = avant
+      }
+      if (o1.draw !== dessinImage) dessinScene = o1.draw
+      matiere?.close()
+      matiere = bitmap
+      cadrer()
+      o1.draw = dessinImage
+      return
+    }
+    matiere?.close()
+    matiere = null
+    if (!quitter && dessinScene && o1.draw === dessinImage) o1.draw = dessinScene
+  }
   async function jouer({ id, code, fonctions, texte }) {
     try {
       for (const f of fonctions) {
@@ -155,6 +194,7 @@ function demarrer(canal) {
   canal.onmessage = ({ data }) => {
     const lien = liaisons.get(data.cle)
     if (data.t === 'jouer') jouer(data)
+    else if (data.t === 'matiere') montrer(data)
     else if (data.t === 'son') mesure = data.mesure
     else if (data.t === 'prendre' && lien) { lien.prise = data.valeur ?? lien.valeur; lien.rendue = null }
     else if (data.t === 'rendre' && lien?.prise != null) {
@@ -176,6 +216,7 @@ function demarrer(canal) {
       if (!innerWidth) return
       hydra.setResolution(innerWidth, innerHeight)
       if (pose) poser(pose)
+      if (matiere) cadrer()
     }, 150)
   })
 

@@ -1,6 +1,6 @@
 # Architecture
 
-Ce document décrit la cible. `atelier.html` et `recital.html` existent en première version, Écho reste à construire. Atelier ne gère pas encore les matières. Les choix viennent de [DECISIONS.md](DECISIONS.md). Ce qui est marqué *(proposé)* est une piste de rédaction, à confirmer en construisant.
+Ce document décrit la cible. `atelier.html` et `recital.html` existent en première version, Écho reste à construire. Atelier gère les images, pas encore les vidéos. Les choix viennent de [DECISIONS.md](DECISIONS.md). Ce qui est marqué *(proposé)* est une piste de rédaction, à confirmer en construisant.
 
 ## Trois fichiers
 
@@ -43,6 +43,8 @@ Sans fichier `.glurdy`, Récital s’ouvre sur un instrument standard intégré.
 La scène ne dépend jamais du moteur d’interprétation. Elle démarre, réagit au son et accepte le code direct sans lui. Une interprétation lente ou en échec laisse l’image, le curseur et la saisie intacts.
 
 La fenêtre de projection ne reçoit que l’image et les textes que l’artiste a choisi de montrer. Propositions en attente, brouillons et réglages restent sur l’écran privé.
+
+**Une image** choisie à la main remplace ce qui se dessine dans `o1`, sans occuper `s0` à `s3`. Ce que le code dessine ensuite dans `o1` attend dessous et revient avec « scène ». Un motif qui n’emploie pas `src(o1)` ne montre donc pas l’image. Le modèle ne reçoit ni les images, ni leur nom ([images.js](src/recital/images.js)).
 
 **Le vers dans l’image** s’obtient avec « jouer avec le vers », à chaque fois que l’artiste le demande. La scène reçoit alors ce vers, et lui seul, le dessine sur une toile et la dépose dans `s3`, une source d’Hydra. Récital ajoute `.layer(src(s3))` après l’image de départ du motif, qui transforme donc le texte avec elle. Un motif appelé par son nom est remplacé par son code. Le résultat s’inscrit dans « motif », où l’artiste peut déplacer ou retirer ce morceau. Jouer un motif sans le vers le fait disparaître.
 
@@ -140,20 +142,20 @@ La projection est une seconde fenêtre qui reçoit une copie de l’image.
 Les deux fichiers portent un nom de format et un numéro de version entier, lus avant tout le reste :
 
 ```json
-{ "format": "glurdy-instrument", "version": 6 }
+{ "format": "glurdy-instrument", "version": 7 }
 ```
 
 ```json
-{ "format": "glurdy-session", "version": 4 }
+{ "format": "glurdy-session", "version": 5 }
 ```
 
-L’instrument est en version 6. Jusqu’à la version 5, Glurdy ajoutait `vers()` et `son()` à Hydra : un instrument qui s’en sert les reçoit à l’ouverture comme ses propres motifs, et Récital ou Atelier l’annonce. En version 4, un motif s’appelait « geste ». Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des motifs, la note devenant la phrase, et Récital ou Atelier l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session, une proposition ouverte sans être jouée se note `modifier`, et `jouer` dit si le vers était montré (`texteMontre`). Jusqu’à la version 3, un motif pouvait être gardé dans Récital, noté `fiche` en version 1, `geste` en version 2 et `motif` en version 3. Les champs sont ceux de [fichiers.js](src/recital/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
+L’instrument est en version 7. Jusqu’à la version 6, il ne contenait pas d’images. Jusqu’à la version 5, Glurdy ajoutait `vers()` et `son()` à Hydra : un instrument qui s’en sert les reçoit à l’ouverture comme ses propres motifs, et Récital ou Atelier l’annonce. En version 4, un motif s’appelait « geste ». Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des motifs, la note devenant la phrase, et Récital ou Atelier l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session, une proposition ouverte sans être jouée se note `modifier`, et `jouer` dit si le vers était montré (`texteMontre`). Depuis la version 5, `image` note l’image choisie (vide pour la scène) et `image ajoutée` celle qui arrive en jeu. Jusqu’à la version 3, un motif pouvait être gardé dans Récital, noté `fiche` en version 1, `geste` en version 2 et `motif` en version 3. Les champs sont ceux de [fichiers.js](src/recital/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
 
 | | Instrument `.glurdy` | Session `.zip` |
 |---|---|---|
-| Contenu | scène et code, motifs et lexique, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
+| Contenu | scène et code, motifs et lexique, images, sorte de moteur utilisée | instrument de départ et de fin, journal, poème |
 | Jamais dedans | clé API, poids de modèle | clé API, poids de modèle |
-| Nature | transmissible, en clair | privé, contient tous les textes, en clair |
+| Nature | transmissible, en clair, images comprises | privé, contient tous les textes, en clair |
 
 **Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, proposition ouverte dans « motif » sans être jouée. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Écho relit ces décisions sans interroger de modèle.
 
