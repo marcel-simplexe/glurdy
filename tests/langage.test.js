@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { verifier, grammaire, consigne } from '../src/live/langage.js'
-import { motifs } from '../src/live/standard.js'
+import { verifier, grammaire, consigne } from '../src/recital/langage.js'
+import { motifs } from '../src/recital/standard.js'
 
 const houle = [{ nom: 'houle', parametres: [{ nom: 'hauteur', min: 0, max: 2 }], description: 'Soulève.', corps: '' }]
 

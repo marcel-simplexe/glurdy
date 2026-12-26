@@ -37,11 +37,11 @@ Résultats communiqués par le créateur du logiciel et consignés le 26 décemb
 | `SharedArrayBuffer`, nécessaire au calcul sur plusieurs fils | absent |
 | Origine annoncée aux serveurs | `null` |
 
-Un fichier de plus d’un gigaoctet [y tient aussi](#live-010). Restent à vérifier : l’éviction du cache, Firefox et Safari.
+Un fichier de plus d’un gigaoctet [y tient aussi](#récital-010). Restent à vérifier : l’éviction du cache, Firefox et Safari.
 
 **Services testés ou lus avec cette origine `null`.** Hugging Face l’accepte à la première réponse pour le fichier Qwen2.5-Coder 1.5B Q4_K_M, qui pèse 1 117 320 768 octets. La suite du téléchargement depuis le navigateur n’a pas été essayée. Le code source d’Ollama lu ce jour ne la mentionne pas dans ses origines autorisées par défaut : un réglage `OLLAMA_ORIGINS` sera sans doute nécessaire. LM Studio et les services distants n’ont pas été examinés.
 
-## Live 0.1.0
+## Récital 0.1.0
 
 Les essais antérieurs au retrait des [correspondances](../DECISIONS.md) parlent de « fiches » et de « fonctions » : elles sont devenues des gestes, puis des motifs.
 
@@ -61,11 +61,11 @@ Les essais antérieurs au retrait des [correspondances](../DECISIONS.md) parlent
 - **Le sens reste faible.** Pour « la nuit ralentit », sept essais ont donné trois gestes différents. Deux recopient la fiche « nuit » en y ajoutant un effet, un reprend un exemple de la consigne. Aucun ne parle de lenteur.
 - La consigne complète demandait 74 s de lecture. Elle est réduite pour ce moteur, dont la grammaire impose déjà les réglages.
 
-### Ce que Live garde d’Hydra
+### Ce que Récital garde d’Hydra
 
-Mêmes scripts joués dans `hydra-synth` 1.4.0 seul, puis dans Live. Chromium 143, rendu logiciel, caméra, écran, micro et réseau simulés. L’essai porte sur la réponse de chaque possibilité, pas sur la vitesse ni sur l’égalité des images.
+Mêmes scripts joués dans `hydra-synth` 1.4.0 seul, puis dans Récital. Chromium 143, rendu logiciel, caméra, écran, micro et réseau simulés. L’essai porte sur la réponse de chaque possibilité, pas sur la vitesse ni sur l’égalité des images.
 
-| Possibilité | Hydra seul | Live |
+| Possibilité | Hydra seul | Récital |
 |---|---|---|
 | 52 fonctions visuelles | 51, `sum` échoue | 51, `sum` échoue |
 | 4 sorties, `render`, retour d’image, tableaux et leurs rythmes, `speed`, `bpm`, `fps`, `time`, `update`, `afterUpdate`, `hush`, `setResolution` | oui | oui |
@@ -82,7 +82,7 @@ Non repris de l’éditeur en ligne d’Hydra, qui les ajoute à `hydra-synth` :
 
 Fonction `cube(vitesse 0..3, eclats 0..0.6)`, décrite « Un cube en trois dimensions tourne et se brise en éclats », avec Three.js 0.170.0. Rendu logiciel. Le vrai fichier de Three.js est servi localement à la place de `unpkg.com`.
 
-- Écrite et jouée dans Studio, enregistrée, puis jouée dans Live depuis une correspondance. La scène 3D est conservée d’un geste à l’autre.
+- Écrite et jouée dans Atelier, enregistrée, puis jouée dans Récital depuis une correspondance. La scène 3D est conservée d’un geste à l’autre.
 - Souffleur simulé : la déclaration part, le code de la fonction ne part pas, une valeur hors limites est refusée.
 - Sans réseau, le chargement échoue avec un message.
 - Le code placé dans `update` continue de tourner après un autre geste, jusqu’à `hush()` ou un nouvel `update`.
@@ -99,7 +99,7 @@ Le mot « cube » n’est dans aucun vers. Trois vers ne suffisent pas à conclu
 
 ### Les gestes de l’artiste repris par le petit modèle
 
-Même poste, même modèle, dans Live, avec les huit gestes de départ et le lexique. Cinq vers inventés, un seul essai chacun. Mise en route : 153 s, puis 41 à 66 s par vers, sur processeur.
+Même poste, même modèle, dans Récital, avec les huit gestes de départ et le lexique. Cinq vers inventés, un seul essai chacun. Mise en route : 153 s, puis 41 à 66 s par vers, sur processeur.
 
 | Vers | Geste attendu | Geste repris |
 |---|---|---|
@@ -125,7 +125,7 @@ Le modèle sait employer cette écriture. Le premier et le dernier vers ressembl
 
 ### Le lexique avec le petit modèle
 
-Même poste, même modèle, cinq vers inventés, deux gestes par vers, sans puis avec le [lexique de départ](../src/live/lexique.js), sans fiches. Hors de Live, avec sa consigne et sa grammaire. **Dix gestes par cas : trop peu pour conclure.**
+Même poste, même modèle, cinq vers inventés, deux gestes par vers, sans puis avec le [lexique de départ](../src/recital/lexique.js), sans fiches. Hors de Récital, avec sa consigne et sa grammaire. **Dix gestes par cas : trop peu pour conclure.**
 
 | | Sans lexique | Avec lexique |
 |---|---|---|
@@ -136,9 +136,9 @@ Même poste, même modèle, cinq vers inventés, deux gestes par vers, sans puis
 
 Le petit modèle copie un peu moins, mais suit rarement le lexique. « Un cœur bat sous la neige » n’a pas donné `modulateScale : respirer, cœur`, ni « la foule crie d’un coup » `repeat : foule`. La mise en route est trois fois plus longue sur processeur. Aucun modèle plus grand n’a été essayé.
 
-**Studio**, même poste, micro non essayé dans Studio : les trois textes s’essaient, chaque ligne du lexique de départ se joue sans erreur, et un instrument enregistré dans Studio s’ouvre et se joue dans Live, puis se rouvre dans Studio. Que chaque démonstration fasse bien voir la fonction reste à juger à l’œil.
+**Atelier**, même poste, micro non essayé dans Atelier : les trois textes s’essaient, chaque ligne du lexique de départ se joue sans erreur, et un instrument enregistré dans Atelier s’ouvre et se joue dans Récital, puis se rouvre dans Atelier. Que chaque démonstration fasse bien voir la fonction reste à juger à l’œil.
 
-Non essayés : le téléchargement complet par Live, la carte graphique, Ollama, LM Studio et un service distant réels, Firefox, Edge et Safari, un vrai micro, une carte son, le partage réel du son d’un onglet ou de l’ordinateur, deux écrans, la fluidité.
+Non essayés : le téléchargement complet par Récital, la carte graphique, Ollama, LM Studio et un service distant réels, Firefox, Edge et Safari, un vrai micro, une carte son, le partage réel du son d’un onglet ou de l’ordinateur, deux écrans, la fluidité.
 
 ## Bancs conservés
 
@@ -146,4 +146,4 @@ Leurs notices contiennent le protocole, les mesures et les incidents. Elles empl
 
 - [moteur/](moteur/README.md) · Hydra intact, Hydra instrumenté, Hydra modifié et moteur propre donnent les mêmes images sur une scène simple. Base du choix du moteur graphique.
 - [lecture/](lecture/README.md) · Deux fiches, une recherche par proximité (E5) et Qwen2.5 0.5B dans un HTML hors ligne. Le modèle y choisit seulement l’ordre de deux gestes. Ce banc met les poids dans le HTML, ce que Glurdy ne fera pas.
-- [instrument/](instrument/README.md) · Propositions validées pour le premier Live : scène, fiches, bornes des fonctions Hydra et durée, avec une page d’essai.
+- [instrument/](instrument/README.md) · Propositions validées pour le premier Récital : scène, fiches, bornes des fonctions Hydra et durée, avec une page d’essai.

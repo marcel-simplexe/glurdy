@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <!-- Le cadre de la scène hérite de cette politique : elle doit donc permettre le code de l’artiste
-     et ses bibliothèques. Live se restreint ensuite lui-même, une fois la scène ouverte (main.js). -->
+     et ses bibliothèques. Récital se restreint ensuite lui-même, une fois la scène ouverte (main.js). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src {{empreintes}} 'unsafe-eval' blob: https:; worker-src blob:; style-src 'unsafe-inline'; img-src https: http: data: blob:; media-src https: http: data: blob:; font-src https: data:; connect-src https: data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>glurdy studio {{version}}</title>
+<title>glurdy/atelier {{version}}</title>
 <style>{{style}}</style>
 </head>
 <body>
@@ -31,11 +31,12 @@
   <div id="motifs"></div>
   <div id="lexique"></div>
 </main>
+<p id="nom">glurdy/atelier</p>
 <footer><p id="voix" role="status"></p></footer>
 <article id="page" hidden tabindex="-1">
-<pre>glurdy studio {{version}}
+<pre>glurdy/atelier {{version}}
 
-Préparer son instrument, l’enregistrer, puis l’ouvrir dans Live.
+Préparer son instrument, l’enregistrer, puis l’ouvrir dans Récital.
 
 scène
   Ce qui joue à l’ouverture. L’image vit dans o1, les motifs la transforment.
@@ -64,7 +65,7 @@ motifs
   Ctrl + Entrée joue le motif où se trouve le curseur.
 
 lexique
-  Ce que chaque fonction d’Hydra évoque. Dans Live, le souffleur,
+  Ce que chaque fonction d’Hydra évoque. Dans Récital, le souffleur,
   un modèle de langage, s’en sert pour lire un vers.
   Ctrl + Entrée montre ce que fait la fonction de la ligne.
 

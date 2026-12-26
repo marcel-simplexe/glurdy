@@ -1,12 +1,12 @@
-// Studio prépare un instrument : une scène, des motifs, un lexique. Live le joue.
-import { scene, repos, motifs as standard } from '../live/standard.js'
-import { lexique as lexiqueDepart, lireLexique, montrer } from '../live/lexique.js'
-import { lireMotifs, ecrireMotifs, motifA, donneImage } from '../live/motifs.js'
-import { ecrireInstrument } from '../live/fichiers.js'
-import { ouvrirScene } from '../live/cadre.js'
-import { brancherSon } from '../live/son.js'
-import { $, dire, ecrit, sauver, date, accueillirInstruments } from '../live/page.js'
-import { editeurCode, editeurTexte, ligneCourante, texteDe, remplacer } from '../live/ecriture.js'
+// Atelier prépare un instrument : une scène, des motifs, un lexique. Récital le joue.
+import { scene, repos, motifs as standard } from '../recital/standard.js'
+import { lexique as lexiqueDepart, lireLexique, montrer } from '../recital/lexique.js'
+import { lireMotifs, ecrireMotifs, motifA, donneImage } from '../recital/motifs.js'
+import { ecrireInstrument } from '../recital/fichiers.js'
+import { ouvrirScene } from '../recital/cadre.js'
+import { brancherSon } from '../recital/son.js'
+import { $, dire, ecrit, sauver, date, accueillirInstruments } from '../recital/page.js'
+import { editeurCode, editeurTexte, ligneCourante, texteDe, remplacer } from '../recital/ecriture.js'
 
 const cadre = ouvrirScene($('scene'), {
   pret: () => jouer(texteDe(textes['scene-depart'])),
@@ -68,7 +68,7 @@ addEventListener('keydown', e => {
 
 brancherSon(mesure => cadre.envoyer('son', { mesure }))
 
-// Le choix de moteur appartient à Live : Studio le conserve sans le changer.
+// Le choix de moteur appartient à Récital : Atelier le conserve sans le changer.
 let moteur = 'aucun'
 const instrument = () => ecrireInstrument({ code: texteDe(textes['scene-depart']), motifs: texteDe(textes.motifs), lexique: texteDe(textes.lexique), moteur })
 let garde = instrument()
@@ -78,7 +78,7 @@ $('enregistrer').onclick = () => {
   sauver('instrument-' + date() + '.glurdy', garde, 'application/json')
   const erreur = premiereErreur()
   if (erreur) dire('enregistré, avec une erreur à corriger · ' + erreur, { erreur: true })
-  else dire('instrument enregistré, à ouvrir dans Live')
+  else dire('instrument enregistré, à ouvrir dans Récital')
 }
 accueillirInstruments(lu => {
   remplacer(textes['scene-depart'], lu.code)

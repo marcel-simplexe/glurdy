@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { bornes } from '../src/live/bornes.js'
-import { lireMotifs, donneImage, rendreRetires } from '../src/live/motifs.js'
-import { scene, repos, motifs } from '../src/live/standard.js'
+import { bornes } from '../src/recital/bornes.js'
+import { lireMotifs, donneImage, rendreRetires } from '../src/recital/motifs.js'
+import { scene, repos, motifs } from '../src/recital/standard.js'
 
 // Rejoue un code sans image et relève les appels.
 function appels(code) {

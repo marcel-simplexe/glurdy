@@ -1,5 +1,5 @@
 // La scène vit dans un cadre isolé : elle ne voit ni le poème, ni la clé, ni le journal.
-// Elle ne parle à Live que par un canal reçu au démarrage.
+// Elle ne parle à Récital que par un canal reçu au démarrage.
 import Hydra from 'hydra-synth'
 import Audio from '../../node_modules/hydra-synth/src/lib/audio.js'
 import Enregistreur from '../../node_modules/hydra-synth/src/lib/video-recorder.js'
@@ -21,7 +21,7 @@ function demarrer(canal) {
   const hydra = new Hydra({ canvas, width: canvas.width, height: canvas.height,
     autoLoop: false, makeGlobal: true, detectAudio: false, enableStreamCapture: false, precision: 'highp' })
 
-  // L’objet `a` d’Hydra, nourri par les mesures que Live envoie.
+  // L’objet `a` d’Hydra, nourri par les mesures que Récital envoie.
   const micro = Object.getOwnPropertyDescriptor(Navigator.prototype, 'mediaDevices')
   if (micro) Object.defineProperty(navigator, 'mediaDevices', { value: undefined, configurable: true })
   const a = new Audio({ numBins: 4, parentEl: document.body })

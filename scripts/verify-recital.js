@@ -1,4 +1,4 @@
-// Contrôle de live.html dans un vrai navigateur, ouvert comme un fichier local.
+// Contrôle de recital.html dans un vrai navigateur, ouvert comme un fichier local.
 // Simulés : le micro (son de test de Chromium), le modèle et son service (serveur local ci-dessous).
 import { createServer } from 'node:http'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -42,7 +42,7 @@ export async function coller(page, texte) {
   }, texte)
 }
 
-export async function verifierLive(html, root, executablePath) {
+export async function verifierRecital(html, root, executablePath) {
   const recues = []
   const service = createServer((q, r) => {
     r.setHeader('access-control-allow-origin', '*')
@@ -57,7 +57,7 @@ export async function verifierLive(html, root, executablePath) {
   })
   await new Promise(ok => service.listen(0, '127.0.0.1', ok))
   const adresse = 'http://127.0.0.1:' + service.address().port + '/v1'
-  const file = root + '/live seul.html'
+  const file = root + '/recital seul.html'
   writeFileSync(file, html)
   const url = pathToFileURL(file).href
   const browser = await chromium.launch({ executablePath, args: OPTIONS })
@@ -86,7 +86,7 @@ export async function verifierLive(html, root, executablePath) {
     await page.waitForFunction(() => document.querySelector('iframe') && document.querySelector('#vers .cm-content'))
     const image = attendu => attendre(page, attendu)
     await image(c => c.some(v => v > 20))
-    assert.match(await page.title(), /^glurdy \d/)
+    assert.match(await page.title(), /^glurdy\/récital \d/)
 
     // Sans souffleur, un vers reste un vers
     const propositions = page.locator('.proposition')
@@ -95,7 +95,7 @@ export async function verifierLive(html, root, executablePath) {
     await dit('souffleur est nécessaire')
     assert.equal(await propositions.count(), 0)
 
-    // Un motif de Studio se joue par son nom
+    // Un motif d’Atelier se joue par son nom
     await joue('braise()')
     await scene().waitForFunction(() => typeof window.braise === 'function')
     assert.notEqual(await voix.getAttribute('class'), 'erreur')
@@ -110,7 +110,7 @@ export async function verifierLive(html, root, executablePath) {
     await image(c => c[1] > 200 && c[0] < 30)
     await joue('await new Promise(r => setTimeout(r, 50))\nsolid(0, 0, 1).out(o0)')
     await image(c => c[2] > 200 && c[1] < 30)
-    // La scène ne voit pas Live, et Live n’évalue plus de texte
+    // La scène ne voit pas Récital, et Récital n’évalue plus de texte
     assert.match(await scene().evaluate(() => { try { return String(parent.document.title) } catch (e) { return e.name } }), /SecurityError/)
     await joue('window.preuve = 1')
     await page.waitForTimeout(100)
@@ -124,7 +124,7 @@ export async function verifierLive(html, root, executablePath) {
     await dit('introuvable')
     assert.deepEqual(sorties.splice(0), ['https://exemple.test/lib.js', 'https://exemple.test/absente.js'])
 
-    // Ce qu’un cadre isolé retire à Hydra, et que Live lui rend : caméra et écran (simulés), capture, enregistrement
+    // Ce qu’un cadre isolé retire à Hydra, et que Récital lui rend : caméra et écran (simulés), capture, enregistrement
     const capte = source => scene().waitForFunction(nom => {
       const video = window[nom].src
       if (!video?.videoWidth) return false
@@ -193,7 +193,7 @@ export async function verifierLive(html, root, executablePath) {
     await reglages.getByText('couper').click()
     assert(!await reglages.isVisible())
     assert.equal(await page.getAttribute('#son', 'aria-pressed'), 'false')
-    // Le son partagé (simulé) : l’image du partage est coupée ; quand la source s’arrête, Live le dit
+    // Le son partagé (simulé) : l’image du partage est coupée ; quand la source s’arrête, Récital le dit
     await page.evaluate(() => {
       const m = navigator.mediaDevices, vrai = m.getDisplayMedia.bind(m)
       m.getDisplayMedia = async o => { const f = await vrai(o); window.partage = f.getTracks(); return f }
@@ -259,7 +259,8 @@ export async function verifierLive(html, root, executablePath) {
     // Rien ne part seul, l’artiste choisit, corrige puis joue
     await page.keyboard.press('Control+ArrowDown')
     assert.match(await page.locator('.choisie').textContent(), /rotate\(a0/)
-    await propositions.nth(2).locator('.cm-content').fill('solid(0, 0, 1).out(o0)')
+    await propositions.nth(2).locator('.cm-content').click()
+    await coller(page, 'solid(0, 0, 1).out(o0)')
     await page.waitForTimeout(200)
     await image(c => !(c[2] > 200 && c[0] < 30 && c[1] < 30))
     await page.keyboard.press('Control+Enter')
@@ -293,7 +294,8 @@ export async function verifierLive(html, root, executablePath) {
 
     // « modifier » ouvre la proposition dans motif sans la jouer ; un motif nommé y montre son code
     await page.click('[data-mode=vers]')
-    await propositions.nth(2).locator('.cm-content').fill('braise()')
+    await propositions.nth(2).locator('.cm-content').click()
+    await coller(page, 'braise()')
     await page.keyboard.press('Alt+Enter')
     await dit('rien n’est joué')
     assert.match(await page.locator('#code.vu .cm-content').textContent(), /\/\/ motifsrc\(o1\)\.saturate\(0\)/)
@@ -307,7 +309,7 @@ export async function verifierLive(html, root, executablePath) {
 
     // Trois boutons sous un vers, fichiers sans clé, réouverture sans jouer
     assert.deepEqual(await propositions.nth(2).locator('button').allTextContents(), ['jouer', 'jouer avec le vers', 'modifier'])
-    // L’instrument ne sort de Live que dans la trace
+    // L’instrument ne sort de Récital que dans la trace
     const trace = async () => {
       await page.click('#plus')
       const [session] = await Promise.all([page.waitForEvent('download'), page.click('#session')])
@@ -362,7 +364,7 @@ export async function verifierLive(html, root, executablePath) {
 
     assert.deepEqual(erreurs.filter(e => !/ERR_CONNECTION_REFUSED|ERR_FAILED/.test(e)), [])
     assert(sorties.every(s => s.startsWith(adresse)), sorties.join(' '))
-    console.log('live.html : contrôle réussi, avec micro et modèle simulés')
+    console.log('recital.html : contrôle réussi, avec micro et modèle simulés')
   } finally {
     await browser.close()
     service.closeAllConnections()

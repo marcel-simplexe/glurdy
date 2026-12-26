@@ -1,26 +1,26 @@
 # Architecture
 
-Ce document décrit la cible. `studio.html` et `live.html` existent en première version, Archives reste à construire. Studio ne gère pas encore les matières. Les choix viennent de [DECISIONS.md](DECISIONS.md). Ce qui est marqué *(proposé)* est une piste de rédaction, à confirmer en construisant.
+Ce document décrit la cible. `atelier.html` et `recital.html` existent en première version, Écho reste à construire. Atelier ne gère pas encore les matières. Les choix viennent de [DECISIONS.md](DECISIONS.md). Ce qui est marqué *(proposé)* est une piste de rédaction, à confirmer en construisant.
 
 ## Trois fichiers
 
 | Fichier | Rôle | Reçoit | Produit |
 |---|---|---|---|
-| `studio.html` | Préparer : scène de départ, motifs, lexique | un instrument `.glurdy` | un instrument `.glurdy` |
-| `live.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip` |
-| `archives.html` | Relire et monter le poème | une session `.zip` | |
+| `atelier.html` | Préparer : scène de départ, motifs, lexique | un instrument `.glurdy` | un instrument `.glurdy` |
+| `recital.html` | Jouer et projeter | un instrument `.glurdy` | une session `.zip` |
+| `echo.html` | Relire et monter le poème | une session `.zip` | |
 
 ```text
-studio.html ◀──instrument.glurdy──▶ live.html ──session.zip──▶ archives.html
+atelier.html ◀──instrument.glurdy──▶ recital.html ──session.zip──▶ echo.html
 ```
 
-Chaque HTML est autonome : Hydra et les bibliothèques de Glurdy sont dedans, et il s’ouvre par double-clic, hors ligne. Les trois ne communiquent que par les fichiers d’échange. Pendant un set, seul `live.html` sert.
+Chaque HTML est autonome : Hydra et les bibliothèques de Glurdy sont dedans, et il s’ouvre par double-clic, hors ligne. Les trois ne communiquent que par les fichiers d’échange. Pendant un set, seul `recital.html` sert.
 
 Les poids des modèles ne sont pas dans les HTML. Une dépendance que l’artiste charge lui-même, par exemple avec `loadScript(url)`, n’est disponible hors ligne que s’il l’a préparée.
 
-La fabrication assemble chaque dossier de `src/` en un HTML du même nom dans `dist/`. `src/live/` donne Live, `src/studio/` donne Studio, qui reprend de Live la scène isolée, les éditeurs et les fichiers, `src/temoin/` une page qui vérifie la chaîne. Les notices des bibliothèques sont dans le HTML, sous « aide ».
+La fabrication assemble chaque dossier de `src/` en un HTML du même nom dans `dist/`. `src/recital/` donne Récital, `src/atelier/` donne Atelier, qui reprend de Récital la scène isolée, les éditeurs et les fichiers, `src/temoin/` une page qui vérifie la chaîne. Les notices des bibliothèques sont dans le HTML, sous « aide ».
 
-## Dans live.html
+## Dans recital.html
 
 ```text
 motifs de l’artiste, lexique
@@ -36,15 +36,15 @@ son ─────────────────────────�
                                                                  journal
 ```
 
-**L’écran** : l’image occupe tout, le texte s’écrit dessus. Deux modes, *vers* pour le poème et *motif* pour le code Hydra, et une action, *jouer*. Les motifs et le lexique viennent de Studio, Live ne les montre pas. Le reste tient en quelques mots qui s’effacent pendant l’écriture. À l’écran, le modèle s’appelle *souffleur* et la session *trace*.
+**L’écran** : l’image occupe tout, le texte s’écrit dessus. Deux modes, *vers* pour le poème et *motif* pour le code Hydra, et une action, *jouer*. Les motifs et le lexique viennent d’Atelier, Récital ne les montre pas. Le reste tient en quelques mots qui s’effacent pendant l’écriture. À l’écran, le modèle s’appelle *souffleur* et la session *trace*.
 
-Sans fichier `.glurdy`, Live s’ouvre sur un instrument standard intégré.
+Sans fichier `.glurdy`, Récital s’ouvre sur un instrument standard intégré.
 
 La scène ne dépend jamais du moteur d’interprétation. Elle démarre, réagit au son et accepte le code direct sans lui. Une interprétation lente ou en échec laisse l’image, le curseur et la saisie intacts.
 
 La fenêtre de projection ne reçoit que l’image et les textes que l’artiste a choisi de montrer. Propositions en attente, brouillons et réglages restent sur l’écran privé.
 
-**Le vers dans l’image** s’obtient avec « jouer avec le vers », à chaque fois que l’artiste le demande. La scène reçoit alors ce vers, et lui seul, le dessine sur une toile et la dépose dans `s3`, une source d’Hydra. Live ajoute `.layer(src(s3))` après l’image de départ du motif, qui transforme donc le texte avec elle. Un motif appelé par son nom est remplacé par son code. Le résultat s’inscrit dans « motif », où l’artiste peut déplacer ou retirer ce morceau. Jouer un motif sans le vers le fait disparaître.
+**Le vers dans l’image** s’obtient avec « jouer avec le vers », à chaque fois que l’artiste le demande. La scène reçoit alors ce vers, et lui seul, le dessine sur une toile et la dépose dans `s3`, une source d’Hydra. Récital ajoute `.layer(src(s3))` après l’image de départ du motif, qui transforme donc le texte avec elle. Un motif appelé par son nom est remplacé par son code. Le résultat s’inscrit dans « motif », où l’artiste peut déplacer ou retirer ce morceau. Jouer un motif sans le vers le fait disparaître.
 
 ## Les moteurs d’interprétation
 
@@ -53,7 +53,7 @@ L’artiste en choisit un, ou aucun.
 | Moteur | Où tourne le modèle | Réseau | Ce qui sort du poste |
 |---|---|---|---|
 | Aucun | | aucun | rien |
-| Navigateur | dans `live.html` | premier téléchargement depuis Hugging Face, puis cache | la requête de téléchargement, aucun texte |
+| Navigateur | dans `recital.html` | premier téléchargement depuis Hugging Face, puis cache | la requête de téléchargement, aucun texte |
 | Machine | Ollama ou LM Studio | local | rien, si le service est bien sur la même machine |
 | Distant | service du fournisseur | à chaque demande | le contenu de la demande |
 
@@ -67,11 +67,11 @@ Tous remplissent le même contrat *(proposé)* : recevoir une demande, rendre z�
 
 - le cache survit à la fermeture et reste lisible par tous les HTML ouverts depuis le disque. Il convient à des poids publics, à rien de privé ;
 - le calcul sur plusieurs fils n’est pas disponible depuis un fichier local, ce qui ralentit une exécution sur processeur ;
-- le premier téléchargement doit avoir lieu avant le concert. Live doit dire clairement si les poids sont présents.
+- le premier téléchargement doit avoir lieu avant le concert. Récital doit dire clairement si les poids sont présents.
 
 ## Du vers à la proposition
 
-**Le motif** est composé par l’artiste dans Studio, avec les fonctions d’Hydra ou tout autre code, par exemple une scène Three.js. Il a un nom, une phrase qui dit ce qu’il évoque, des réglages bornés s’il en faut, et son code en dessous :
+**Le motif** est composé par l’artiste dans Atelier, avec les fonctions d’Hydra ou tout autre code, par exemple une scène Three.js. Il a un nom, une phrase qui dit ce qu’il évoque, des réglages bornés s’il en faut, et son code en dessous :
 
 ```text
 motif houle(hauteur 0..2) : Soulève la surface de l’eau.
@@ -80,7 +80,7 @@ src(o1).modulate(noise(hauteur), 0.2).out(o0)
 
 Il se joue par son nom, `houle(1.5)`. Le modèle connaît le nom, la phrase et les bornes. Il peut appeler le motif, seul et tel quel. Le code du motif n’entre jamais dans la demande. `geste` et `fonction` sont acceptés à la place de `motif`.
 
-**Le lexique** dit au modèle ce que chaque fonction évoque pour l’artiste. Il s’écrit dans Studio, comme un texte :
+**Le lexique** dit au modèle ce que chaque fonction évoque pour l’artiste. Il s’écrit dans Atelier, comme un texte :
 
 ```text
 lexique de la couleur
@@ -101,7 +101,7 @@ Elle s’affiche près du vers et garde son lien avec lui. Quand l’artiste mod
 
 **La durée** s’écrit avec Hydra. Un tableau remplace un nombre : `rotate([0, 0.4].fast(0.2).smooth())` va et vient entre 0 et 0,4, dix secondes par valeur. Pour un mouvement qui s’arrête, l’artiste compose un motif qui rend une valeur (`return …`) et le place dans un autre. Un tel motif n’est pas proposé au modèle.
 
-**Le son** peut piloter une valeur, dans le code de l’artiste comme dans une proposition. L’artiste peut prendre cette valeur à la main, puis la rendre au son. Live reconnaît ces valeurs parce que leur calcul lit `a.fft`, `a.bins` ou `a.vol`, que le code vienne du raccourci d’Hydra `a0(force, départ)`, employé par le modèle, ou d’une fonction libre. Il les affiche en bas de l’écran : les glisser les prend, « rendre » les ramène au son en 1,5 seconde. Le journal note chaque prise et chaque retour.
+**Le son** peut piloter une valeur, dans le code de l’artiste comme dans une proposition. L’artiste peut prendre cette valeur à la main, puis la rendre au son. Récital reconnaît ces valeurs parce que leur calcul lit `a.fft`, `a.bins` ou `a.vol`, que le code vienne du raccourci d’Hydra `a0(force, départ)`, employé par le modèle, ou d’une fonction libre. Il les affiche en bas de l’écran : les glisser les prend, « rendre » les ramène au son en 1,5 seconde. Le journal note chaque prise et chaque retour.
 
 **La correction** se fait dans le texte de la proposition. Dès que l’artiste le modifie, c’est son code : la liste fermée ne s’y applique plus. **Jouer** envoie ce texte à la scène.
 
@@ -125,13 +125,13 @@ Cette vérification garantit que le code est permis. Elle ne garantit ni que l�
 
 Il reste libre : JavaScript, `setFunction()`, shaders, bibliothèques. Il ne passe pas par la liste fermée.
 
-Cette liberté impose une séparation. Du code ouvert dans la même page que l’interface pourrait lire la clé API, les notes privées et le journal. La scène doit donc s’exécuter dans un contexte isolé, sans accès implicite aux données privées. Un essai avec une `iframe` en bac à sable a bien bloqué une lecture directe, sans qualifier l’isolation complète ([détail](essais/moteur/README.md)). Live retient ce mécanisme :
+Cette liberté impose une séparation. Du code ouvert dans la même page que l’interface pourrait lire la clé API, les notes privées et le journal. La scène doit donc s’exécuter dans un contexte isolé, sans accès implicite aux données privées. Un essai avec une `iframe` en bac à sable a bien bloqué une lecture directe, sans qualifier l’isolation complète ([détail](essais/moteur/README.md)). Récital retient ce mécanisme :
 
 - la scène est une `iframe` en bac à sable, d’origine distincte, qui ne reçoit que du code à jouer, des mesures de son, la souris, les images captées à sa demande et les touches frappées dans l’éditeur du motif. Elle reçoit un vers seulement quand l’artiste le joue dans l’image. Elle ne reçoit jamais les touches du poème ni de la clé ;
-- le son reste dans Live, qui n’en transmet que des mesures de volume. Il vient d’une entrée audio, ou d’un onglet ou de l’ordinateur dans Chrome et Edge ; l’image que le navigateur oblige alors à partager est coupée aussitôt ([son.js](src/live/son.js)). Le réglage de la source s’applique à ces mesures avant l’envoi, donc avant ceux que le code de l’artiste fait sur `a`. Le navigateur refuse la caméra et l’écran à un cadre isolé : la page les ouvre quand le code joué les demande, avec l’accord du navigateur, et passe les images à la scène ([captures.js](src/live/captures.js)) ;
+- le son reste dans Récital, qui n’en transmet que des mesures de volume. Il vient d’une entrée audio, ou d’un onglet ou de l’ordinateur dans Chrome et Edge ; l’image que le navigateur oblige alors à partager est coupée aussitôt ([son.js](src/recital/son.js)). Le réglage de la source s’applique à ces mesures avant l’envoi, donc avant ceux que le code de l’artiste fait sur `a`. Le navigateur refuse la caméra et l’écran à un cadre isolé : la page les ouvre quand le code joué les demande, avec l’accord du navigateur, et passe les images à la scène ([captures.js](src/recital/captures.js)) ;
 - ce cadre n’a pas de stockage : `localStorage` y échoue. Les images et vidéos enregistrées par `screencap()` et `vidRecorder` se téléchargent ;
-- le cadre hérite de la politique de sécurité de la page, qui doit donc permettre du code libre. Une fois la scène ouverte, Live s’interdit à lui-même toute évaluation de texte ;
-- la scène partage le fil de calcul de Live : **une boucle sans fin dans le code de l’artiste fige tout**.
+- le cadre hérite de la politique de sécurité de la page, qui doit donc permettre du code libre. Une fois la scène ouverte, Récital s’interdit à lui-même toute évaluation de texte ;
+- la scène partage le fil de calcul de Récital : **une boucle sans fin dans le code de l’artiste fige tout**.
 
 La projection est une seconde fenêtre qui reçoit une copie de l’image.
 
@@ -147,7 +147,7 @@ Les deux fichiers portent un nom de format et un numéro de version entier, lus 
 { "format": "glurdy-session", "version": 4 }
 ```
 
-L’instrument est en version 6. Jusqu’à la version 5, Glurdy ajoutait `vers()` et `son()` à Hydra : un instrument qui s’en sert les reçoit à l’ouverture comme ses propres motifs, et Live ou Studio l’annonce. En version 4, un motif s’appelait « geste ». Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des motifs, la note devenant la phrase, et Live ou Studio l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session, une proposition ouverte sans être jouée se note `modifier`, et `jouer` dit si le vers était montré (`texteMontre`). Jusqu’à la version 3, un motif pouvait être gardé dans Live, noté `fiche` en version 1, `geste` en version 2 et `motif` en version 3. Les champs sont ceux de [fichiers.js](src/live/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
+L’instrument est en version 6. Jusqu’à la version 5, Glurdy ajoutait `vers()` et `son()` à Hydra : un instrument qui s’en sert les reçoit à l’ouverture comme ses propres motifs, et Récital ou Atelier l’annonce. En version 4, un motif s’appelait « geste ». Jusqu’à la version 3, il contenait des correspondances « mot : note » et des fonctions : à l’ouverture, elles deviennent des motifs, la note devenant la phrase, et Récital ou Atelier l’annonce. Un nom déjà pris reçoit un numéro, comme `cube_2`. Un instrument de version 1 reçoit le lexique de départ, et celui de version 2, mêlé au reste, en est séparé. Dans la session, une proposition ouverte sans être jouée se note `modifier`, et `jouer` dit si le vers était montré (`texteMontre`). Jusqu’à la version 3, un motif pouvait être gardé dans Récital, noté `fiche` en version 1, `geste` en version 2 et `motif` en version 3. Les champs sont ceux de [fichiers.js](src/recital/fichiers.js). Règles communes : une version plus récente que le lecteur est refusée avec un message clair ; une version antérieure est convertie en mémoire, sans modifier le fichier ; l’ouverture d’un fichier n’exécute rien.
 
 | | Instrument `.glurdy` | Session `.zip` |
 |---|---|---|
@@ -155,7 +155,7 @@ L’instrument est en version 6. Jusqu’à la version 5, Glurdy ajoutait `vers(
 | Jamais dedans | clé API, poids de modèle | clé API, poids de modèle |
 | Nature | transmissible, en clair | privé, contient tous les textes, en clair |
 
-**Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, proposition ouverte dans « motif » sans être jouée. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Archives relit ces décisions sans interroger de modèle.
+**Le journal** est une suite ordonnée d’événements horodatés : vers, demande, moteur et modèle utilisés, proposition brute, résultat de la vérification, correction, code joué, erreur, proposition ouverte dans « motif » sans être jouée. Il distingue toujours ce que le modèle a proposé de ce que l’artiste a joué. Écho relit ces décisions sans interroger de modèle.
 
 ## La dépendance à Hydra
 
@@ -168,4 +168,4 @@ Glurdy embarque `hydra-synth` 1.4.0, sans modifier ses sources. Une enveloppe au
 Hydra échoue parfois en silence, et Glurdy doit le détecter lui-même :
 
 - `loadScript()` ne signale pas l’échec d’un chargement ;
-- un motif qui ne compile pas laisse l’ancienne image en place, avec un simple message dans la console. Sans contrôle, Live annoncerait et consignerait comme joué un motif qui ne l’a pas été.
+- un motif qui ne compile pas laisse l’ancienne image en place, avec un simple message dans la console. Sans contrôle, Récital annoncerait et consignerait comme joué un motif qui ne l’a pas été.

@@ -16,7 +16,7 @@ La question décisive est celle de l’écriture : **le texte garde-t-il une lib
 
 ## Principes stables
 
-**Simple et immédiat.** Écrire un vers, voir le code proposé, le modifier, le jouer : rien ne s’ajoute à ce chemin. L’image et l’écriture occupent l’écran, sans formulaire ni réglage à remplir. Ce qui se prépare va dans Studio. Tout nouvel élément doit servir ce chemin ou rester en dehors, et ce qui demande une longue explication est à simplifier ou à retirer.
+**Simple et immédiat.** Écrire un vers, voir le code proposé, le modifier, le jouer : rien ne s’ajoute à ce chemin. L’image et l’écriture occupent l’écran, sans formulaire ni réglage à remplir. Ce qui se prépare va dans Atelier. Tout nouvel élément doit servir ce chemin ou rester en dehors, et ce qui demande une longue explication est à simplifier ou à retirer.
 
 **L’artiste décide de jouer.** Écrire, demander une interprétation, recevoir une proposition, la corriger et la jouer sont des actes distincts. Une proposition peut être ignorée. Rien ne part tout seul.
 

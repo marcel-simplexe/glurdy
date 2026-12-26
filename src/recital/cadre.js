@@ -1,4 +1,4 @@
-// Ouvre la scène dans son cadre isolé et parle avec elle. Partagé par Live et Studio.
+// Ouvre la scène dans son cadre isolé et parle avec elle. Partagé par Récital et Atelier.
 import codeScene from 'glurdy:scene'
 import { ouvrirCaptures } from './captures.js'
 
