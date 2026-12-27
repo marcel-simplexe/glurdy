@@ -140,6 +140,8 @@ Le petit modèle copie un peu moins, mais suit rarement le lexique. « Un cœur 
 
 **Images**, même poste, images de synthèse : déposées dans Atelier, enregistrées, rouvertes dans Récital et jouées par leur code, elles passent sous le motif en cours sans l’arrêter. Une image ajoutée en récital, puis cliquée, ne change rien à l’écran tant que son code n’est pas joué, et se retrouve dans la trace. Une image en hauteur est recadrée sans déformation. La scène de départ et l’image ondulent davantage avec des graves **simulés**, sans découvrir les bords de l’image ; aucune vraie musique n’a été essayée. Non essayés : de vraies photos lourdes, le format HEIC des téléphones, l’effet du changement d’image sur la fluidité.
 
+**Code affiché**, même poste, propositions **simulées** : le vers et le code paraissent, se déforment avec l’image et s’effacent en 10 secondes ; éteindre le mode les retire aussitôt. Une proposition corrigée à la main dans « motif » s’affiche face à l’originale, sans les commentaires. Le code reste dans l’écran avec `scale(1.2)`, mais un agrandissement plus fort l’en fait sortir. Lisibilité sur un vrai écran de scène non essayée.
+
 Non essayés : le téléchargement complet par Récital, la carte graphique, Ollama, LM Studio et un service distant réels, Firefox, Edge et Safari, un vrai micro, une carte son, le partage réel du son d’un onglet ou de l’ordinateur, deux écrans, la fluidité.
 
 ## Bancs conservés

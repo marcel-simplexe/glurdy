@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { avecVers, ecrireImage } from '../src/recital/texte.js'
+import { avecVers, avecCode, aLire, confronter, ecrireImage } from '../src/recital/texte.js'
 import { pourSouffleur } from '../src/recital/motifs.js'
 import { motifs } from '../src/recital/standard.js'
 
@@ -22,6 +22,37 @@ test('un motif appelé par son nom laisse voir son code', () => {
 
 test('sans image vers o0, le vers n’entre pas', () => {
   for (const code of ['osc(3).out(o2)', 'osc(', 'boucle()', 'render(o1)', '']) donne(code, '')
+})
+
+test('code affiché : le code et le vers entrent dans l’image, et la composition de l’artiste est gardée', () => {
+  const pose = avecCode('src(o1)\n  .kaleid(3).out(o0)', connus, 'la mer')
+  assert.match(pose, /^vu = time; src\(o1\)\n  \.layer\(src\(s2\)\.color\(1, 1, 1, 0\.45\)\.layer\(src\(s3\)\)\.color\(1, 1, 1, \(\) => .*\)\)\n  \.kaleid\(3\)\.out\(o0\)$/)
+  assert.equal(avecCode(pose, connus, 'la mer'), pose)
+  const compose = 'src(o1).mask(src(s3)).layer(src(s2).color(1, 1, 1, 0.2)).out(o0)'
+  assert.equal(avecCode(compose, connus, 'la mer'), compose)
+  assert(!avecCode('osc().out()', connus).includes('s3'))
+  assert.equal(avecCode('osc().out(o1)', connus, 'la mer'), '')
+  assert.match(avecCode('houle(1)', connus), /^vu = time; \(\(h\) => \{/)
+  assert.match(avecCode('// la\nosc().out(o1)\n\n// motif\nosc(2).out(o0)', connus), /^\/\/ la\nosc\(\)\.out\(o1\)\n\n\/\/ motif\nvu = time; osc\(2\)/)
+})
+
+test('le public ne lit que le motif : ni commentaire, ni adresse, ni le morceau qui pose le texte', () => {
+  const motif = 'src(o1) // chut\n  .kaleid(3) /* secret */\n  .out(o0)'
+  assert.equal(aLire(motif), 'src(o1).kaleid(3).out(o0)')
+  assert.equal(aLire(avecCode(motif, connus, 'la mer')), 'src(o1).kaleid(3).out(o0)')
+  assert.equal(aLire('await loadScript("https://prive.test/a.js")\nosc().out(o1)\n\n// motif\nosc(2).out(o0)'), 'osc(2).out(o0)')
+  assert.equal(aLire('marée()'), 'marée()')
+})
+
+test('la proposition et le code joué se confrontent, sans rien attribuer à tort au souffleur', () => {
+  const lien = { vers: 'la mer', origine: 'src(o1).scale(1.2).out(o0)' }
+  assert.deepEqual(confronter('src(o1).scale(1.2).out(o0)', connus, lien), { vers: 'la mer', lignes: [['souffleur', 'src(o1).scale(1.2).out(o0)']] })
+  assert.deepEqual(confronter('src(o1).scale(a0(1, 1)).out(o0)', connus, lien).lignes, [['souffleur', 'src(o1).scale(1.2).out(o0)'], ['joué', 'src(o1).scale(a0(1, 1)).out(o0)']])
+  assert.deepEqual(confronter('osc(3).out(o0)', connus, lien), { vers: '', lignes: [['', 'osc(3).out(o0)']] })
+  assert.equal(confronter('osc(3).out(o0)', connus, { ...lien, direct: true }).lignes.length, 2)
+  assert.deepEqual(confronter('osc(3).out(o0)', connus, null).vers, '')
+  const nomme = connus.find(m => m.nom === 'braise')
+  assert.equal(confronter(nomme.corps, connus, { vers: 'v', origine: 'braise()' }).lignes.length, 1)
 })
 
 test('le code d’une image se place avant le motif et remplace le précédent', () => {

@@ -48,6 +48,8 @@ La fenêtre de projection ne reçoit que l’image et les textes que l’artiste
 
 **Le vers dans l’image** s’obtient avec « jouer avec le vers », à chaque fois que l’artiste le demande. La scène reçoit alors ce vers, et lui seul, le dessine sur une toile et la dépose dans `s3`, une source d’Hydra. Récital ajoute `.layer(src(s3))` après l’image de départ du motif, qui transforme donc le texte avec elle. Un motif appelé par son nom est remplacé par son code. Le résultat s’inscrit dans « motif », où l’artiste peut déplacer ou retirer ce morceau. Jouer un motif sans le vers le fait disparaître.
 
+**« Code affiché »** suit le même chemin, pour chaque motif joué : la scène reçoit le vers et les lignes à lire, et dépose le code dans `s2`. Récital ajoute au motif une ligne qui superpose `s2` et `s3` et les fait paraître puis s’effacer ([texte.js](src/recital/texte.js)). Si le motif place déjà `s2`, il reste tel que l’artiste l’a composé. Éteindre le mode vide les deux toiles aussitôt.
+
 ## Les moteurs d’interprétation
 
 L’artiste en choisit un, ou aucun.

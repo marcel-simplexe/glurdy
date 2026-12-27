@@ -22,6 +22,7 @@
     <button id="modele">souffleur</button>
     <button id="son" aria-pressed="false">son</button>
     <button id="images" aria-pressed="false">images</button>
+    <button id="affiche" aria-pressed="false" title="Le public lit le vers et le code joué">code affiché</button>
     <button id="projection" aria-pressed="false">projection</button>
     <button id="plus" aria-expanded="false">plus</button>
   </nav>
@@ -94,6 +95,21 @@ images
   Alt + Entrée le joue. L’image prend la place de la scène, et le
   motif en cours la transforme. Rejouer la scène la ramène.
   Le souffleur ne reçoit jamais les images.
+
+code affiché
+  Chaque motif joué se lit alors dans l’image, avec son vers, et
+  se déforme avec elle. Le public voit ce qu’a proposé le souffleur
+  et ce que vous jouez, sans vos commentaires ni le reste du code.
+  Glurdy l’écrit dans le motif : s2 est le code, s3 le vers,
+  deux images que l’on compose avec Hydra. Le motif tient alors sur
+  plusieurs lignes : Alt + Entrée le rejoue.
+  0.45     force du code
+  2, 10, 3 il paraît en 2 secondes, a disparu au bout de 10,
+           et met 3 secondes à s’effacer
+  src(s3).scale(1.5).rotate(-0.35)   agrandit et penche le vers
+  src(o1).mask(src(s3))              l’image dans les mots
+  Placé après modulate, le texte reste droit.
+  s2 n’est alors plus libre pour une image.
 
 durée
   Un nombre peut aller et venir :

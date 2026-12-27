@@ -20,13 +20,16 @@ export function deplier(code, motifs) {
   return (attend ? 'await (async ' : '(') + '(' + motif.parametres.map(p => p.nom).join(', ') + ') => {\n' + motif.corps + '\n})(' + valeurs.join(', ') + ')'
 }
 
-// Rend '' si rien, dans ce code, n’envoie d’image à l’écran.
-export function avecVers(code, motifs = []) {
+function toutDeplier(code, motifs) {
   for (let i = 0; i < 5; i++) {
     const plus = deplier(code, motifs)
     if (plus === code) break
     code = plus
   }
+  return code
+}
+// Après l’image de départ de chaque motif envoyé vers l’écran.
+function entrees(code) {
   const places = []
   lire(code).cursor().iterate(({ node: n }) => {
     if (n.name !== 'CallExpression') return
@@ -37,7 +40,62 @@ export function avecVers(code, motifs = []) {
     while (tete?.name === 'CallExpression' && tete.firstChild.name === 'MemberExpression') tete = tete.firstChild.firstChild
     if (tete?.name === 'CallExpression') places.push(tete.to)
   })
-  return places.length ? places.sort((a, b) => b - a).reduce((c, p) => c.slice(0, p) + ENTREE + c.slice(p), code) : ''
+  return places.sort((a, b) => b - a)
+}
+const inserer = (code, places, ajout, suite = '') => places.reduce((c, p) => c.slice(0, p) + ajout + (/^\s*\n/.test(c.slice(p)) ? '' : suite) + c.slice(p), code)
+
+// Rend '' si rien, dans ce code, n’envoie d’image à l’écran.
+export function avecVers(code, motifs = []) {
+  code = toutDeplier(code, motifs)
+  const places = entrees(code)
+  return places.length ? inserer(code, places, ENTREE) : ''
+}
+
+// ——— « code affiché » : le code dans s2, le vers dans s3, deux images que l’artiste compose avec Hydra.
+// Ils paraissent en 2 secondes et ont disparu au bout de 10. `vu` retient l’instant où l’on joue.
+const FONDU = '() => Math.max(0, Math.min((time - vu) / 2, 1, (vu + 10 - time) / 3))'
+const PORTE_CODE = /\bsrc\(\s*s2\s*\)/
+
+// Sur sa propre ligne, pour que le motif reste lisible. Un code qui place déjà s2 reste tel que l’artiste l’a composé. Rend '' si rien ne va à l’écran.
+export function avecCode(code, motifs = [], vers = '') {
+  code = toutDeplier(code, motifs)
+  const places = entrees(code)
+  if (!places.length) return ''
+  if (PORTE_CODE.test(code)) return code
+  const leVers = vers && !/\bsrc\(\s*s3\s*\)/.test(code) ? '.layer(src(s3))' : ''
+  const complet = inserer(code, places, '\n  .layer(src(s2).color(1, 1, 1, 0.45)' + leVers + '.color(1, 1, 1, ' + FONDU + '))', '\n  ')
+  const debut = enfants(lire(code)).find(n => n.to >= places.at(-1)).from
+  return complet.slice(0, debut) + 'vu = time; ' + complet.slice(debut)
+}
+
+// Ce que le public lit : le motif, sans commentaire, sans le reste du code, ni le morceau qui pose le texte.
+export function aLire(code) {
+  const arbre = lire(code), places = entrees(code), retraits = []
+  const lignes = enfants(arbre).filter(n => !n.name.endsWith('Comment') && (!places.length || places.some(p => p > n.from && p <= n.to)))
+  arbre.cursor().iterate(({ node: n }) => {
+    if (n.name.endsWith('Comment')) retraits.push([n.from, n.to])
+    if (n.name !== 'CallExpression' || n.firstChild.name !== 'MemberExpression') return
+    const { firstChild: membre, lastChild: args } = n
+    if (code.slice(membre.lastChild.from, membre.lastChild.to) === 'layer' && PORTE_CODE.test(code.slice(args.from, args.to))) retraits.push([membre.firstChild.to, n.to])
+  })
+  const nettoyer = ({ from, to }) => {
+    let texte = '', i = from
+    for (const [a, b] of retraits.sort((x, y) => x[0] - y[0])) if (a >= i && b <= to) { texte += code.slice(i, a); i = b }
+    return (texte + code.slice(i, to)).replace(/\s+/g, ' ').replace(/ \./g, '.').trim()
+  }
+  return lignes.map(nettoyer).filter(Boolean).join(' ')
+}
+
+const fonctionsDe = code => new Set([...code.matchAll(/(\w+)\s*\(/g)].map(m => m[1]).filter(n => n !== 'src' && n !== 'out'))
+// Le code joué face à celui du souffleur. S’ils n’ont plus aucune fonction en commun, l’artiste a écrit autre chose.
+export function confronter(code, motifs, lien) {
+  const joue = aLire(code), seul = { vers: '', lignes: [['', joue]] }
+  if (!lien) return seul
+  const souffle = aLire(lien.origine), deplie = aLire(toutDeplier(lien.origine, motifs))
+  if (joue === souffle || joue === deplie) return { vers: lien.vers, lignes: [['souffleur', joue]] }
+  const siennes = fonctionsDe(joue)
+  if (!lien.direct && ![...fonctionsDe(souffle), ...fonctionsDe(deplie)].some(f => siennes.has(f))) return seul
+  return { vers: lien.vers, lignes: [['souffleur', souffle], ['joué', joue]] }
 }
 
 // Écrit le code qui met une image à la place de la scène, sous « // image », avant le motif.
