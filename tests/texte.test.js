@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { avecVers, avecCode, aLire, confronter, ecrireImage } from '../src/recital/texte.js'
+import { dureeLecture, avecVers, avecCode, aLire, confronter, ecrireImage } from '../src/recital/texte.js'
 import { pourSouffleur } from '../src/recital/motifs.js'
 import { motifs } from '../src/recital/standard.js'
 
@@ -8,8 +8,8 @@ const connus = [...motifs.map(m => ({ nom: m.nom, parametres: [], corps: m.code 
   { nom: 'houle', parametres: [{ nom: 'h', min: 0, max: 2 }], corps: 'src(o1).scale(h).out()' },
   { nom: 'boucle', parametres: [], corps: 'boucle()' }]
 // Dans les attendus, ‹vers› tient lieu du morceau qui pose le vers, avec sa durée.
-const VERS = '\n  .layer(src(s3).color(1, 1, 1, () => Math.max(0, Math.min((time - vu) / 2, 1, (vu + 10 - time) / 3))))\n  '
-const donne = (code, attendu) => assert.equal(avecVers(code, connus), attendu.replace('‹vers›', VERS))
+const VERS = '\n  .layer(src(s3).color(1, 1, 1, () => Math.max(0, Math.min((time - vu) * 2, 1, vu + 2.5 - time))))\n  '
+const donne = (code, attendu) => assert.equal(avecVers(code, connus, 'la mer'), attendu.replace('‹vers›', VERS))
 
 test('le vers entre après l’image de départ, avant les transformations', () => {
   donne('src(o1).kaleid(3).out(o0)', 'vu = time; src(o1)‹vers›.kaleid(3).out(o0)')
@@ -18,12 +18,21 @@ test('le vers entre après l’image de départ, avant les transformations', () 
 })
 
 test('un motif appelé par son nom laisse voir son code', () => {
-  for (const m of motifs) assert.match(avecVers(m.nom + '()', connus), /^vu = time; src\(o1\)\n  \.layer\(src\(s3\)\.color/, m.nom)
+  for (const m of motifs) assert.match(avecVers(m.nom + '()', connus, 'la mer'), /^vu = time; src\(o1\)\n  \.layer\(src\(s3\)\.color/, m.nom)
   donne('houle(1.5)', 'vu = time; ((h) => {\nsrc(o1)‹vers›.scale(h).out()\n})(1.5)')
 })
 
 test('sans image vers o0, le vers n’entre pas', () => {
   for (const code of ['osc(3).out(o2)', 'osc(', 'boucle()', 'render(o1)', '']) donne(code, '')
+})
+
+test('la durée d’affichage suit la longueur du vers', () => {
+  assert.equal(dureeLecture('mer'), 2.5)
+  assert.equal(dureeLecture('un cœur bat sous la neige'), 3)
+  assert.equal(dureeLecture('x'.repeat(60)), 5.5)
+  assert.match(avecCode('osc().out()', connus, 'x'.repeat(60)), /vu \+ 5\.5 - time/)
+  assert.match(avecVers('osc().out()', connus, 'x'.repeat(60)), /vu \+ 5\.5 - time/)
+  assert.match(avecCode('osc(' + '1'.repeat(400) + ').out()', connus), /vu \+ 10 - time/)
 })
 
 test('code affiché : le code et le vers entrent dans l’image, et la composition de l’artiste est gardée', () => {
@@ -44,7 +53,7 @@ test('le public ne lit que le motif : ni commentaire, ni adresse, ni le morceau 
   assert.equal(aLire(avecCode(motif, connus, 'la mer')), 'src(o1).kaleid(3).out(o0)')
   assert.equal(aLire('await loadScript("https://prive.test/a.js")\nosc().out(o1)\n\n// motif\nosc(2).out(o0)'), 'osc(2).out(o0)')
   assert.equal(aLire('marée()'), 'marée()')
-  const vers = avecVers('src(o1).kaleid(3).out(o0)', connus)
+  const vers = avecVers('src(o1).kaleid(3).out(o0)', connus, 'la mer')
   assert.equal(aLire(vers), 'src(o1).kaleid(3).out(o0)')
   assert.equal(avecCode(vers, connus, 'la mer').match(/vu = time/g).length, 1)
 })

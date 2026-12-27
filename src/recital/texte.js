@@ -2,9 +2,11 @@
 // et ce code le superpose à l’image de départ, avant les transformations du motif.
 import { javascriptLanguage } from '@codemirror/lang-javascript'
 
-// Tout texte montré paraît en 2 secondes et a disparu au bout de 10. `vu` retient l’instant où l’on joue.
+// Tout texte montré paraît, se lit vite, puis s’efface. `vu` retient l’instant où l’on joue.
 // Glurdy écrit cette durée lui-même : elle est toujours là, quel que soit le modèle.
-const FONDU = '.color(1, 1, 1, () => Math.max(0, Math.min((time - vu) / 2, 1, (vu + 10 - time) / 3)))'
+const fondu = duree => '.color(1, 1, 1, () => Math.max(0, Math.min((time - vu) * 2, 1, vu + ' + duree + ' - time)))'
+// En secondes, à la demie près : 15 signes par seconde, plus une demi-seconde pour paraître et une pour s’effacer.
+export const dureeLecture = texte => Math.max(2.5, Math.round(2 * (1.5 + [...texte].length / 15)) / 2)
 const lire = code => javascriptLanguage.parser.parse(code).topNode
 const enfants = noeud => { const l = []; for (let n = noeud.firstChild; n; n = n.nextSibling) l.push(n); return l }
 
@@ -45,31 +47,33 @@ function entrees(code) {
   return places.sort((a, b) => b - a)
 }
 // Pose un texte après l’image de départ, sur sa propre ligne, pour que le motif reste lisible.
-function poser(code, places, texte) {
-  const complet = places.reduce((c, p) => c.slice(0, p) + '\n  .layer(' + texte + FONDU + ')' + (/^\s*\n/.test(c.slice(p)) ? '' : '\n  ') + c.slice(p), code)
+function poser(code, places, texte, duree) {
+  const complet = places.reduce((c, p) => c.slice(0, p) + '\n  .layer(' + texte + fondu(duree) + ')' + (/^\s*\n/.test(c.slice(p)) ? '' : '\n  ') + c.slice(p), code)
   if (/\bvu = time;/.test(code)) return complet
   const debut = enfants(lire(code)).find(n => n.to >= places.at(-1)).from
   return complet.slice(0, debut) + 'vu = time; ' + complet.slice(debut)
 }
 
 // Rend '' si rien, dans ce code, n’envoie d’image à l’écran.
-export function avecVers(code, motifs = []) {
+export function avecVers(code, motifs, vers) {
   code = toutDeplier(code, motifs)
   const places = entrees(code)
-  return places.length ? poser(code, places, 'src(s3)') : ''
+  return places.length ? poser(code, places, 'src(s3)', dureeLecture(vers)) : ''
 }
 
 // ——— « code affiché » : le code dans s2, le vers dans s3, deux images que l’artiste compose avec Hydra.
 const PORTE_CODE = /\bsrc\(\s*s2\s*\)/
 
 // Un code qui place déjà s2 reste tel que l’artiste l’a composé. Rend '' si rien ne va à l’écran.
+// La durée est celle du vers. Sans vers, celle du code, 10 secondes au plus.
 export function avecCode(code, motifs = [], vers = '') {
+  const duree = vers ? dureeLecture(vers) : Math.min(10, dureeLecture(aLire(code)))
   code = toutDeplier(code, motifs)
   const places = entrees(code)
   if (!places.length) return ''
   if (PORTE_CODE.test(code)) return code
   const leVers = vers && !/\bsrc\(\s*s3\s*\)/.test(code) ? '.layer(src(s3))' : ''
-  return poser(code, places, 'src(s2).color(1, 1, 1, 0.45)' + leVers)
+  return poser(code, places, 'src(s2).color(1, 1, 1, 0.45)' + leVers, duree)
 }
 
 // Ce que le public lit : le motif, sans commentaire, sans le reste du code, ni le morceau qui pose le texte.

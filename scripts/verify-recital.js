@@ -261,7 +261,7 @@ export async function verifierRecital(html, root, executablePath) {
       assert.fail('le code dans l’image : ' + await clairs() + ' points clairs')
     }
     await lisible(n => n > 50)
-    await lisible(n => n === 0) // au bout de 10 secondes, sans rien faire
+    await lisible(n => n === 0) // au bout de sa durée, sans rien faire
     await page.keyboard.press('Alt+Enter')
     await lisible(n => n > 50)
     assert.equal((await page.locator('#code').textContent()).match(/vu = time/g).length, 1, 'texte posé deux fois')
@@ -335,7 +335,7 @@ export async function verifierRecital(html, root, executablePath) {
     assert.equal(await blancs(), 0)
     await page.keyboard.press('Control+Shift+Enter')
     await jusqua(n => n > 300)
-    assert.match(await page.locator('#code .cm-content').textContent(), /vu = time; solid\(0, 0, 1\)  \.layer\(src\(s3\)\.color\(.*vu \+ 10 - time.*\)  \.out\(o0\)/)
+    assert.match(await page.locator('#code .cm-content').textContent(), /vu = time; solid\(0, 0, 1\)  \.layer\(src\(s3\)\.color\(.*vu \+ 2\.5 - time.*\)  \.out\(o0\)/)
     await propositions.nth(2).getByText('jouer', { exact: true }).click()
     await jusqua(n => n === 0)
     await propositions.nth(2).getByText('jouer avec le vers').click()
@@ -377,7 +377,8 @@ export async function verifierRecital(html, root, executablePath) {
     await dit('rien n’est joué')
     assert.match(await page.locator('#code.vu .cm-content').textContent(), /\/\/ motifsrc\(o1\)\.saturate\(0\)/)
     await page.waitForTimeout(300)
-    assert(await blancs() > 300, 'la proposition a été jouée')
+    await jusqua(n => n === 0)
+    await image(c => c[2] > 200 && c[0] < 30 && c[1] < 30) // la proposition n’a pas été jouée
     await page.keyboard.type('solid(0, 1, 0).out(o0) // ')
     await page.keyboard.press('Control+Enter')
     await image(c => c[1] > 200 && c[2] < 30)

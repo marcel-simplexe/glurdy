@@ -217,7 +217,7 @@ async function jouerChoisie(montrer = false) {
   const motif = texteDe(p.vue)
   const venu = { vers: serie.vers, origine: p.origine }
   const vu = afficher(motif, { ...venu, direct: true })
-  const code = vu?.code ?? (montrer ? avecVers(motif, motifsLus()) : motif)
+  const code = vu?.code ?? (montrer ? avecVers(motif, motifsLus(), serie.vers) : motif)
   if (motif.trim() && !code) return dire('ce motif n’envoie pas d’image vers o0, le vers ne peut pas y entrer', { erreur: true })
   const texte = vu?.texte ?? (montrer ? { vers: venu.vers } : undefined)
   if (!await jouer(code, { origine: p.source, vers: venu.vers, ajuste: motif !== p.origine, texte })) return
