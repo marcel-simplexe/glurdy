@@ -5,13 +5,13 @@ import { bornes } from './bornes.js'
 import { verifier } from './langage.js'
 import { lireMotifs, ecrireMotifs, pourSouffleur } from './motifs.js'
 import { ecrireInstrument, ecrireSession } from './fichiers.js'
-import { avecVers, ecrireImage, deplier as deplierMotif } from './texte.js'
+import { avecVers, avecCode, confronter, ecrireImage, deplier as deplierMotif } from './texte.js'
 import { ouvrirScene } from './cadre.js'
 import { $, dire, bouton, glissiere, ecrit, sauver, date, accueillirFichiers } from './page.js'
 import { brancherImages } from './images.js'
 import { brancherSon } from './son.js'
 import * as moteurs from './moteurs.js'
-import { editeurPoeme, editeurCode, editeurMotif, texteDe, remplacer } from './ecriture.js'
+import { editeurPoeme, editeurCode, editeurMotif, texteDe, remplacer, reecrire } from './ecriture.js'
 
 const PROPOSITIONS = 4, ESSAIS = 7
 const MARQUE = '// motif'
@@ -58,20 +58,49 @@ const { envoyer, jouer: jouerScene } = ouvrirScene($('scene'), {
   image: ({ bitmap }) => projeterImage(bitmap)
 })
 
-async function jouer(code, { origine, vers, ajuste, montrer }) {
+// `texte` : ce qui se pose dans l’image, donc devant le public. Rien par défaut.
+async function jouer(code, { origine, vers, ajuste, texte }) {
   if (!code.trim()) return false
-  const { ok, erreur } = await jouerScene(code, motifsLus(), montrer ? vers : '')
-  noter('jouer', { origine, vers, modifiee: ajuste, texteMontre: !!montrer, code, reussi: ok, erreur })
+  const { ok, erreur } = await jouerScene(code, motifsLus(), texte)
+  noter('jouer', { origine, vers, modifiee: ajuste, texteMontre: !!texte?.vers, codeMontre: !!texte?.lignes, code, reussi: ok, erreur })
   if (!ok) dire(erreur, { erreur: true })
   else if ($('voix').className === 'erreur' || /rien n’est joué/.test($('voix').textContent)) dire('')
   return ok
 }
 
+// ——— Code affiché : le public lit le vers et le code joué, pris dans l’image
+let affiche = false, lien = null // lien : le vers et la proposition dont vient le motif en cours
+$('affiche').onclick = () => {
+  affiche = !affiche
+  $('affiche').setAttribute('aria-pressed', affiche)
+  noter('code affiché', { actif: affiche })
+  if (!affiche) envoyer('effacer')
+  dire(affiche ? 'le public lira chaque motif joué, avec son vers. Alt + Entrée rejoue le motif' : 'le public ne voit plus que l’image')
+}
+// Rend le code complété et le texte à poser, ou rien si ce code ne va pas à l’écran.
+function afficher(source, lien) {
+  if (!affiche) return null
+  const connus = motifsLus()
+  const texte = confronter(source, connus, lien)
+  const complet = avecCode(source, connus, texte.vers)
+  if (!complet) return null
+  if (/\bs2\s*\.\s*init/.test([texteDe(code), complet].join('\n'))) return { pris: true }
+  return { code: complet, texte }
+}
+const direPris = () => dire('s2 porte déjà une image : le code ne s’affiche pas', { erreur: true })
+async function jouerCode(source, place) {
+  const vu = afficher(source, lien)
+  const complet = vu?.code ?? source
+  if (!await jouer(complet, { origine: 'code', texte: vu?.texte })) return
+  reecrire(code, place, source, complet)
+  if (vu?.pris) direPris()
+}
+
 // ——— Écriture
 const code = editeurCode($('code'), scene + '\n\n' + MARQUE + '\n' + repos + '\n', {
-  ligne: c => { jouer(c, { origine: 'code' }) },
-  bloc: c => { jouer(c, { origine: 'code' }) },
-  tout: () => { jouer(texteDe(code), { origine: 'code' }) },
+  ligne: (c, place) => { jouerCode(c, place) },
+  bloc: (c, place) => { jouerCode(c, place) },
+  tout: () => { jouerCode(texteDe(code), 0) },
   change: ecrit
 })
 // Écrits dans Atelier. Récital s’en sert sans les montrer.
@@ -89,7 +118,7 @@ function passer(vers) {
   vue.focus()
 }
 document.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => { deplier(false); passer(b.dataset.mode) } })
-$('jouer').onclick = () => mode === 'vers' ? jouerChoisie() : jouer(texteDe(code), { origine: 'code' })
+$('jouer').onclick = () => mode === 'vers' ? jouerChoisie() : jouerCode(texteDe(code), 0)
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     e.preventDefault()
@@ -186,9 +215,15 @@ async function jouerChoisie(montrer = false) {
   const p = serie?.liste[serie.choisie]
   if (!p) return dire('écrire un vers, puis Entrée')
   const motif = texteDe(p.vue)
-  const code = montrer ? avecVers(motif, motifsLus()) : motif
+  const venu = { vers: serie.vers, origine: p.origine }
+  const vu = afficher(motif, { ...venu, direct: true })
+  const code = vu?.code ?? (montrer ? avecVers(motif, motifsLus(), serie.vers) : motif)
   if (motif.trim() && !code) return dire('ce motif n’envoie pas d’image vers o0, le vers ne peut pas y entrer', { erreur: true })
-  if (await jouer(code, { origine: p.source, vers: serie.vers, ajuste: motif !== p.origine, montrer })) reporter(code)
+  const texte = vu?.texte ?? (montrer ? { vers: venu.vers } : undefined)
+  if (!await jouer(code, { origine: p.source, vers: venu.vers, ajuste: motif !== p.origine, texte })) return
+  lien = venu
+  reporter(code)
+  if (vu?.pris) direPris()
 }
 // Ouvre la proposition dans « motif » sans la jouer. Un motif sans réglage y montre son code, pour le retoucher.
 function modifier() {
@@ -196,6 +231,7 @@ function modifier() {
   if (!p) return dire('écrire un vers, puis Entrée')
   const motif = deplierMotif(texteDe(p.vue).trim(), motifsLus().filter(m => !m.parametres.length))
   noter('modifier', { vers: serie.vers, code: motif })
+  lien = { vers: serie.vers, origine: p.origine }
   passer('code')
   reporter(motif, true)
   dire('rien n’est joué. Ctrl + Entrée joue la ligne, « jouer » joue tout')
@@ -258,7 +294,7 @@ function creerLiaison(cle, nom) {
   return l
 }
 
-// ——— Projection : seulement l’image, jamais le texte
+// ——— Projection : l’image, et les seuls textes que l’artiste y a fait entrer
 let fenetre = null, toile = null
 $('projection').onclick = () => {
   if (fenetre && !fenetre.closed) return arreterProjection()
@@ -395,6 +431,7 @@ accueillirFichiers((lu, nom) => {
   remplacer(code, lu.code)
   ;({ motifs, lexique } = lu)
   images.remplacer(lu.images)
+  lien = null
   instrumentDepart = instrument()
   noter('instrument', { nom })
   deplier(false)

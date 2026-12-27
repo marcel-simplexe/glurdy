@@ -15,6 +15,7 @@ header, #suite, #voix, #nom { transition: opacity .6s }
 main > div { position: fixed; inset: 4.2rem 1.25rem 5rem; display: none }
 main > div.vu { display: block }
 .nu main, .nu header, .nu #suite, .nu footer, .nu #nom { visibility: hidden }
+.nu .proposition button { visibility: hidden !important }
 footer { position: fixed; inset: auto 12rem 1rem 1.25rem; z-index: 2; pointer-events: none }
 footer > * { pointer-events: auto }
 #voix { margin: 0; width: fit-content; max-width: 100%; background: rgba(0, 0, 0, .55); padding: 0 .5rem; overflow-wrap: anywhere }

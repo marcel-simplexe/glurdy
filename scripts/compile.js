@@ -37,7 +37,7 @@ async function regrouper({ dir }) {
   const { build } = await import('esbuild')
   const paquets = new Set()
   const options = { bundle: true, minify: true, write: false, metafile: true, logLevel: 'silent',
-    absWorkingDir: process.cwd(), legalComments: 'none', define: { global: 'window' } }
+    absWorkingDir: process.cwd(), legalComments: 'none', loader: { '.woff2': 'binary' }, define: { global: 'window' } }
   const noter = meta => Object.keys(meta.inputs).forEach(input => {
     const nom = input.match(/node_modules\/((?:@[^/]+\/)?[^/]+)\//)?.[1]
     if (nom) paquets.add(nom)

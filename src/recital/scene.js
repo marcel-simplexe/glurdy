@@ -4,6 +4,7 @@ import Hydra from 'hydra-synth'
 import Audio from '../../node_modules/hydra-synth/src/lib/audio.js'
 import Enregistreur from '../../node_modules/hydra-synth/src/lib/video-recorder.js'
 import { recevoirCaptures } from './captures.js'
+import police from '@fontsource/share-tech-mono/files/share-tech-mono-latin-400-normal.woff2'
 
 const RETOUR = 1.5 // secondes pour rendre une valeur au son
 
@@ -109,17 +110,54 @@ function demarrer(canal) {
     try { return { retour: action(), echec } } finally { Object.assign(console, vraie); if (echec) surveiller.dernier = echec }
   }
   const Asynchrone = (async () => {}).constructor
-  // Le vers que l’artiste fait entrer dans l’image. Blanc, dans la police du code, au centre, sur autant de lignes qu’il faut.
-  let pose = ''
-  function poser(texte) {
-    pose = texte
+  // Le vers que l’artiste fait entrer dans l’image. Blanc, au centre, sur autant de lignes qu’il faut.
+  const POLICE = '"Share Tech Mono", ui-monospace, Menlo, Consolas, monospace'
+  const lettres = new FontFace('Share Tech Mono', police).load().then(f => document.fonts.add(f), () => {})
+  let poses = {}
+  const toiles = new Map() // la source d’Hydra, et le texte qui l’occupe
+  function deposer(source, dessiner) {
     const toile = document.createElement('canvas')
     toile.width = canvas.width
     toile.height = canvas.height
-    const c = toile.getContext('2d')
-    let taille = toile.height / 9, lignes
+    dessiner(toile.getContext('2d'), toile)
+    const ancienne = source.src && toiles.get(source) === source.src ? source.tex : null
+    source.init({ src: toile, dynamic: false })
+    ancienne?.destroy()
+    toiles.set(source, toile)
+  }
+  function poser({ vers, lignes }) {
+    if (vers) { poses.vers = vers; deposer(window.s3, (c, toile) => dessinerVers(c, toile, vers)) }
+    if (lignes) { poses.lignes = lignes; deposer(window.s2, (c, toile) => dessinerCode(c, toile, lignes)) }
+  }
+  function effacer() {
+    poses = {}
+    for (const [source, toile] of toiles) if (source.src === toile) deposer(source, () => {})
+  }
+  // Petit, en bas à gauche, assez loin du bord pour qu’un motif puisse agrandir un peu l’image. Coupé de préférence avant un point, huit lignes au plus.
+  function dessinerCode(c, toile, lignes) {
+    const taille = Math.max(9, toile.height / 30)
+    c.font = taille + 'px ' + POLICE
+    const marge = lignes.some(([qui]) => qui) ? 11 : 0
+    const place = Math.max(12, Math.floor(toile.width * 0.8 / c.measureText('m').width) - marge)
+    const rangs = []
+    for (const [qui, code] of lignes) {
+      const morceaux = ['']
+      for (let bout of code.split(/(?=\.[a-z])/i)) {
+        if (morceaux.at(-1) && (morceaux.at(-1) + bout).length > place) morceaux.push('')
+        for (; bout.length > place; bout = bout.slice(place)) { morceaux[morceaux.length - 1] = bout.slice(0, place); morceaux.push('') }
+        morceaux[morceaux.length - 1] += bout
+      }
+      const max = Math.floor(8 / lignes.length)
+      if (morceaux.length > max) morceaux.splice(max - 1, Infinity, '…')
+      morceaux.forEach((m, i) => rangs.push((i ? '' : qui).padEnd(marge) + m))
+    }
+    c.fillStyle = '#fff'
+    rangs.forEach((r, i) => c.fillText(r, toile.width * 0.1, toile.height * 0.87 - (rangs.length - 1 - i) * taille * 1.5))
+  }
+  function dessinerVers(c, toile, texte) {
+    let taille = toile.height / 12, lignes
     for (;; taille *= 0.9) {
-      c.font = taille + 'px ui-monospace, Menlo, Consolas, monospace'
+      c.font = taille + 'px ' + POLICE
       lignes = ['']
       for (const mot of texte.split(/\s+/)) {
         const essai = (lignes.at(-1) + ' ' + mot).trim()
@@ -131,8 +169,12 @@ function demarrer(canal) {
     c.fillStyle = '#fff'
     c.textAlign = 'center'
     c.textBaseline = 'middle'
-    lignes.forEach((l, i) => c.fillText(l, toile.width / 2, toile.height / 2 + (i - (lignes.length - 1) / 2) * taille * 1.4))
-    window.s3.init({ src: toile, dynamic: false })
+    c.strokeStyle = '#000' // un contour, pour rester lisible sur une image claire
+    c.lineWidth = taille / 7
+    c.lineJoin = 'round'
+    for (const trace of ['strokeText', 'fillText']) {
+      lignes.forEach((l, i) => c[trace](l, toile.width / 2, toile.height / 2 + (i - (lignes.length - 1) / 2) * taille * 1.4))
+    }
   }
   // initImage() d’Hydra accepte aussi le nom d’une image de l’instrument : s0.initImage("port").
   let matieres = new Map()
@@ -165,6 +207,7 @@ function demarrer(canal) {
       // Lues avant de jouer : l’image paraît d’un coup.
       const textes = [code, ...fonctions.map(f => f.corps)].join('\n')
       if (textes.includes('initImage')) await Promise.all([...matieres].filter(([nom]) => textes.includes(nom)).map(([, i]) => lire(i)))
+      if (texte) await lettres
       for (const f of fonctions) {
         try { window[f.nom] = new (/\bawait\b/.test(f.corps) ? Asynchrone : Function)(...f.parametres.map(p => p.nom), f.corps) }
         catch (e) { window[f.nom] = () => { throw Error('motif ' + f.nom + ' : ' + e.message) } } // les autres restent jouables
@@ -185,6 +228,7 @@ function demarrer(canal) {
     const lien = liaisons.get(data.cle)
     if (data.t === 'jouer') jouer(data)
     else if (data.t === 'images') matieres = new Map(data.liste.map(i => [i.nom, i]))
+    else if (data.t === 'effacer') effacer()
     else if (data.t === 'son') mesure = data.mesure
     else if (data.t === 'prendre' && lien) { lien.prise = data.valeur ?? lien.valeur; lien.rendue = null }
     else if (data.t === 'rendre' && lien?.prise != null) {
@@ -205,7 +249,7 @@ function demarrer(canal) {
     attente = setTimeout(() => {
       if (!innerWidth) return
       hydra.setResolution(innerWidth, innerHeight)
-      if (pose) poser(pose)
+      poser(poses)
       for (const [source, { bitmap, params, toile }] of cadrees) {
         if (source.src === toile) cadrer(source, bitmap, params)
         else cadrees.delete(source)

@@ -89,6 +89,7 @@ export async function verifierRecital(html, root, executablePath) {
       await page.keyboard.press(touches)
     }
     const scene = () => page.frames()[1]
+    const joueLigne = code => joue(code, 'Control+Enter')
 
     await page.route('https://exemple.test/**', r => r.request().url().endsWith('/lib.js')
       ? r.fulfill({ contentType: 'text/javascript', body: 'window.lib = 0.5' }) : r.abort())
@@ -233,6 +234,41 @@ export async function verifierRecital(html, root, executablePath) {
     }, prise)
     await reglages.getByText('couper').click()
 
+    // Code affiché : le motif joué se lit dans l’image, s’inscrit dans le code, puis s’efface ; éteint, tout disparaît
+    const blanc = nom => scene().evaluate(nom => {
+      const c = window[nom].src, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data
+      let n = 0
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 200) n++
+      return n
+    }, nom)
+    await page.click('#affiche')
+    await dit('le public lira')
+    await joueLigne('solid(0, 0.2, 0).out(o0)')
+    await page.waitForFunction(() => /vu = time; solid\(0, 0\.2, 0\)  \.layer\(src\(s2\)/.test(document.querySelector('#code').textContent))
+    assert(await blanc('s2') > 100)
+    assert(await scene().evaluate(() => document.fonts.check('20px "Share Tech Mono"') && [...document.fonts].length === 1))
+    const clairs = async () => page.evaluate(async b64 => {
+      const image = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))]))
+      const c = new OffscreenCanvas(image.width, image.height).getContext('2d')
+      c.drawImage(image, 0, 0)
+      const { data } = c.getImageData(0, 300, 640, 60)
+      let n = 0
+      for (let i = 0; i < data.length; i += 4) if (data[i] > 60) n++
+      return n
+    }, (await page.screenshot({ style: 'main, header, footer, #nom { opacity: 0 !important }' })).toString('base64'))
+    const lisible = async oui => {
+      for (let i = 0; i < 150; i++) { if (oui(await clairs())) return; await page.waitForTimeout(100) }
+      assert.fail('le code dans l’image : ' + await clairs() + ' points clairs')
+    }
+    await lisible(n => n > 50)
+    await lisible(n => n === 0) // au bout de sa durée, sans rien faire
+    await page.keyboard.press('Alt+Enter')
+    await lisible(n => n > 50)
+    assert.equal((await page.locator('#code').textContent()).match(/vu = time/g).length, 1, 'texte posé deux fois')
+    await page.click('#affiche')
+    await lisible(n => n === 0)
+    assert.equal(await blanc('s2'), 0)
+
     // Projection : la même image, sans le texte
     const [fenetre] = await Promise.all([page.waitForEvent('popup'), page.click('#projection')])
     await fenetre.waitForFunction(() => document.querySelector('canvas')?.width === 640)
@@ -299,8 +335,36 @@ export async function verifierRecital(html, root, executablePath) {
     assert.equal(await blancs(), 0)
     await page.keyboard.press('Control+Shift+Enter')
     await jusqua(n => n > 300)
-    assert.match(await page.locator('#code .cm-content').textContent(), /solid\(0, 0, 1\)\.layer\(src\(s3\)\)\.out\(o0\)/)
+    assert.match(await page.locator('#code .cm-content').textContent(), /vu = time; solid\(0, 0, 1\)  \.layer\(src\(s3\)\.color\(.*vu \+ 2\.5 - time.*\)  \.out\(o0\)/)
     await propositions.nth(2).getByText('jouer', { exact: true }).click()
+    await jusqua(n => n === 0)
+    await propositions.nth(2).getByText('jouer avec le vers').click()
+    await jusqua(n => n > 300)
+
+    // Le vers seul s’efface aussi de lui-même
+    for (let i = 0; i < 120 && await blancs(); i++) await page.waitForTimeout(100)
+    assert.equal(await blancs(), 0, 'le vers reste au-delà de sa durée')
+
+    // Code affiché : « jouer » suffit à montrer le vers, la proposition et la correction
+    await page.click('#affiche')
+    await propositions.nth(2).getByText('jouer', { exact: true }).click()
+    await jusqua(n => n > 300)
+    assert.match(await page.locator('#code .cm-content').textContent(), /vu = time; solid\(0, 0, 1\)  \.layer\(src\(s2\)\.color\(1, 1, 1, 0\.45\)\.layer\(src\(s3\)\)/)
+    const lignesPosees = await scene().evaluate(() => {
+      const { width, height } = s2.src, d = s2.src.getContext('2d').getImageData(0, 0, width, height).data
+      let n = 0, dedans = false
+      for (let y = 0; y < height; y++) {
+        const plein = d.subarray(y * width * 4, (y + 1) * width * 4).some((v, i) => i % 4 === 3 && v > 100)
+        if (plein && !dedans) n++
+        dedans = plein
+      }
+      return n
+    })
+    await page.keyboard.press('Control+Shift+H')
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.choisie button')).visibility), 'hidden')
+    await page.keyboard.press('Control+Shift+H')
+    assert(lignesPosees >= 2, 'la proposition et le code joué')
+    await page.click('#affiche')
     await jusqua(n => n === 0)
     await propositions.nth(2).getByText('jouer avec le vers').click()
     await jusqua(n => n > 300)
@@ -313,7 +377,8 @@ export async function verifierRecital(html, root, executablePath) {
     await dit('rien n’est joué')
     assert.match(await page.locator('#code.vu .cm-content').textContent(), /\/\/ motifsrc\(o1\)\.saturate\(0\)/)
     await page.waitForTimeout(300)
-    assert(await blancs() > 300, 'la proposition a été jouée')
+    await jusqua(n => n === 0)
+    await image(c => c[2] > 200 && c[0] < 30 && c[1] < 30) // la proposition n’a pas été jouée
     await page.keyboard.type('solid(0, 1, 0).out(o0) // ')
     await page.keyboard.press('Control+Enter')
     await image(c => c[1] > 200 && c[2] < 30)
@@ -337,7 +402,7 @@ export async function verifierRecital(html, root, executablePath) {
     const tout = Object.values(zip).map(f => strFromU8(f)).join('\n')
     assert(!tout.includes(CLE), 'clé dans un fichier')
     const quoi = new Set(JSON.parse(strFromU8(zip['journal.json'])).map(e => e.quoi))
-    for (const q of ['vers', 'proposition', 'jouer', 'prendre', 'rendre', 'refus', 'modifier']) assert(quoi.has(q), 'journal sans ' + q)
+    for (const q of ['vers', 'proposition', 'jouer', 'prendre', 'rendre', 'refus', 'modifier', 'code affiché']) assert(quoi.has(q), 'journal sans ' + q)
     await joue('solid(1, 0, 0).out(o0)')
     await image(c => c[0] > 200 && c[1] < 30)
     await page.click('#plus')

@@ -61,7 +61,7 @@ test('distribution exacte, refus des altérations et des fichiers en trop', asyn
 
 test('recital.html embarque ses bibliothèques, leurs notices et une politique par empreintes', async () => {
   const recital = (await inspect('dist')).recital.toString()
-  for (const nom of ['hydra-synth 1.4.0', 'meyda', '@wllama/wllama', '@codemirror/view', 'fflate']) assert(recital.includes(nom), nom)
+  for (const nom of ['hydra-synth 1.4.0', 'meyda', '@wllama/wllama', '@codemirror/view', 'fflate', '@fontsource/share-tech-mono 6.0.0 · OFL-1.1']) assert(recital.includes(nom), nom)
   const politique = recital.match(/Content-Security-Policy" content="([^"]*)/)[1]
   const scripts = politique.match(/script-src ([^;]*)/)[1]
   assert.equal(scripts.match(/'sha256-/g).length, 2)

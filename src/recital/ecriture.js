@@ -38,10 +38,19 @@ export function remplacer(vue, texte, selection) {
   vue.dispatch({ changes: { from: 0, to: vue.state.doc.length, insert: texte }, selection, scrollIntoView: !!selection })
 }
 
+// Écrit `apres` à la place de `avant`, en ne touchant qu’à ce qui change : le curseur reste où il est.
+export function reecrire(vue, place, avant, apres) {
+  if (avant === apres || vue.state.sliceDoc(place, place + avant.length) !== avant) return
+  let a = 0, b = 0
+  while (a < avant.length && avant[a] === apres[a]) a++
+  while (b < avant.length - a && avant.at(-1 - b) === apres.at(-1 - b)) b++
+  vue.dispatch({ changes: { from: place + a, to: place + avant.length - b, insert: apres.slice(a, apres.length - b) } })
+}
+
 export function editeurCode(parent, doc, { ligne, bloc, tout, change }) {
   return creer(parent, doc, [...commun('Motif'), javascript(), couleurs, bracketMatching(),
-    touches([['Mod-Enter', v => ligne(v.state.doc.lineAt(v.state.selection.main.head).text)],
-      ['Alt-Enter', v => bloc(blocCourant(v))], ['Mod-Shift-Enter', tout]])], change)
+    touches([['Mod-Enter', v => { const l = v.state.doc.lineAt(v.state.selection.main.head); ligne(l.text, l.from) }],
+      ['Alt-Enter', v => bloc(...blocCourant(v))], ['Mod-Shift-Enter', tout]])], change)
 }
 export function editeurTexte(parent, doc, { nom, change, jouer }) {
   return creer(parent, doc, [...commun(nom), javascript(), couleurs, touches(jouer ? [['Mod-Enter', () => { jouer() }]] : [])], change)
@@ -51,7 +60,8 @@ function blocCourant({ state }) {
   let a = state.doc.lineAt(state.selection.main.head).number, b = a
   while (a > 1 && state.doc.line(a - 1).text.trim()) a--
   while (b < state.doc.lines && state.doc.line(b + 1).text.trim()) b++
-  return state.sliceDoc(state.doc.line(a).from, state.doc.line(b).to)
+  const { from } = state.doc.line(a)
+  return [state.sliceDoc(from, state.doc.line(b).to), from]
 }
 
 // Les propositions s’ouvrent sous le vers. Chacune est un petit texte modifiable.
