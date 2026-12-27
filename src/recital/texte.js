@@ -2,7 +2,9 @@
 // et ce code le superpose à l’image de départ, avant les transformations du motif.
 import { javascriptLanguage } from '@codemirror/lang-javascript'
 
-const ENTREE = '.layer(src(s3))'
+// Tout texte montré paraît en 2 secondes et a disparu au bout de 10. `vu` retient l’instant où l’on joue.
+// Glurdy écrit cette durée lui-même : elle est toujours là, quel que soit le modèle.
+const FONDU = '.color(1, 1, 1, () => Math.max(0, Math.min((time - vu) / 2, 1, (vu + 10 - time) / 3)))'
 const lire = code => javascriptLanguage.parser.parse(code).topNode
 const enfants = noeud => { const l = []; for (let n = noeud.firstChild; n; n = n.nextSibling) l.push(n); return l }
 
@@ -42,30 +44,32 @@ function entrees(code) {
   })
   return places.sort((a, b) => b - a)
 }
-const inserer = (code, places, ajout, suite = '') => places.reduce((c, p) => c.slice(0, p) + ajout + (/^\s*\n/.test(c.slice(p)) ? '' : suite) + c.slice(p), code)
+// Pose un texte après l’image de départ, sur sa propre ligne, pour que le motif reste lisible.
+function poser(code, places, texte) {
+  const complet = places.reduce((c, p) => c.slice(0, p) + '\n  .layer(' + texte + FONDU + ')' + (/^\s*\n/.test(c.slice(p)) ? '' : '\n  ') + c.slice(p), code)
+  if (/\bvu = time;/.test(code)) return complet
+  const debut = enfants(lire(code)).find(n => n.to >= places.at(-1)).from
+  return complet.slice(0, debut) + 'vu = time; ' + complet.slice(debut)
+}
 
 // Rend '' si rien, dans ce code, n’envoie d’image à l’écran.
 export function avecVers(code, motifs = []) {
   code = toutDeplier(code, motifs)
   const places = entrees(code)
-  return places.length ? inserer(code, places, ENTREE) : ''
+  return places.length ? poser(code, places, 'src(s3)') : ''
 }
 
 // ——— « code affiché » : le code dans s2, le vers dans s3, deux images que l’artiste compose avec Hydra.
-// Ils paraissent en 2 secondes et ont disparu au bout de 10. `vu` retient l’instant où l’on joue.
-const FONDU = '() => Math.max(0, Math.min((time - vu) / 2, 1, (vu + 10 - time) / 3))'
 const PORTE_CODE = /\bsrc\(\s*s2\s*\)/
 
-// Sur sa propre ligne, pour que le motif reste lisible. Un code qui place déjà s2 reste tel que l’artiste l’a composé. Rend '' si rien ne va à l’écran.
+// Un code qui place déjà s2 reste tel que l’artiste l’a composé. Rend '' si rien ne va à l’écran.
 export function avecCode(code, motifs = [], vers = '') {
   code = toutDeplier(code, motifs)
   const places = entrees(code)
   if (!places.length) return ''
   if (PORTE_CODE.test(code)) return code
   const leVers = vers && !/\bsrc\(\s*s3\s*\)/.test(code) ? '.layer(src(s3))' : ''
-  const complet = inserer(code, places, '\n  .layer(src(s2).color(1, 1, 1, 0.45)' + leVers + '.color(1, 1, 1, ' + FONDU + '))', '\n  ')
-  const debut = enfants(lire(code)).find(n => n.to >= places.at(-1)).from
-  return complet.slice(0, debut) + 'vu = time; ' + complet.slice(debut)
+  return poser(code, places, 'src(s2).color(1, 1, 1, 0.45)' + leVers)
 }
 
 // Ce que le public lit : le motif, sans commentaire, sans le reste du code, ni le morceau qui pose le texte.
@@ -76,7 +80,7 @@ export function aLire(code) {
     if (n.name.endsWith('Comment')) retraits.push([n.from, n.to])
     if (n.name !== 'CallExpression' || n.firstChild.name !== 'MemberExpression') return
     const { firstChild: membre, lastChild: args } = n
-    if (code.slice(membre.lastChild.from, membre.lastChild.to) === 'layer' && PORTE_CODE.test(code.slice(args.from, args.to))) retraits.push([membre.firstChild.to, n.to])
+    if (code.slice(membre.lastChild.from, membre.lastChild.to) === 'layer' && /\bsrc\(\s*s[23]\s*\)/.test(code.slice(args.from, args.to))) retraits.push([membre.firstChild.to, n.to])
   })
   const nettoyer = ({ from, to }) => {
     let texte = '', i = from

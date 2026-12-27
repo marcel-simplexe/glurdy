@@ -335,11 +335,15 @@ export async function verifierRecital(html, root, executablePath) {
     assert.equal(await blancs(), 0)
     await page.keyboard.press('Control+Shift+Enter')
     await jusqua(n => n > 300)
-    assert.match(await page.locator('#code .cm-content').textContent(), /solid\(0, 0, 1\)\.layer\(src\(s3\)\)\.out\(o0\)/)
+    assert.match(await page.locator('#code .cm-content').textContent(), /vu = time; solid\(0, 0, 1\)  \.layer\(src\(s3\)\.color\(.*vu \+ 10 - time.*\)  \.out\(o0\)/)
     await propositions.nth(2).getByText('jouer', { exact: true }).click()
     await jusqua(n => n === 0)
     await propositions.nth(2).getByText('jouer avec le vers').click()
     await jusqua(n => n > 300)
+
+    // Le vers seul s’efface aussi de lui-même
+    for (let i = 0; i < 120 && await blancs(); i++) await page.waitForTimeout(100)
+    assert.equal(await blancs(), 0, 'le vers reste au-delà de sa durée')
 
     // Code affiché : « jouer » suffit à montrer le vers, la proposition et la correction
     await page.click('#affiche')
